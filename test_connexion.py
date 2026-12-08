@@ -12,8 +12,8 @@ load_dotenv(Path(__file__).with_name(".env"))
 # Lire les informations de connexion.
 url = os.environ["SUPABASE_URL"]
 cle = os.environ["SUPABASE_KEY"]
-email = os.environ["SUPABASE_EMAIL_A"]
-mot_de_passe = os.environ["SUPABASE_PASSWORD_A"]
+email = os.environ["SUPABASE_EMAIL_C1"]
+mot_de_passe = os.environ["SUPABASE_PASSWORD_C1"]
 
 # Créer le client et connecter le conducteur.
 supabase = create_client(url, cle)
