@@ -33,7 +33,7 @@ empreinte_id = str(uuid4())
 date_test = datetime.now(timezone.utc).isoformat()
 
 # Lire les octets du fichier image et calculer leur empreinte.
-chemin_image = Path(__file__).with_name("image_test.jpg")
+chemin_image = Path(__file__).with_name("images_test/image_test.jpg")
 contenu_image = chemin_image.read_bytes()
 hash_test = hashlib.sha256(contenu_image).hexdigest()
 
