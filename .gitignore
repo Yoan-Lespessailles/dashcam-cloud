@@ -4,4 +4,4 @@ __pycache__/
 .env.*
 !.env.example
 .streamlit/secrets.toml
-reset_mdp.py
+reset_mdp.pyvideos_test/*.mp4
