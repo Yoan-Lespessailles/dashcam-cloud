@@ -1,0 +1,9 @@
+Base SQLite : /tmp/dashcam_t8qhb0n6/empreintes_locales.db
+Empreintes en attente : 3
+Compte connecté : conducteur1@exemple.com
+Trajet créé : f4a6ceec-3a53-4818-bb67-6cde3bad03c2
+Lot transmis à Supabase.
+Empreintes présentes dans le cloud : 3
+Conformité des empreintes : VALIDÉE
+Empreintes restantes dans SQLite : 0
+TEST DE SYNCHRONISATION VALIDÉ

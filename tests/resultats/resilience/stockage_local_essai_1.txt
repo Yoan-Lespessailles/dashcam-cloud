@@ -1,0 +1,7 @@
+Empreintes enregistrées : 3
+TEST D'ÉCRITURE VALIDÉ
+
+Base SQLite fermée.
+Base SQLite réouverte.
+Empreintes récupérées : 3
+TEST DE PERSISTANCE VALIDÉ

@@ -1,0 +1,17 @@
+Base SQLite : /tmp/dashcam_0axak0sz/empreintes_locales.db
+Empreintes en attente : 3
+Compte connecté : conducteur1@exemple.com
+Trajet créé : 918e5d61-2b1c-4918-9f87-14306bde6049
+
+--- Première tentative ---
+Échec de transmission : Coupure réseau simulée
+Empreintes conservées dans SQLite : 3
+TEST DE CONSERVATION VALIDÉ
+Empreintes présentes dans Supabase : 0
+
+--- Deuxième tentative ---
+Lot retransmis à Supabase.
+Empreintes présentes dans le cloud : 3
+Conformité des empreintes : VALIDÉE
+Empreintes restantes dans SQLite : 0
+TEST DE RETRANSMISSION VALIDÉ
