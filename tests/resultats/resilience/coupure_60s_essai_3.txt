@@ -1,0 +1,375 @@
+Compte connecté : conducteur1@exemple.com
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/0835d7e0-8c52-46b8-96ad-f2a15f9792aa.db
+Trajet créé : 0835d7e0-8c52-46b8-96ad-f2a15f9792aa
+Lot confirmé : 12 empreintes | File restante : 7
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 50 | File SQLite : 12
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 9
+Images traitées : 100 | File SQLite : 16
+Lot confirmé : 26 empreintes | File restante : 3
+Lot confirmé : 13 empreintes | File restante : 4
+Images traitées : 150 | File SQLite : 27
+Lot confirmé : 24 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 8
+Images traitées : 200 | File SQLite : 28
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 8
+Images traitées : 250 | File SQLite : 26
+Lot confirmé : 29 empreintes | File restante : 7
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 300 | File SQLite : 19
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 350 | File SQLite : 16
+Lot confirmé : 28 empreintes | File restante : 15
+Images traitées : 400 | File SQLite : 38
+Lot confirmé : 38 empreintes | File restante : 4
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 450 | File SQLite : 21
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 500 | File SQLite : 17
+Lot confirmé : 28 empreintes | File restante : 7
+Images traitées : 550 | File SQLite : 39
+Images traitées : 600 | File SQLite : 89
+Images traitées : 650 | File SQLite : 139
+ÉCHEC DE TRANSMISSION : The read operation timed out
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 700 | File SQLite : 189
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 750 | File SQLite : 239
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 800 | File SQLite : 289
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 850 | File SQLite : 339
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 900 | File SQLite : 389
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 950 | File SQLite : 439
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1000 | File SQLite : 489
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1050 | File SQLite : 539
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1100 | File SQLite : 589
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1150 | File SQLite : 639
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1200 | File SQLite : 689
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1250 | File SQLite : 739
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1300 | File SQLite : 789
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1350 | File SQLite : 839
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1400 | File SQLite : 889
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1450 | File SQLite : 939
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1500 | File SQLite : 989
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1550 | File SQLite : 1039
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1600 | File SQLite : 1089
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1650 | File SQLite : 1139
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1700 | File SQLite : 1189
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1750 | File SQLite : 1239
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1800 | File SQLite : 1289
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1850 | File SQLite : 1339
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1900 | File SQLite : 1389
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 1950 | File SQLite : 1439
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2000 | File SQLite : 1489
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2050 | File SQLite : 1539
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2100 | File SQLite : 1589
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2150 | File SQLite : 1639
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2200 | File SQLite : 1689
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2250 | File SQLite : 1739
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2300 | File SQLite : 1789
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2350 | File SQLite : 1839
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2400 | File SQLite : 1889
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2450 | File SQLite : 1939
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2500 | File SQLite : 1989
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2550 | File SQLite : 2039
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2600 | File SQLite : 2089
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2650 | File SQLite : 2139
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2700 | File SQLite : 2189
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2750 | File SQLite : 2239
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2800 | File SQLite : 2289
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2850 | File SQLite : 2339
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2900 | File SQLite : 2389
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 2950 | File SQLite : 2439
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3000 | File SQLite : 2489
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3050 | File SQLite : 2539
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3100 | File SQLite : 2589
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3150 | File SQLite : 2639
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3200 | File SQLite : 2689
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3250 | File SQLite : 2739
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3300 | File SQLite : 2789
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3350 | File SQLite : 2839
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 3400 | File SQLite : 2889
+Lot confirmé : 250 empreintes | File restante : 2657
+Images traitées : 3450 | File SQLite : 2689
+Lot confirmé : 250 empreintes | File restante : 2448
+Lot confirmé : 250 empreintes | File restante : 2236
+Images traitées : 3500 | File SQLite : 2239
+Lot confirmé : 250 empreintes | File restante : 2021
+Images traitées : 3550 | File SQLite : 2039
+Lot confirmé : 250 empreintes | File restante : 1809
+Images traitées : 3600 | File SQLite : 1839
+Lot confirmé : 250 empreintes | File restante : 1595
+Images traitées : 3650 | File SQLite : 1639
+Lot confirmé : 250 empreintes | File restante : 1400
+Lot confirmé : 250 empreintes | File restante : 1186
+Images traitées : 3700 | File SQLite : 1189
+Lot confirmé : 250 empreintes | File restante : 971
+Images traitées : 3750 | File SQLite : 989
+Lot confirmé : 250 empreintes | File restante : 756
+Images traitées : 3800 | File SQLite : 789
+Lot confirmé : 250 empreintes | File restante : 546
+Lot confirmé : 250 empreintes | File restante : 337
+Images traitées : 3850 | File SQLite : 339
+Lot confirmé : 250 empreintes | File restante : 118
+Lot confirmé : 137 empreintes | File restante : 0
+
+--- Bilan de la simulation résiliente ---
+Trajet : 0835d7e0-8c52-46b8-96ad-f2a15f9792aa
+Images attendues : 3898
+Images traitées : 3898
+Empreintes confirmées : 3898
+Empreintes restantes dans SQLite : 0
+Nombre de lots : 34
+Échecs de transmission : 122
+File maximale observée : 2907
+Durée de lecture : 89.4 s
+Durée totale : 90.23 s
+FPS effectifs : 43.6
+Erreurs du thread : []
+Empreintes présentes dans Supabase : 3898
+SIMULATION RÉSILIENTE VALIDÉE
+Base locale conservée : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/0835d7e0-8c52-46b8-96ad-f2a15f9792aa.db

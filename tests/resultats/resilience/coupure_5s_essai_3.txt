@@ -1,0 +1,252 @@
+Compte connecté : conducteur1@exemple.com
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/8295951a-e234-4e53-b80d-f688070821ff.db
+Trajet créé : 8295951a-e234-4e53-b80d-f688070821ff
+Lot confirmé : 6 empreintes | File restante : 5
+Lot confirmé : 18 empreintes | File restante : 5
+Images traitées : 50 | File SQLite : 26
+Lot confirmé : 23 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 4
+Images traitées : 100 | File SQLite : 7
+Lot confirmé : 23 empreintes | File restante : 6
+Lot confirmé : 25 empreintes | File restante : 3
+Images traitées : 150 | File SQLite : 9
+Lot confirmé : 22 empreintes | File restante : 6
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 200 | File SQLite : 11
+Lot confirmé : 23 empreintes | File restante : 5
+Lot confirmé : 26 empreintes | File restante : 3
+Images traitées : 250 | File SQLite : 12
+Lot confirmé : 23 empreintes | File restante : 7
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 300 | File SQLite : 11
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 5
+Images traitées : 350 | File SQLite : 6
+Lot confirmé : 25 empreintes | File restante : 5
+Images traitées : 400 | File SQLite : 31
+Lot confirmé : 27 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 5
+Images traitées : 450 | File SQLite : 6
+Lot confirmé : 26 empreintes | File restante : 9
+Images traitées : 500 | File SQLite : 30
+Lot confirmé : 26 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 4
+Images traitées : 550 | File SQLite : 31
+Images traitées : 600 | File SQLite : 81
+Images traitées : 650 | File SQLite : 131
+ÉCHEC DE TRANSMISSION : The read operation timed out
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 700 | File SQLite : 181
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 750 | File SQLite : 231
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 800 | File SQLite : 281
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 850 | File SQLite : 331
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 900 | File SQLite : 381
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images traitées : 950 | File SQLite : 431
+Lot confirmé : 250 empreintes | File restante : 188
+Lot confirmé : 209 empreintes | File restante : 15
+Images traitées : 1000 | File SQLite : 22
+Lot confirmé : 36 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 1050 | File SQLite : 7
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 1100 | File SQLite : 31
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 24 empreintes | File restante : 5
+Images traitées : 1150 | File SQLite : 29
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 1200 | File SQLite : 24
+Lot confirmé : 25 empreintes | File restante : 7
+Lot confirmé : 23 empreintes | File restante : 7
+Images traitées : 1250 | File SQLite : 26
+Lot confirmé : 28 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 1300 | File SQLite : 19
+Lot confirmé : 28 empreintes | File restante : 7
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 1350 | File SQLite : 12
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 1400 | File SQLite : 8
+Lot confirmé : 27 empreintes | File restante : 6
+Images traitées : 1450 | File SQLite : 31
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 1500 | File SQLite : 25
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 1550 | File SQLite : 22
+Lot confirmé : 29 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 1600 | File SQLite : 15
+Lot confirmé : 29 empreintes | File restante : 10
+Images traitées : 1650 | File SQLite : 36
+Lot confirmé : 33 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 4
+Images traitées : 1700 | File SQLite : 26
+Lot confirmé : 26 empreintes | File restante : 4
+Lot confirmé : 27 empreintes | File restante : 6
+Images traitées : 1750 | File SQLite : 23
+Lot confirmé : 23 empreintes | File restante : 5
+Lot confirmé : 23 empreintes | File restante : 4
+Images traitées : 1800 | File SQLite : 27
+Lot confirmé : 27 empreintes | File restante : 3
+Lot confirmé : 26 empreintes | File restante : 8
+Images traitées : 1850 | File SQLite : 24
+Lot confirmé : 30 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 6
+Images traitées : 1900 | File SQLite : 19
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 1950 | File SQLite : 14
+Lot confirmé : 25 empreintes | File restante : 11
+Lot confirmé : 32 empreintes | File restante : 5
+Images traitées : 2000 | File SQLite : 7
+Lot confirmé : 27 empreintes | File restante : 4
+Images traitées : 2050 | File SQLite : 30
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 24 empreintes | File restante : 5
+Images traitées : 2100 | File SQLite : 29
+Lot confirmé : 27 empreintes | File restante : 17
+Lot confirmé : 42 empreintes | File restante : 6
+Images traitées : 2150 | File SQLite : 10
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 7
+Images traitées : 2200 | File SQLite : 10
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 2250 | File SQLite : 31
+Lot confirmé : 31 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 2300 | File SQLite : 21
+Lot confirmé : 28 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 2350 | File SQLite : 14
+Lot confirmé : 26 empreintes | File restante : 7
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 2400 | File SQLite : 11
+Lot confirmé : 27 empreintes | File restante : 6
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 2450 | File SQLite : 6
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 2500 | File SQLite : 27
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 7
+Images traitées : 2550 | File SQLite : 22
+Lot confirmé : 29 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 2600 | File SQLite : 15
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 2650 | File SQLite : 9
+Lot confirmé : 30 empreintes | File restante : 5
+Images traitées : 2700 | File SQLite : 29
+Lot confirmé : 27 empreintes | File restante : 4
+Lot confirmé : 24 empreintes | File restante : 6
+Images traitées : 2750 | File SQLite : 28
+Lot confirmé : 29 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 2800 | File SQLite : 20
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 2850 | File SQLite : 15
+Lot confirmé : 29 empreintes | File restante : 6
+Images traitées : 2900 | File SQLite : 36
+Lot confirmé : 31 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 6
+Images traitées : 2950 | File SQLite : 28
+Lot confirmé : 29 empreintes | File restante : 10
+Lot confirmé : 34 empreintes | File restante : 6
+Images traitées : 3000 | File SQLite : 15
+Lot confirmé : 28 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 3050 | File SQLite : 8
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 3100 | File SQLite : 30
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 6
+Images traitées : 3150 | File SQLite : 23
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 3200 | File SQLite : 17
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 3250 | File SQLite : 10
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 3300 | File SQLite : 7
+Lot confirmé : 27 empreintes | File restante : 6
+Images traitées : 3350 | File SQLite : 30
+Lot confirmé : 31 empreintes | File restante : 6
+Lot confirmé : 27 empreintes | File restante : 12
+Images traitées : 3400 | File SQLite : 22
+Lot confirmé : 35 empreintes | File restante : 6
+Lot confirmé : 28 empreintes | File restante : 6
+Images traitées : 3450 | File SQLite : 9
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 3500 | File SQLite : 31
+Lot confirmé : 30 empreintes | File restante : 3
+Lot confirmé : 23 empreintes | File restante : 6
+Images traitées : 3550 | File SQLite : 28
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 6
+Images traitées : 3600 | File SQLite : 20
+Lot confirmé : 28 empreintes | File restante : 7
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 3650 | File SQLite : 16
+Lot confirmé : 27 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 7
+Images traitées : 3700 | File SQLite : 8
+Lot confirmé : 30 empreintes | File restante : 5
+Images traitées : 3750 | File SQLite : 28
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 3800 | File SQLite : 23
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 3850 | File SQLite : 17
+Lot confirmé : 27 empreintes | File restante : 5
+Lot confirmé : 26 empreintes | File restante : 4
+Lot confirmé : 12 empreintes | File restante : 0
+
+--- Bilan de la simulation résiliente ---
+Trajet : 8295951a-e234-4e53-b80d-f688070821ff
+Images attendues : 3898
+Images traitées : 3898
+Empreintes confirmées : 3898
+Empreintes restantes dans SQLite : 0
+Nombre de lots : 129
+Échecs de transmission : 13
+File maximale observée : 438
+Durée de lecture : 91.41 s
+Durée totale : 92.37 s
+FPS effectifs : 42.65
+Erreurs du thread : []
+Empreintes présentes dans Supabase : 3898
+SIMULATION RÉSILIENTE VALIDÉE
+Base locale conservée : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/8295951a-e234-4e53-b80d-f688070821ff.db
