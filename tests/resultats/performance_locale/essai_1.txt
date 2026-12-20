@@ -1,0 +1,22 @@
+
+--- Résultat ---
+date_test : 2026-12-20T13:44:21.729188+00:00
+hachage : False
+fps_video : 50.0
+nombre_images : 3898
+temps_decodage_s : 27.811
+temps_hachage_s : 0
+duree_totale_s : 27.825
+fps_traitement : 140.09
+
+--- Résultat ---
+date_test : 2026-12-20T13:45:51.186160+00:00
+hachage : True
+fps_video : 50.0
+nombre_images : 3898
+temps_decodage_s : 11.332
+temps_hachage_s : 78.085
+duree_totale_s : 89.435
+fps_traitement : 43.58
+
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/performance_locale/comparaison_locale.csv

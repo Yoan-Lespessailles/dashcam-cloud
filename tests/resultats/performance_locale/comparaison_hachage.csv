@@ -1,0 +1,7 @@
+methode;nombre_images;temps_total_s;temps_hachage_s;hachage_moyen_ms;fps_effectifs;date_test;conforme
+tobytes;3898;87.703;76.688;19.674;44.45;2026-12-20T16:01:06;True
+direct;3898;75.07;65.529;16.811;51.92;2026-12-20T16:01:06;True
+tobytes;3898;87.834;76.943;19.739;44.38;2026-12-20T16:13:55;True
+direct;3898;74.583;64.998;16.675;52.26;2026-12-20T16:13:55;True
+tobytes;3898;87.816;76.866;19.719;44.39;2026-12-20T16:17:49;True
+direct;3898;76.877;67.429;17.298;50.7;2026-12-20T16:17:49;True

@@ -1,0 +1,3 @@
+date_test;hachage;fps_video;nombre_images;temps_decodage_s;temps_hachage_s;duree_totale_s;fps_traitement
+2026-12-20T13:44:21.729188+00:00;False;50.0;3898;27.811;0;27.825;140.09
+2026-12-20T13:45:51.186160+00:00;True;50.0;3898;11.332;78.085;89.435;43.58
