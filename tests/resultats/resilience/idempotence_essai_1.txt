@@ -1,0 +1,30 @@
+Compte connecté : conducteur1@exemple.com
+Trajet créé : 0ca8791c-6bf1-4aef-9b01-89d034188b4b
+
+--- Test 1 : insertion initiale ---
+Empreintes présentes : 3
+TEST 1 VALIDÉ
+
+--- Test 2 : retransmission identique ---
+Empreintes présentes : 3
+État de la base inchangé.
+TEST 2 VALIDÉ
+
+--- Test 3 : retransmission avec nouveaux UUID ---
+Empreintes présentes : 3
+État de la base inchangé.
+TEST 3 VALIDÉ
+
+--- Test 4 : tentative d'écrasement ---
+Empreintes présentes : 3
+État de la base inchangé.
+Différence de hash détectée : True
+Hash original conservé.
+TEST 4 VALIDÉ
+
+--- Bilan du test d'idempotence ---
+Trajet : 0ca8791c-6bf1-4aef-9b01-89d034188b4b
+Empreintes attendues : 3
+Empreintes présentes : 3
+Tests validés : 4/4
+TEST D'IDEMPOTENCE VALIDÉ
