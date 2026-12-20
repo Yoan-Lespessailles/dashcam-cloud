@@ -134,7 +134,7 @@ try:
             date_capture = datetime.now(timezone.utc).isoformat()
 
             # Calcul de l'empreinte SHA-256
-            hash_image = hashlib.sha256(image.tobytes()).hexdigest()
+            hash_image = hashlib.sha256(image).hexdigest()
 
             empreinte = {
                 "id": str(uuid4()),

@@ -1,0 +1,4 @@
+date_test;trajet_id;fps;intervalle_ms;images_decodees;empreintes_confirmees;empreintes_en_base;nombre_lots;latence_moyenne_ms;latence_maximale_ms;duree_lecture_s;duree_totale_s;nombre_erreurs
+2026-12-20T15:34:53.315105+00:00;2e31bc47-f262-4936-83bb-718afffc9839;50.0;200.0;3898;3898;3898;373;61.37;560.5;78.27;78.32;0
+2026-12-20T15:39:32.777921+00:00;87647ac1-edd7-4947-ad5a-976e7e025379;50.0;200.0;3898;3898;3898;372;56.33;391.33;77.96;78.01;0
+2026-12-20T15:43:25.241157+00:00;6b3e599b-4cac-4c9c-b6bb-efca56db8164;50.0;200.0;3898;3898;3898;392;59.19;317.37;82.67;82.72;0
