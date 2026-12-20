@@ -1,0 +1,110 @@
+Compte connecté : conducteur1@exemple.com
+FPS : 50.0
+Nombre d'images attendu : 3898
+Intervalle d'envoi : 1000.0 ms
+Trajet créé : c88afed0-5864-4b57-aa30-fbb9c0081d06
+Lot transmis : 38 empreintes | Requête : 79.93 ms | Attente : 0.25 ms | Bout en bout max : 1031.34 ms
+Lot transmis : 52 empreintes | Requête : 119.20 ms | Attente : 0.06 ms | Bout en bout max : 1126.52 ms
+Lot transmis : 49 empreintes | Requête : 66.48 ms | Attente : 0.07 ms | Bout en bout max : 1070.23 ms
+Lot transmis : 53 empreintes | Requête : 79.65 ms | Attente : 0.05 ms | Bout en bout max : 1075.93 ms
+Lot transmis : 51 empreintes | Requête : 57.84 ms | Attente : 0.06 ms | Bout en bout max : 1054.70 ms
+Lot transmis : 51 empreintes | Requête : 72.15 ms | Attente : 0.07 ms | Bout en bout max : 1071.36 ms
+Lot transmis : 54 empreintes | Requête : 123.57 ms | Attente : 0.07 ms | Bout en bout max : 1127.13 ms
+Lot transmis : 52 empreintes | Requête : 61.51 ms | Attente : 0.08 ms | Bout en bout max : 1069.37 ms
+Lot transmis : 49 empreintes | Requête : 93.77 ms | Attente : 0.05 ms | Bout en bout max : 1093.13 ms
+Lot transmis : 46 empreintes | Requête : 65.74 ms | Attente : 0.06 ms | Bout en bout max : 1069.33 ms
+Lot transmis : 47 empreintes | Requête : 70.51 ms | Attente : 0.06 ms | Bout en bout max : 1073.73 ms
+Lot transmis : 53 empreintes | Requête : 86.91 ms | Attente : 0.07 ms | Bout en bout max : 1098.31 ms
+Lot transmis : 52 empreintes | Requête : 84.85 ms | Attente : 0.09 ms | Bout en bout max : 1097.16 ms
+Lot transmis : 55 empreintes | Requête : 79.90 ms | Attente : 0.06 ms | Bout en bout max : 1092.02 ms
+Lot transmis : 54 empreintes | Requête : 68.12 ms | Attente : 0.07 ms | Bout en bout max : 1074.27 ms
+Lot transmis : 50 empreintes | Requête : 57.71 ms | Attente : 0.07 ms | Bout en bout max : 1075.11 ms
+Lot transmis : 52 empreintes | Requête : 71.70 ms | Attente : 0.06 ms | Bout en bout max : 1081.02 ms
+Lot transmis : 51 empreintes | Requête : 51.72 ms | Attente : 0.05 ms | Bout en bout max : 1059.66 ms
+Lot transmis : 49 empreintes | Requête : 63.84 ms | Attente : 0.07 ms | Bout en bout max : 1077.90 ms
+Lot transmis : 50 empreintes | Requête : 58.55 ms | Attente : 0.05 ms | Bout en bout max : 1073.50 ms
+Lot transmis : 53 empreintes | Requête : 58.34 ms | Attente : 0.05 ms | Bout en bout max : 1058.52 ms
+Lot transmis : 50 empreintes | Requête : 65.76 ms | Attente : 0.06 ms | Bout en bout max : 1062.06 ms
+Lot transmis : 50 empreintes | Requête : 61.34 ms | Attente : 0.06 ms | Bout en bout max : 1068.41 ms
+Lot transmis : 47 empreintes | Requête : 61.42 ms | Attente : 0.05 ms | Bout en bout max : 1064.30 ms
+Lot transmis : 53 empreintes | Requête : 66.56 ms | Attente : 0.07 ms | Bout en bout max : 1075.98 ms
+Lot transmis : 52 empreintes | Requête : 68.07 ms | Attente : 0.06 ms | Bout en bout max : 1076.77 ms
+Lot transmis : 51 empreintes | Requête : 61.89 ms | Attente : 0.06 ms | Bout en bout max : 1077.96 ms
+Lot transmis : 49 empreintes | Requête : 62.58 ms | Attente : 0.07 ms | Bout en bout max : 1074.58 ms
+Lot transmis : 52 empreintes | Requête : 65.59 ms | Attente : 0.06 ms | Bout en bout max : 1062.14 ms
+Lot transmis : 50 empreintes | Requête : 187.57 ms | Attente : 0.06 ms | Bout en bout max : 1184.08 ms
+Lot transmis : 51 empreintes | Requête : 77.33 ms | Attente : 0.06 ms | Bout en bout max : 1093.21 ms
+Lot transmis : 50 empreintes | Requête : 56.73 ms | Attente : 0.06 ms | Bout en bout max : 1057.66 ms
+Lot transmis : 50 empreintes | Requête : 58.07 ms | Attente : 0.05 ms | Bout en bout max : 1075.59 ms
+Lot transmis : 48 empreintes | Requête : 59.31 ms | Attente : 0.07 ms | Bout en bout max : 1068.21 ms
+Lot transmis : 51 empreintes | Requête : 58.11 ms | Attente : 0.06 ms | Bout en bout max : 1062.85 ms
+Lot transmis : 54 empreintes | Requête : 78.98 ms | Attente : 0.05 ms | Bout en bout max : 1096.84 ms
+Lot transmis : 51 empreintes | Requête : 65.85 ms | Attente : 0.05 ms | Bout en bout max : 1074.63 ms
+Lot transmis : 50 empreintes | Requête : 59.12 ms | Attente : 0.06 ms | Bout en bout max : 1073.75 ms
+Lot transmis : 49 empreintes | Requête : 64.71 ms | Attente : 0.06 ms | Bout en bout max : 1071.60 ms
+Lot transmis : 52 empreintes | Requête : 57.65 ms | Attente : 0.05 ms | Bout en bout max : 1071.35 ms
+Lot transmis : 47 empreintes | Requête : 64.81 ms | Attente : 0.06 ms | Bout en bout max : 1078.20 ms
+Lot transmis : 47 empreintes | Requête : 80.19 ms | Attente : 0.05 ms | Bout en bout max : 1085.53 ms
+Lot transmis : 52 empreintes | Requête : 69.24 ms | Attente : 0.07 ms | Bout en bout max : 1067.27 ms
+Lot transmis : 54 empreintes | Requête : 81.93 ms | Attente : 0.07 ms | Bout en bout max : 1090.74 ms
+Lot transmis : 49 empreintes | Requête : 59.30 ms | Attente : 0.07 ms | Bout en bout max : 1056.77 ms
+Lot transmis : 55 empreintes | Requête : 75.32 ms | Attente : 0.06 ms | Bout en bout max : 1085.00 ms
+Lot transmis : 47 empreintes | Requête : 60.59 ms | Attente : 0.06 ms | Bout en bout max : 1066.08 ms
+Lot transmis : 54 empreintes | Requête : 81.87 ms | Attente : 0.07 ms | Bout en bout max : 1092.19 ms
+Lot transmis : 50 empreintes | Requête : 65.42 ms | Attente : 0.07 ms | Bout en bout max : 1067.03 ms
+Lot transmis : 51 empreintes | Requête : 58.00 ms | Attente : 0.06 ms | Bout en bout max : 1063.57 ms
+Lot transmis : 50 empreintes | Requête : 66.65 ms | Attente : 0.06 ms | Bout en bout max : 1062.77 ms
+Lot transmis : 51 empreintes | Requête : 70.71 ms | Attente : 0.07 ms | Bout en bout max : 1087.05 ms
+Lot transmis : 49 empreintes | Requête : 51.71 ms | Attente : 0.06 ms | Bout en bout max : 1047.99 ms
+Lot transmis : 49 empreintes | Requête : 69.16 ms | Attente : 0.07 ms | Bout en bout max : 1084.88 ms
+Lot transmis : 53 empreintes | Requête : 66.63 ms | Attente : 0.07 ms | Bout en bout max : 1064.04 ms
+Lot transmis : 51 empreintes | Requête : 60.00 ms | Attente : 0.06 ms | Bout en bout max : 1072.39 ms
+Lot transmis : 50 empreintes | Requête : 57.75 ms | Attente : 0.31 ms | Bout en bout max : 1069.36 ms
+Lot transmis : 50 empreintes | Requête : 59.59 ms | Attente : 0.07 ms | Bout en bout max : 1064.90 ms
+Lot transmis : 50 empreintes | Requête : 53.02 ms | Attente : 0.05 ms | Bout en bout max : 1055.24 ms
+Lot transmis : 51 empreintes | Requête : 59.51 ms | Attente : 0.07 ms | Bout en bout max : 1056.35 ms
+Lot transmis : 50 empreintes | Requête : 104.26 ms | Attente : 0.06 ms | Bout en bout max : 1102.70 ms
+Lot transmis : 51 empreintes | Requête : 93.05 ms | Attente : 0.06 ms | Bout en bout max : 1096.05 ms
+Lot transmis : 51 empreintes | Requête : 64.29 ms | Attente : 0.06 ms | Bout en bout max : 1080.28 ms
+Lot transmis : 50 empreintes | Requête : 55.52 ms | Attente : 0.05 ms | Bout en bout max : 1052.74 ms
+Lot transmis : 51 empreintes | Requête : 55.96 ms | Attente : 0.06 ms | Bout en bout max : 1070.82 ms
+Lot transmis : 50 empreintes | Requête : 48.72 ms | Attente : 0.06 ms | Bout en bout max : 1044.78 ms
+Lot transmis : 51 empreintes | Requête : 50.35 ms | Attente : 0.06 ms | Bout en bout max : 1066.00 ms
+Lot transmis : 50 empreintes | Requête : 61.94 ms | Attente : 0.05 ms | Bout en bout max : 1062.90 ms
+Lot transmis : 51 empreintes | Requête : 65.50 ms | Attente : 0.05 ms | Bout en bout max : 1076.38 ms
+Lot transmis : 51 empreintes | Requête : 180.26 ms | Attente : 0.05 ms | Bout en bout max : 1196.17 ms
+Lot transmis : 51 empreintes | Requête : 50.95 ms | Attente : 0.06 ms | Bout en bout max : 1066.58 ms
+Lot transmis : 51 empreintes | Requête : 52.21 ms | Attente : 0.06 ms | Bout en bout max : 1066.27 ms
+Lot transmis : 49 empreintes | Requête : 63.89 ms | Attente : 0.08 ms | Bout en bout max : 1065.00 ms
+Lot transmis : 50 empreintes | Requête : 60.06 ms | Attente : 0.07 ms | Bout en bout max : 1058.21 ms
+Lot transmis : 49 empreintes | Requête : 59.49 ms | Attente : 0.05 ms | Bout en bout max : 1073.76 ms
+Lot transmis : 51 empreintes | Requête : 56.95 ms | Attente : 0.07 ms | Bout en bout max : 1066.49 ms
+Lot transmis : 53 empreintes | Requête : 68.99 ms | Attente : 0.05 ms | Bout en bout max : 1082.03 ms
+Lot transmis : 7 empreintes | Requête : 54.93 ms | Attente : 0.07 ms | Bout en bout max : 180.17 ms
+
+--- Latences des requêtes ---
+Latence moyenne : 70.09 ms
+Latence maximale : 187.57 ms
+
+--- Mesures complémentaires ---
+Attente moyenne en file : 0.07 ms
+Attente maximale en file : 0.31 ms
+Latence moyenne de bout en bout : 581.05 ms
+Latence maximale de bout en bout : 1196.17 ms
+95e percentile de bout en bout : 1036.38 ms
+Nombre maximal d'images non confirmées : 61
+
+--- Bilan de la simulation ---
+Trajet : c88afed0-5864-4b57-aa30-fbb9c0081d06
+FPS de la vidéo : 50.0
+FPS effectifs : 50.0
+Intervalle d'envoi : 1000.0 ms
+Images décodées : 3898
+Empreintes confirmées : 3898
+Empreintes présentes en base : 3898
+Nombre de lots : 78
+Lots en erreur : 0
+Durée de lecture : 77.97 secondes
+Durée totale : 78.02 secondes
+SIMULATION VALIDÉE
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/comparaison_intervalles.csv

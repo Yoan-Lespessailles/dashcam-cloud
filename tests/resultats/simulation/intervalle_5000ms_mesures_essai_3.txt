@@ -1,0 +1,48 @@
+Compte connecté : conducteur1@exemple.com
+FPS : 50.0
+Nombre d'images attendu : 3898
+Intervalle d'envoi : 5000.0 ms
+Trajet créé : f434ad2a-4d72-4bd4-a20f-32df51b2a0b2
+Lot transmis : 244 empreintes | Requête : 166.47 ms | Attente : 0.30 ms | Bout en bout max : 5113.03 ms
+Lot transmis : 255 empreintes | Requête : 112.36 ms | Attente : 0.07 ms | Bout en bout max : 5121.46 ms
+Lot transmis : 251 empreintes | Requête : 135.76 ms | Attente : 0.06 ms | Bout en bout max : 5145.83 ms
+Lot transmis : 251 empreintes | Requête : 179.50 ms | Attente : 0.05 ms | Bout en bout max : 5192.04 ms
+Lot transmis : 253 empreintes | Requête : 117.86 ms | Attente : 0.06 ms | Bout en bout max : 5133.02 ms
+Lot transmis : 249 empreintes | Requête : 128.28 ms | Attente : 0.05 ms | Bout en bout max : 5130.28 ms
+Lot transmis : 249 empreintes | Requête : 152.44 ms | Attente : 0.07 ms | Bout en bout max : 5151.27 ms
+Lot transmis : 251 empreintes | Requête : 147.66 ms | Attente : 0.05 ms | Bout en bout max : 5145.13 ms
+Lot transmis : 251 empreintes | Requête : 237.91 ms | Attente : 0.07 ms | Bout en bout max : 5239.11 ms
+Lot transmis : 252 empreintes | Requête : 158.90 ms | Attente : 0.05 ms | Bout en bout max : 5174.29 ms
+Lot transmis : 250 empreintes | Requête : 113.90 ms | Attente : 0.06 ms | Bout en bout max : 5109.50 ms
+Lot transmis : 251 empreintes | Requête : 111.55 ms | Attente : 0.07 ms | Bout en bout max : 5127.20 ms
+Lot transmis : 251 empreintes | Requête : 159.59 ms | Attente : 0.05 ms | Bout en bout max : 5174.98 ms
+Lot transmis : 250 empreintes | Requête : 111.09 ms | Attente : 0.06 ms | Bout en bout max : 5106.71 ms
+Lot transmis : 250 empreintes | Requête : 115.70 ms | Attente : 0.06 ms | Bout en bout max : 5111.20 ms
+Lot transmis : 140 empreintes | Requête : 83.83 ms | Attente : 0.07 ms | Bout en bout max : 2883.13 ms
+
+--- Latences des requêtes ---
+Latence moyenne : 139.55 ms
+Latence maximale : 237.91 ms
+
+--- Mesures complémentaires ---
+Attente moyenne en file : 0.08 ms
+Attente maximale en file : 0.3 ms
+Latence moyenne de bout en bout : 2615.96 ms
+Latence maximale de bout en bout : 5239.11 ms
+95e percentile de bout en bout : 4891.69 ms
+Nombre maximal d'images non confirmées : 263
+
+--- Bilan de la simulation ---
+Trajet : f434ad2a-4d72-4bd4-a20f-32df51b2a0b2
+FPS de la vidéo : 50.0
+FPS effectifs : 50.0
+Intervalle d'envoi : 5000.0 ms
+Images décodées : 3898
+Empreintes confirmées : 3898
+Empreintes présentes en base : 3898
+Nombre de lots : 16
+Lots en erreur : 0
+Durée de lecture : 77.96 secondes
+Durée totale : 78.05 secondes
+SIMULATION VALIDÉE
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/comparaison_intervalles.csv
