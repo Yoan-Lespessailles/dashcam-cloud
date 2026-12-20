@@ -1,0 +1,127 @@
+Compte connecté : conducteur1@exemple.com
+
+--- Calcul des empreintes de référence ---
+Empreintes de référence : 3898
+
+--- Coupure 5 s - Essai 1 ---
+Trajet : 3fb38f19-7cce-4936-b428-272ef2ffe18a
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 5 s - Essai 2 ---
+Trajet : 076e2814-3833-4dc9-a1e1-b23151939675
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 5 s - Essai 3 ---
+Trajet : 8295951a-e234-4e53-b80d-f688070821ff
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 30 s - Essai 1 ---
+Trajet : d3744405-eaaa-430e-9687-9fd29517f44d
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 30 s - Essai 2 ---
+Trajet : 28b9e521-24da-423d-9e6f-c8d76429b1f1
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 30 s - Essai 3 ---
+Trajet : 6e7d0513-7f28-47d3-8498-917b6a320427
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 60 s - Essai 1 ---
+Trajet : de81835d-ebd8-4c32-a8c5-97c399308a8c
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 60 s - Essai 2 ---
+Trajet : eefca5e6-6b6f-4ab6-b4c5-d51996ca49f5
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Coupure 60 s - Essai 3 ---
+Trajet : 0835d7e0-8c52-46b8-96ad-f2a15f9792aa
+Empreintes attendues : 3898
+Empreintes récupérées : 3898
+Premier numéro : 0
+Dernier numéro : 3897
+Numéros manquants : 0
+Numéros inattendus : 0
+Numéros en double : 0
+Hashs non conformes : 0
+Ordre de consultation correct : True
+TEST DE CONTINUITÉ VALIDÉ
+
+--- Bilan général ---
+Tests effectués : 9
+Tests validés : 9
+Tests non validés : 0
+VALIDATION GLOBALE RÉUSSIE
