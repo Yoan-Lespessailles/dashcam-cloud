@@ -1,0 +1,46 @@
+
+--- Méthode : SEQUENTIEL ---
+date_test : 2026-12-21T09:06:56.703689+00:00
+essai : 1
+methode : sequentiel
+fps_video : 50.0
+nombre_images : 3898
+temps_total_s : 81.898
+temps_decodage_s : 9.234
+temps_hachage_s : 67.338
+temps_ecriture_s : 5.039
+ecriture_moyenne_ms : 1.2928
+ecriture_maximale_ms : 12.4618
+persistance_moyenne_ms : 1.3324
+persistance_maximale_ms : 12.5004
+empreintes_non_persistees_max : 1
+traitement_moyen_ms : 21.01
+fps_effectifs : 47.6
+
+--- Méthode : PARALLELE ---
+date_test : 2026-12-21T09:08:12.874465+00:00
+essai : 1
+methode : parallele
+fps_video : 50.0
+nombre_images : 3898
+temps_total_s : 76.112
+temps_decodage_s : 9.442
+temps_hachage_s : 66.288
+temps_ecriture_s : 6.996
+ecriture_moyenne_ms : 1.7948
+ecriture_maximale_ms : 19.9216
+persistance_moyenne_ms : 1.8959
+persistance_maximale_ms : 20.0245
+empreintes_non_persistees_max : 2
+traitement_moyen_ms : 19.526
+fps_effectifs : 51.21
+
+--- Vérification de conformité ---
+Empreintes identiques : True
+
+--- Comparaison ---
+Gain temporel : 5.786 s
+Réduction du temps : 7.06 %
+Facteur d'accélération : 1.076
+
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/parallelisation_sqlite/comparaison_parallelisation.csv

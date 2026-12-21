@@ -1,0 +1,7 @@
+date_test;essai;methode;fps_video;nombre_images;temps_total_s;temps_decodage_s;temps_hachage_s;temps_ecriture_s;ecriture_moyenne_ms;ecriture_maximale_ms;persistance_moyenne_ms;persistance_maximale_ms;empreintes_non_persistees_max;traitement_moyen_ms;fps_effectifs;empreintes_identiques
+2026-12-21T09:06:56.703689+00:00;1;sequentiel;50.0;3898;81.898;9.234;67.338;5.039;1.2928;12.4618;1.3324;12.5004;1;21.01;47.6;True
+2026-12-21T09:08:12.874465+00:00;1;parallele;50.0;3898;76.112;9.442;66.288;6.996;1.7948;19.9216;1.8959;20.0245;2;19.526;51.21;True
+2026-12-21T09:09:57.136689+00:00;2;parallele;50.0;3898;77.182;9.871;66.902;7.206;1.8486;13.7475;1.9578;13.8498;1;19.8;50.5;True
+2026-12-21T09:11:17.656266+00:00;2;sequentiel;50.0;3898;80.467;9.228;66.399;4.55;1.1672;15.6314;1.207;15.6712;1;20.643;48.44;True
+2026-12-21T09:13:26.825040+00:00;3;sequentiel;50.0;3898;81.791;9.362;67.084;5.056;1.2972;22.9454;1.337;22.9894;1;20.983;47.66;True
+2026-12-21T09:14:44.209035+00:00;3;parallele;50.0;3898;77.331;10.033;66.882;7.004;1.7969;18.6661;1.9069;18.7602;2;19.839;50.41;True
