@@ -1,0 +1,249 @@
+Compte connecté : conducteur1@exemple.com
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/1c7c320b-4411-480c-b6bb-1b7906adc19e.db
+Trajet créé : 1c7c320b-4411-480c-b6bb-1b7906adc19e
+Lot confirmé : 15 empreintes | File restante : 15
+Lot confirmé : 28 empreintes | File restante : 5
+Images traitées : 50 | File SQLite (dernier commit) : 6
+Lot confirmé : 17 empreintes | File restante : 5
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 100 | File SQLite (dernier commit) : 13
+Lot confirmé : 24 empreintes | File restante : 8
+Lot confirmé : 31 empreintes | File restante : 6
+Images traitées : 150 | File SQLite (dernier commit) : 8
+Lot confirmé : 26 empreintes | File restante : 7
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 200 | File SQLite (dernier commit) : 32
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 250 | File SQLite (dernier commit) : 29
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 300 | File SQLite (dernier commit) : 28
+Lot confirmé : 28 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 350 | File SQLite (dernier commit) : 20
+Lot confirmé : 24 empreintes | File restante : 8
+Lot confirmé : 32 empreintes | File restante : 4
+Images traitées : 400 | File SQLite (dernier commit) : 14
+Lot confirmé : 23 empreintes | File restante : 6
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 450 | File SQLite (dernier commit) : 13
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 500 | File SQLite (dernier commit) : 10
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 30 empreintes | File restante : 5
+Images traitées : 550 | File SQLite (dernier commit) : 35
+Lot confirmé : 26 empreintes | File restante : 4
+Images traitées : 600 | File SQLite (dernier commit) : 29
+Lot confirmé : 26 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 5
+Images traitées : 650 | File SQLite (dernier commit) : 28
+Lot confirmé : 27 empreintes | File restante : 4
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 700 | File SQLite (dernier commit) : 24
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 750 | File SQLite (dernier commit) : 21
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 3
+Images traitées : 800 | File SQLite (dernier commit) : 15
+Lot confirmé : 23 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 2
+Images traitées : 850 | File SQLite (dernier commit) : 13
+Lot confirmé : 22 empreintes | File restante : 11
+Lot confirmé : 37 empreintes | File restante : 4
+Images traitées : 900 | File SQLite (dernier commit) : 41
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 950 | File SQLite (dernier commit) : 28
+Lot confirmé : 28 empreintes | File restante : 3
+Lot confirmé : 28 empreintes | File restante : 3
+Images traitées : 1000 | File SQLite (dernier commit) : 22
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 1050 | File SQLite (dernier commit) : 17
+Lot confirmé : 24 empreintes | File restante : 7
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 1100 | File SQLite (dernier commit) : 13
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 32 empreintes | File restante : 4
+Images traitées : 1150 | File SQLite (dernier commit) : 5
+Lot confirmé : 25 empreintes | File restante : 6
+Images traitées : 1200 | File SQLite (dernier commit) : 30
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 27 empreintes | File restante : 4
+Images traitées : 1250 | File SQLite (dernier commit) : 25
+Lot confirmé : 24 empreintes | File restante : 4
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 1300 | File SQLite (dernier commit) : 22
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 1350 | File SQLite (dernier commit) : 19
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 1400 | File SQLite (dernier commit) : 15
+Lot confirmé : 26 empreintes | File restante : 7
+Lot confirmé : 33 empreintes | File restante : 5
+Images traitées : 1450 | File SQLite (dernier commit) : 6
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 3
+Images traitées : 1500 | File SQLite (dernier commit) : 4
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 1550 | File SQLite (dernier commit) : 28
+Lot confirmé : 27 empreintes | File restante : 4
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 1600 | File SQLite (dernier commit) : 25
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 31 empreintes | File restante : 8
+Images traitées : 1650 | File SQLite (dernier commit) : 18
+Lot confirmé : 28 empreintes | File restante : 6
+Lot confirmé : 28 empreintes | File restante : 3
+Images traitées : 1700 | File SQLite (dernier commit) : 12
+Lot confirmé : 24 empreintes | File restante : 7
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 1750 | File SQLite (dernier commit) : 8
+Lot confirmé : 23 empreintes | File restante : 5
+Lot confirmé : 28 empreintes | File restante : 3
+Images traitées : 1800 | File SQLite (dernier commit) : 7
+Lot confirmé : 23 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 1850 | File SQLite (dernier commit) : 5
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 4
+Images traitées : 1900 | File SQLite (dernier commit) : 5
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 1950 | File SQLite (dernier commit) : 29
+Lot confirmé : 26 empreintes | File restante : 3
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 2
+Images traitées : 2000 | File SQLite (dernier commit) : 3
+Lot confirmé : 24 empreintes | File restante : 4
+Images traitées : 2050 | File SQLite (dernier commit) : 29
+Lot confirmé : 28 empreintes | File restante : 3
+Lot confirmé : 26 empreintes | File restante : 4
+Images traitées : 2100 | File SQLite (dernier commit) : 25
+Lot confirmé : 26 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 2150 | File SQLite (dernier commit) : 21
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 2200 | File SQLite (dernier commit) : 16
+Lot confirmé : 24 empreintes | File restante : 7
+Lot confirmé : 32 empreintes | File restante : 4
+Images traitées : 2250 | File SQLite (dernier commit) : 10
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 29 empreintes | File restante : 5
+Images traitées : 2300 | File SQLite (dernier commit) : 6
+Lot confirmé : 27 empreintes | File restante : 5
+Images traitées : 2350 | File SQLite (dernier commit) : 29
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 2400 | File SQLite (dernier commit) : 23
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 2450 | File SQLite (dernier commit) : 18
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 29 empreintes | File restante : 4
+Images traitées : 2500 | File SQLite (dernier commit) : 14
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 32 empreintes | File restante : 4
+Images traitées : 2550 | File SQLite (dernier commit) : 8
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 2600 | File SQLite (dernier commit) : 32
+Lot confirmé : 30 empreintes | File restante : 4
+Lot confirmé : 26 empreintes | File restante : 4
+Images traitées : 2650 | File SQLite (dernier commit) : 26
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 5
+Images traitées : 2700 | File SQLite (dernier commit) : 26
+Lot confirmé : 27 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 5
+Images traitées : 2750 | File SQLite (dernier commit) : 18
+Lot confirmé : 26 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 4
+Images traitées : 2800 | File SQLite (dernier commit) : 11
+Lot confirmé : 26 empreintes | File restante : 21
+Images traitées : 2850 | File SQLite (dernier commit) : 35
+Lot confirmé : 42 empreintes | File restante : 5
+Lot confirmé : 23 empreintes | File restante : 4
+Images traitées : 2900 | File SQLite (dernier commit) : 20
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 4
+Images traitées : 2950 | File SQLite (dernier commit) : 15
+Lot confirmé : 26 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 3000 | File SQLite (dernier commit) : 9
+Lot confirmé : 25 empreintes | File restante : 6
+Images traitées : 3050 | File SQLite (dernier commit) : 34
+Lot confirmé : 32 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 21 empreintes | File restante : 3
+Images traitées : 3100 | File SQLite (dernier commit) : 12
+Lot confirmé : 26 empreintes | File restante : 7
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 3150 | File SQLite (dernier commit) : 6
+Lot confirmé : 23 empreintes | File restante : 7
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 3200 | File SQLite (dernier commit) : 5
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 25 empreintes | File restante : 4
+Images traitées : 3250 | File SQLite (dernier commit) : 6
+Lot confirmé : 26 empreintes | File restante : 5
+Images traitées : 3300 | File SQLite (dernier commit) : 30
+Lot confirmé : 28 empreintes | File restante : 4
+Lot confirmé : 28 empreintes | File restante : 4
+Images traitées : 3350 | File SQLite (dernier commit) : 24
+Lot confirmé : 27 empreintes | File restante : 6
+Lot confirmé : 32 empreintes | File restante : 5
+Images traitées : 3400 | File SQLite (dernier commit) : 15
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 32 empreintes | File restante : 5
+Images traitées : 3450 | File SQLite (dernier commit) : 8
+Lot confirmé : 26 empreintes | File restante : 6
+Images traitées : 3500 | File SQLite (dernier commit) : 32
+Lot confirmé : 32 empreintes | File restante : 5
+Lot confirmé : 30 empreintes | File restante : 3
+Images traitées : 3550 | File SQLite (dernier commit) : 20
+Lot confirmé : 26 empreintes | File restante : 8
+Lot confirmé : 34 empreintes | File restante : 5
+Images traitées : 3600 | File SQLite (dernier commit) : 10
+Lot confirmé : 27 empreintes | File restante : 14
+Images traitées : 3650 | File SQLite (dernier commit) : 33
+Lot confirmé : 36 empreintes | File restante : 6
+Lot confirmé : 31 empreintes | File restante : 4
+Images traitées : 3700 | File SQLite (dernier commit) : 16
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 30 empreintes | File restante : 4
+Images traitées : 3750 | File SQLite (dernier commit) : 11
+Lot confirmé : 25 empreintes | File restante : 6
+Images traitées : 3800 | File SQLite (dernier commit) : 36
+Lot confirmé : 33 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 5
+Lot confirmé : 26 empreintes | File restante : 3
+Images traitées : 3850 | File SQLite (dernier commit) : 4
+Lot confirmé : 25 empreintes | File restante : 7
+Lot confirmé : 28 empreintes | File restante : 0
+
+--- Bilan de la simulation à trois threads ---
+Trajet : 1c7c320b-4411-480c-b6bb-1b7906adc19e
+Images attendues : 3898
+Images traitées : 3898
+Empreintes confirmées : 3898
+Empreintes restantes dans SQLite : 0
+Nombre de lots : 144
+Échecs de transmission : 0
+File maximale observée : 47
+Durée de lecture : 92.66 s
+Durée totale : 93.34 s
+FPS effectifs : 42.07
+Erreurs du thread de transmission : []
+Erreur de traitement : None
+Empreintes persistées : 3898
+Hashes non confirmés maximum : 1
+Persistance moyenne (ms) : 2.544
+Persistance maximale (ms) : 37.767
+Confirmation cloud moyenne (ms) : 459.531
+Confirmation cloud maximale (ms) : 1216.172
+Empreintes présentes dans Supabase : 3898
+SIMULATION À TROIS THREADS VALIDÉE
+Base locale conservée : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/1c7c320b-4411-480c-b6bb-1b7906adc19e.db
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/simulation_trois_threads/comparaison_trois_threads.csv
