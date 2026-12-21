@@ -1,0 +1,65 @@
+{
+  "essai": 6,
+  "date": "2026-12-21T11:52:29.538938+01:00",
+  "systeme": "Linux-6.17.0-42-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "psutil": "7.2.2",
+  "processeur": "Intel(R) Core(TM) i5-4278U CPU @ 2.60GHz",
+  "coeurs_physiques": 2,
+  "processeurs_logiques": 4,
+  "ram_totale_mio": 7849,
+  "disques_observes": [
+    "sda"
+  ],
+  "montages": [
+    {
+      "device": "/dev/sda2",
+      "mountpoint": "/",
+      "fstype": "ext4"
+    },
+    {
+      "device": "/dev/sda1",
+      "mountpoint": "/boot/efi",
+      "fstype": "vfat"
+    }
+  ],
+  "capteurs_temperature": [
+    "temp_BAT0_temp_0_c",
+    "temp_applesmc_TA0P_0_c",
+    "temp_applesmc_TB0T_11_c",
+    "temp_applesmc_TB1T_22_c",
+    "temp_applesmc_TB2T_25_c",
+    "temp_applesmc_TBXT_26_c",
+    "temp_applesmc_TC0C_27_c",
+    "temp_applesmc_TC0E_28_c",
+    "temp_applesmc_TC0F_29_c",
+    "temp_applesmc_TC0P_30_c",
+    "temp_applesmc_TC1C_1_c",
+    "temp_applesmc_TCGC_2_c",
+    "temp_applesmc_TCSA_3_c",
+    "temp_applesmc_TCXC_4_c",
+    "temp_applesmc_TH0A_5_c",
+    "temp_applesmc_TH0B_6_c",
+    "temp_applesmc_TH0C_7_c",
+    "temp_applesmc_TH0F_8_c",
+    "temp_applesmc_TH0R_9_c",
+    "temp_applesmc_TH0V_10_c",
+    "temp_applesmc_TH0a_12_c",
+    "temp_applesmc_TH0b_13_c",
+    "temp_applesmc_TH0c_14_c",
+    "temp_applesmc_THSP_15_c",
+    "temp_applesmc_TM0P_16_c",
+    "temp_applesmc_TMLB_17_c",
+    "temp_applesmc_TPCD_18_c",
+    "temp_applesmc_TW0P_19_c",
+    "temp_applesmc_Th1H_20_c",
+    "temp_applesmc_Ts0P_21_c",
+    "temp_applesmc_Ts0S_23_c",
+    "temp_applesmc_Ts1S_24_c",
+    "temp_coretemp_Core 0_1_c",
+    "temp_coretemp_Core 1_2_c",
+    "temp_coretemp_Package id 0_0_c"
+  ],
+  "intervalle_s": 1.0,
+  "repos_s": 10.0
+}
