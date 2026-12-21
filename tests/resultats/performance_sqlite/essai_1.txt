@@ -1,0 +1,39 @@
+
+--- Méthode : RAM ---
+date_test : 2026-12-21T08:32:32.704285+00:00
+essai : 1
+methode : ram
+fps_video : 50.0
+nombre_images : 3898
+temps_total_s : 76.32
+temps_decodage_s : 9.47
+temps_hachage_s : 66.583
+temps_stockage_s : 0.002959
+stockage_moyen_ms : 0.0008
+stockage_maximal_ms : 0.0133
+traitement_moyen_ms : 19.579
+fps_effectifs : 51.07
+
+--- Méthode : SQLITE ---
+date_test : 2026-12-21T08:33:52.809211+00:00
+essai : 1
+methode : sqlite
+fps_video : 50.0
+nombre_images : 3898
+temps_total_s : 80.056
+temps_decodage_s : 9.133
+temps_hachage_s : 66.355
+temps_stockage_s : 4.3048
+stockage_moyen_ms : 1.1044
+stockage_maximal_ms : 20.4652
+traitement_moyen_ms : 20.538
+fps_effectifs : 48.69
+
+--- Vérification de conformité ---
+Empreintes identiques : True
+
+--- Comparaison ---
+Surcoût SQLite : 3.736 s
+Surcoût relatif : 4.9 %
+
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/performance_sqlite/comparaison_sqlite.csv

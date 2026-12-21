@@ -7,3 +7,4 @@ __pycache__/
 reset_mdp.pyvideos_test/*.mp4
 tests/videos_test/*.mp4
 reset_mdp.py
+tests/stockage_local/
