@@ -1,0 +1,362 @@
+Compte connecté : conducteur1@exemple.com
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/3fafd47a-629c-4879-a32a-864f0780b2f7.db
+Vidéo utilisée : video_test_30fps.mp4
+Cadence : 30.0 FPS
+Budget par image : 33.33 ms
+Trajet créé : 3fafd47a-629c-4879-a32a-864f0780b2f7
+DÉBUT DE LA SIMULATION
+Lot confirmé : 11 empreintes | File restante : 8
+Lot confirmé : 23 empreintes | File restante : 10
+Images lues : 50 | Tâches de hachage non récupérées : 0
+Lot confirmé : 30 empreintes | File restante : 10
+Lot confirmé : 25 empreintes | File restante : 6
+Images lues : 100 | Tâches de hachage non récupérées : 0
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Images lues : 150 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 17 empreintes | File restante : 6
+Images lues : 200 | Tâches de hachage non récupérées : 0
+Lot confirmé : 22 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Images lues : 250 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Images lues : 300 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 17 empreintes | File restante : 5
+Images lues : 350 | Tâches de hachage non récupérées : 0
+Lot confirmé : 23 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Images lues : 400 | Tâches de hachage non récupérées : 0
+Images lues : 450 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ReadTimeout - The read operation timed out
+Empreintes conservées localement.
+Images lues : 500 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 550 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 600 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 650 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 700 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 750 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 800 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 850 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 900 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 950 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1000 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1050 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1100 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1150 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1200 | Tâches de hachage non récupérées : 0
+RETOUR DU RÉSEAU
+Empreintes en attente : 829
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1250 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1300 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1350 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1400 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1450 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1500 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1550 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : ConnectError - [Errno -2] Name or service not known
+Empreintes conservées localement.
+Images lues : 1600 | Tâches de hachage non récupérées : 0
+Lot confirmé : 250 empreintes | File restante : 975
+Lot confirmé : 250 empreintes | File restante : 758
+Images lues : 1650 | Tâches de hachage non récupérées : 0
+Lot confirmé : 250 empreintes | File restante : 535
+RETARD RATTRAPÉ
+Lot confirmé : 250 empreintes | File restante : 310
+Images lues : 1700 | Tâches de hachage non récupérées : 0
+Lot confirmé : 250 empreintes | File restante : 86
+Lot confirmé : 102 empreintes | File restante : 4
+Images lues : 1750 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 1800 | Tâches de hachage non récupérées : 0
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 1850 | Tâches de hachage non récupérées : 0
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 1900 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Images lues : 1950 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Images lues : 2000 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 2050 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 2100 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Images lues : 2150 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 2
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 2200 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Images lues : 2250 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 2300 | Tâches de hachage non récupérées : 0
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 20 empreintes | File restante : 21
+Lot confirmé : 21 empreintes | File restante : 0
+
+--- Bilan de la simulation à 3 threads ---
+Trajet : 3fafd47a-629c-4879-a32a-864f0780b2f7
+Images attendues : 2339
+Images traitées : 2339
+Empreintes confirmées : 2339
+Empreintes restantes dans SQLite : 0
+Nombre de lots : 57
+Échecs de transmission : 72
+File maximale observée : 1225
+Durée de lecture : 77.98 s
+Durée totale : 80.04 s
+FPS effectifs : 29.99
+Erreurs du thread de transmission : []
+Erreur de traitement : None
+Empreintes persistées : 2339
+Hashes calculés non persistés maximum : 1
+Images capturées non persistées maximum : 2
+Signature de la séquence : 95f6fbdc522cc2ca43016487fbe1f969c96ee9e016e36a2cec8389d34c8d5656
+File de hachage maximale : 0
+Capture vers commit P95 (ms) : 38.417
+Persistance moyenne (ms) : 2.206
+Persistance maximale (ms) : 73.719
+Confirmation cloud moyenne (ms) : 12042.585
+Confirmation cloud maximale (ms) : 40855.824
+Empreintes présentes dans Supabase : 2339
+SIMULATION VALIDÉE
+Base locale conservée : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/3fafd47a-629c-4879-a32a-864f0780b2f7.db
+\n--- Bilan de la résilience ---
+date_test : 2026-12-22T06:39:00.471842+00:00
+essai : 1
+trajet_id : 3fafd47a-629c-4879-a32a-864f0780b2f7
+threads : 3
+workers_hash : 0
+file_hash_max : 0
+signature_sequence : 95f6fbdc522cc2ca43016487fbe1f969c96ee9e016e36a2cec8389d34c8d5656
+duree_persistance_s : 77.991
+cpu_processus_s : 128.351
+cpu_moyen_pct : 160.358
+images_avant_commit_max : 2
+capture_commit_moy_ms : 24.122
+capture_commit_p95_ms : 38.417
+capture_commit_max_ms : 295.219
+retard_decodage_p95_ms : 156.062
+retard_decodage_max_ms : 453.301
+images_soumises_hors_budget : 857
+fps_video : 30.0
+images_attendues : 2339
+images_traitees : 2339
+empreintes_persistees : 2339
+empreintes_confirmees : 2339
+empreintes_en_base : 2339
+empreintes_restantes : 0
+nombre_lots : 57
+nombre_echecs : 72
+file_sqlite_max : 1225
+duree_lecture_s : 77.984
+duree_totale_s : 80.04
+fps_effectifs : 29.99
+ecriture_moyenne_ms : 1.9748
+persistance_moyenne_ms : 2.2059
+persistance_maximale_ms : 73.7186
+hashes_non_persistes_max : 1
+confirmation_cloud_moyenne_ms : 12042.5846
+confirmation_cloud_maximale_ms : 40855.824
+simulation_validee : True
+erreur_traitement : None
+erreurs_transmission : []
+debut_coupure_s : 10
+duree_coupure_s : 30
+images_pendant_coupure : 900
+fps_pendant_coupure : 30.0
+echecs_simules : 0
+echecs_reels : 72
+file_reprise : 829
+premiere_confirmation_s : 13.592
+rattrapage_s : 16.456
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/coupure_reseau_reelle/comparaison_coupure_reelle.csv
+Détail : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/coupure_reseau_reelle/images_3threads_essai_1_3fafd47a.csv
+Détail : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/coupure_reseau_reelle/sqlite_3threads_essai_1_3fafd47a.csv
+Détail : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/coupure_reseau_reelle/cloud_3threads_essai_1_3fafd47a.csv
+
+--- Profilage (durées en ms) ---
+video | decodage_ms : moy. 4.934 | P95 13.517 | max 171.938
+video | hachage_ms : moy. 21.810 | P95 32.898 | max 220.129
+video | attente_ecriture_precedente_ms : moy. 0.021 | P95 0.063 | max 0.119
+video | attente_hash_ms : moy. 0.001 | P95 0.002 | max 0.062
+video | capture_vers_soumission_ms : moy. 22.008 | P95 33.187 | max 221.825
+video | capture_vers_commit_ms : moy. 24.122 | P95 38.417 | max 295.219
+video | retard_debut_ms : moy. 24.819 | P95 156.062 | max 453.301
+video | retard_fin_budget_ms : moy. 24.713 | P95 156.044 | max 453.288
+sqlite | attente_avant_ecriture_ms : moy. 0.231 | P95 0.625 | max 16.346
+sqlite | insertion_sqlite_ms : moy. 0.181 | P95 0.314 | max 60.003
+sqlite | commit_sqlite_ms : moy. 1.794 | P95 5.231 | max 20.615
+sqlite | persistance_ms : moy. 2.206 | P95 6.475 | max 73.719
+cloud_lot_confirme | lecture_sqlite_ms : moy. 0.362 | P95 1.137 | max 2.363
+cloud_lot_confirme | envoi_ms : moy. 125.028 | P95 461.525 | max 1546.212
+cloud_lot_confirme | relecture_ms : moy. 67.683 | P95 108.648 | max 130.285
+cloud_lot_confirme | verification_ms : moy. 0.275 | P95 2.048 | max 2.355
+cloud_lot_confirme | suppression_commit_ms : moy. 6.128 | P95 14.108 | max 152.358
+cloud_lot_confirme | attente_intervalle_ms : moy. 500.266 | P95 500.806 | max 503.283
+Détail : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/coupure_reseau_reelle/synthese_3threads_essai_1_3fafd47a.csv
+Budget par image (ms) : 33.333
+Images soumises hors budget : 857
+Attention : les temps des threads se chevauchent ; leurs totaux ne doivent pas être additionnés.
