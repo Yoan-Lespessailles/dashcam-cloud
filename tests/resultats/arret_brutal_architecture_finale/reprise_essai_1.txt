@@ -1,0 +1,30 @@
+Trajet interrompu : 55c9c466-d4e6-4041-aab7-ca5a4ab8ab1a
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/55c9c466-d4e6-4041-aab7-ca5a4ab8ab1a.db
+Nombre minimal d'empreintes attendues : 600
+Compte connecté : conducteur1@exemple.com
+
+--- Vérification de SQLite ---
+Intégrité SQLite : ok
+
+--- État avant reprise ---
+Empreintes en attente dans SQLite : 312
+Empreintes déjà dans Supabase : 288
+Empreintes uniques à conserver : 600
+Continuité avant reprise : VALIDÉE
+
+--- Reprise des transmissions ---
+Lot 1 confirmé : 250 empreintes
+Lot 2 confirmé : 62 empreintes
+
+--- Bilan du test de reprise ---
+Trajet : 55c9c466-d4e6-4041-aab7-ca5a4ab8ab1a
+Intégrité SQLite : ok
+Empreintes attendues : 600
+Empreintes récupérées : 312
+Nombre de lots : 2
+Empreintes finales dans Supabase : 600
+Empreintes restantes dans SQLite : 0
+Doublons : 0
+Continuité : True
+Conformité des empreintes : True
+TEST DE REPRISE VALIDÉ

@@ -1,0 +1,74 @@
+Compte connecté : conducteur1@exemple.com
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/stockage_local/55c9c466-d4e6-4041-aab7-ca5a4ab8ab1a.db
+Vidéo utilisée : video_test_30fps.mp4
+Cadence : 30.0 FPS
+Budget par image : 33.33 ms
+Trajet créé : 55c9c466-d4e6-4041-aab7-ca5a4ab8ab1a
+Lot confirmé : 15 empreintes | File restante : 8
+Lot confirmé : 23 empreintes | File restante : 7
+Images lues : 50 | Tâches de hachage non récupérées : 0
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Images lues : 100 | Tâches de hachage non récupérées : 0
+Lot confirmé : 21 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 15
+Images lues : 150 | Tâches de hachage non récupérées : 0
+Lot confirmé : 30 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Images lues : 200 | Tâches de hachage non récupérées : 0
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images lues : 250 | Tâches de hachage non récupérées : 0
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images lues : 300 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 350 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 400 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 450 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 500 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 550 | Tâches de hachage non récupérées : 0
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images lues : 600 | Tâches de hachage non récupérées : 0
+Images traitées : 600
+ARRÊT BRUTAL APRÈS COMMIT SQLITE
