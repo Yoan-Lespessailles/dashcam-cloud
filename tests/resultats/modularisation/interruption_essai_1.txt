@@ -1,0 +1,64 @@
+Trajet créé : 02192c7f-d457-493a-9b38-6fb9748d79a1
+Lot confirmé : 15 empreintes | File restante : 6
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Images traitées : 100
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 16 empreintes | File restante : 4
+Lot confirmé : 25 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Images traitées : 200
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 16 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 300
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images traitées : 400
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images traitées : 500
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+ÉCHEC DE TRANSMISSION : Réseau indisponible (simulation)
+Empreintes conservées localement.
+Images traitées : 600
+Images persistées : 600
+ARRÊT BRUTAL APRÈS COMMIT SQLITE

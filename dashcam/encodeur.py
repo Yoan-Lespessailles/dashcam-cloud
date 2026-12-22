@@ -1,0 +1,212 @@
+import time
+
+from uuid import uuid4
+from datetime import datetime, timezone
+from threading import Event
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
+
+from dashcam.configuration import DOSSIER_STOCKAGE_LOCAL
+from dashcam.acquisition import AcquisitionVideo
+from dashcam.hachage import calculer_empreinte
+from dashcam.stockage_local import StockageLocal
+from dashcam.stockage_cloud import StockageCloud
+from dashcam.transmission import Transmission
+
+
+class Encodeur:
+
+    def __init__(self, supabase, conducteur_id, vehicule_id):
+
+        self.cloud = StockageCloud(supabase)
+
+        self.conducteur_id = conducteur_id
+        self.vehicule_id = vehicule_id
+
+
+    def executer(self, chemin_video):
+
+        acquisition = AcquisitionVideo(chemin_video)
+
+        try:
+
+            return self.traiter_video(acquisition)
+
+        finally:
+
+            acquisition.fermer()
+
+
+    def traiter_video(self, acquisition):
+
+        # Création du trajet dans Supabase
+        trajet_id = self.cloud.creer_trajet(
+            self.conducteur_id,
+            self.vehicule_id
+        )
+
+        print("Trajet créé :", trajet_id, flush=True)
+
+        # Une base SQLite par trajet
+        chemin_bdd = (
+            DOSSIER_STOCKAGE_LOCAL / f"{trajet_id}.db"
+        )
+
+        # Événements de coordination
+        lecture_terminee = Event()
+        arret_transmission = Event()
+
+        transmission = Transmission(
+            chemin_bdd,
+            self.cloud
+        )
+
+        numero_image = 0
+        ecriture_precedente = None
+
+        # Deux threads supplémentaires :
+        # écriture SQLite et transmission cloud
+        with ThreadPoolExecutor(max_workers=1) as writer, \
+             ThreadPoolExecutor(max_workers=1) as sender:
+
+            # Connexion SQLite créée dans le thread d'écriture
+            stockage = writer.submit(
+                StockageLocal,
+                chemin_bdd
+            ).result()
+
+            try:
+
+                debut_simulation = time.monotonic()
+
+                # Démarrage du thread de transmission
+                future_transmission = sender.submit(
+                    transmission.executer,
+                    lecture_terminee,
+                    arret_transmission
+                )
+
+                # Thread principal : acquisition et hachage
+                while True:
+
+                    # Vérification du thread de transmission
+                    if future_transmission.done():
+
+                        future_transmission.result()
+
+                        raise RuntimeError(
+                            "Arrêt inattendu de la transmission."
+                        )
+
+                    # Respect de la cadence de la vidéo
+                    temps_cible = (
+                        debut_simulation
+                        + numero_image / acquisition.fps
+                    )
+
+                    attente = temps_cible - time.monotonic()
+
+                    if attente > 0:
+                        time.sleep(attente)
+
+                    # Lecture de l'image
+                    image = acquisition.lire_image()
+
+                    if image is None:
+                        break
+
+                    date_capture = datetime.now(
+                        timezone.utc
+                    ).isoformat()
+
+                    # Calcul SHA-256
+                    hash_image = calculer_empreinte(image)
+
+                    empreinte = (
+                        str(uuid4()),
+                        trajet_id,
+                        numero_image,
+                        hash_image,
+                        date_capture
+                    )
+
+                    # Attendre le commit précédent
+                    if ecriture_precedente is not None:
+
+                        ecriture_precedente.result()
+
+                    # Confier l'écriture au deuxième thread
+                    ecriture_precedente = writer.submit(
+                        stockage.enregistrer,
+                        empreinte
+                    )
+
+                    numero_image += 1
+
+                    if numero_image % 100 == 0:
+
+                        print(
+                            "Images traitées :", numero_image,
+                            flush=True
+                        )
+
+                # Attendre la dernière écriture SQLite
+                if ecriture_precedente is not None:
+
+                    ecriture_precedente.result()
+
+                duree_lecture = (
+                    time.monotonic() - debut_simulation
+                )
+
+                # La production ET la persistance sont terminées
+                lecture_terminee.set()
+
+                # Laisser le thread terminer ses transmissions
+                try:
+
+                    future_transmission.result(timeout=30)
+
+                except TimeoutError:
+
+                    print(
+                        "Synchronisation incomplète : "
+                        "les empreintes restantes sont conservées."
+                    )
+
+                    arret_transmission.set()
+
+                    future_transmission.result()
+
+                # Vérifier la file locale
+                restantes = writer.submit(
+                    stockage.compter
+                ).result()
+
+                duree_totale = (
+                    time.monotonic() - debut_simulation
+                )
+
+            finally:
+
+                arret_transmission.set()
+
+                # Fermeture dans le thread propriétaire
+                writer.submit(stockage.fermer).result()
+
+
+        return {
+            "trajet_id": trajet_id,
+            "fps_video": acquisition.fps,
+            "images_attendues": acquisition.nombre_images,
+            "images_traitees": numero_image,
+            "empreintes_confirmees":
+                transmission.empreintes_confirmees,
+            "empreintes_restantes": restantes,
+            "nombre_lots": transmission.nombre_lots,
+            "nombre_echecs": transmission.nombre_echecs,
+            "duree_lecture_s": round(duree_lecture, 3),
+            "duree_totale_s": round(duree_totale, 3),
+            "fps_effectifs": round(
+                numero_image / duree_lecture, 2
+            ) if duree_lecture > 0 else 0
+        }

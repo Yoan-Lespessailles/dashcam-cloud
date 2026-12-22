@@ -1,0 +1,23 @@
+Intégrité SQLite : VALIDÉE
+
+--- Avant reprise ---
+Trajet : 02192c7f-d457-493a-9b38-6fb9748d79a1
+Empreintes SQLite : 309
+Empreintes Supabase : 291
+Séquence avant reprise : CONFORME
+
+--- Reprise des transmissions ---
+Lot confirmé : 250 empreintes | File restante : 59
+Lot confirmé : 59 empreintes | File restante : 0
+
+--- Bilan de la reprise ---
+Empreintes attendues : 600
+Empreintes récupérées : 309
+Nombre de lots : 2
+Empreintes finales Supabase : 600
+Empreintes restantes SQLite : 0
+Doublons : 0
+Continuité : VALIDÉE
+Conformité : 100 %
+
+TEST DE REPRISE MODULARISÉE VALIDÉ

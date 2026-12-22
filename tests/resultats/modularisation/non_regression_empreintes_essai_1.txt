@@ -1,0 +1,13 @@
+Ancien trajet : e9435bad-3d7e-4c3d-9a61-0f5c6c4f1a9d
+Nouveau trajet : 087aab38-9cb6-4cb5-ae07-8b9656d1caa3
+Anciennes empreintes : 2339
+Nouvelles empreintes : 2339
+Continuité des deux séquences : VALIDÉE
+
+--- Bilan du test différentiel ---
+Empreintes comparées : 2339
+Empreintes identiques : 2339
+Empreintes différentes : 0
+Taux de conformité : 100.00 %
+
+TEST DE NON-RÉGRESSION VALIDÉ
