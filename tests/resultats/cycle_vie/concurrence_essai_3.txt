@@ -1,0 +1,43 @@
+
+--- Insertion avant finalisation ---
+Trajet : 2ef9a11f-0004-4e0a-85d6-4f61e4671e8d
+Transaction A exécutée, commit en attente.
+Blocage PostgreSQL confirmé
+Transaction A confirmée
+Transaction B : ACCEPTEE
+Erreur : 
+Durée : 2189.05 ms
+Statut final : termine
+Empreintes : 2
+TEST VALIDÉ
+Données de test supprimées
+
+--- Finalisation avant insertion ---
+Trajet : 3e141f6a-cf90-4637-b696-91d97725bead
+Transaction A exécutée, commit en attente.
+Blocage PostgreSQL confirmé
+Transaction A confirmée
+Transaction B : REFUSEE
+Erreur : Insertion interdite pour ce statut de trajet
+Durée : 2196.81 ms
+Statut final : termine
+Empreintes : 1
+TEST VALIDÉ
+Données de test supprimées
+
+--- Double finalisation ---
+Trajet : dadcfba6-ae25-4184-aa8c-b003ab7bac98
+Transaction A exécutée, commit en attente.
+Blocage PostgreSQL confirmé
+Transaction A confirmée
+Transaction B : ACCEPTEE
+Erreur : 
+Durée : 2182.69 ms
+Statut final : termine
+Empreintes : 1
+TEST VALIDÉ
+Données de test supprimées
+
+--- BILAN ---
+Scénarios validés : 3/3
+Résultats enregistrés dans : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/cycle_vie/comparaison_concurrence.csv

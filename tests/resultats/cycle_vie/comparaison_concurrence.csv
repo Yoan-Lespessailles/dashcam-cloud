@@ -1,0 +1,10 @@
+date_test;essai;scenario;trajet_id;blocage_confirme;resultat_attendu;resultat_observe;erreur;duree_transaction_b_ms;statut_final;empreintes_attendues;empreintes_presentes;valide
+2026-12-22T23:15:01.972141+00:00;1;Insertion avant finalisation;5f4b42f9-4d1b-402e-bf72-220aa3749528;True;ACCEPTEE;ACCEPTEE;;2185.45;termine;2;2;True
+2026-12-22T23:15:05.199187+00:00;1;Finalisation avant insertion;26a8dcfb-7afd-4919-9930-a79f725a45d0;True;REFUSEE;REFUSEE;Insertion interdite pour ce statut de trajet;2182.72;termine;1;1;True
+2026-12-22T23:15:08.402597+00:00;1;Double finalisation;e40cada0-72be-4c6b-98cb-a73f1f29f44f;True;ACCEPTEE;ACCEPTEE;;2181.82;termine;1;1;True
+2026-12-22T23:16:35.984281+00:00;2;Insertion avant finalisation;b4a3ccbc-6dbb-4781-9877-10c64125c8de;True;ACCEPTEE;ACCEPTEE;;2188.79;termine;2;2;True
+2026-12-22T23:16:39.203015+00:00;2;Finalisation avant insertion;9fce2d50-0e10-4216-b6db-9579d622711b;True;REFUSEE;REFUSEE;Insertion interdite pour ce statut de trajet;2183.19;termine;1;1;True
+2026-12-22T23:16:47.474802+00:00;2;Double finalisation;047573ca-64a2-45cb-9766-ac2d5e4db68f;True;ACCEPTEE;ACCEPTEE;;2185.86;termine;1;1;True
+2026-12-22T23:18:10.484428+00:00;3;Insertion avant finalisation;2ef9a11f-0004-4e0a-85d6-4f61e4671e8d;True;ACCEPTEE;ACCEPTEE;;2189.05;termine;2;2;True
+2026-12-22T23:18:13.793829+00:00;3;Finalisation avant insertion;3e141f6a-cf90-4637-b696-91d97725bead;True;REFUSEE;REFUSEE;Insertion interdite pour ce statut de trajet;2196.81;termine;1;1;True
+2026-12-22T23:18:17.030122+00:00;3;Double finalisation;dadcfba6-ae25-4184-aa8c-b003ab7bac98;True;ACCEPTEE;ACCEPTEE;;2182.69;termine;1;1;True
