@@ -16,7 +16,7 @@ class Transmission:
         self.empreintes_confirmees = 0
         self.nombre_lots = 0
         self.nombre_echecs = 0
-
+        self.nombre_echecs_rpc = 0
 
     def transmettre_lot(self, stockage):
 
@@ -62,6 +62,71 @@ class Transmission:
 
         return len(lot)
 
+    def synchroniser_cycle_vie(self, stockage):
+
+        trajet = stockage.recuperer_trajet()
+
+        if trajet is None:
+            return False
+
+        trajet_id = trajet["trajet_id"]
+
+        # Déclaration de la fin d'acquisition
+        if trajet["statut"] == "fin_acquisition":
+
+            try:
+
+                self.cloud.terminer_acquisition(
+                    trajet_id,
+                    trajet["date_fin"],
+                    trajet["nombre_images"]
+                )
+
+            except Exception as erreur:
+
+                self.nombre_echecs_rpc += 1
+
+                raise ErreurTransmission(
+                    f"RPC terminer_acquisition : {erreur}"
+                ) from erreur
+
+            stockage.marquer_synchronisation()
+
+            print(
+                "Fin d'acquisition confirmée par Supabase.",
+                flush=True
+            )
+
+            trajet = stockage.recuperer_trajet()
+
+        # Finalisation uniquement si la file est vide
+        if (
+            trajet["statut"] == "synchronisation"
+            and stockage.compter() == 0
+        ):
+
+            try:
+
+                self.cloud.finaliser_trajet(trajet_id)
+
+            except Exception as erreur:
+
+                self.nombre_echecs_rpc += 1
+
+                raise ErreurTransmission(
+                    f"RPC finaliser_trajet : {erreur}"
+                ) from erreur
+
+            stockage.marquer_trajet_termine()
+
+            print(
+                "Finalisation du trajet confirmée par Supabase.",
+                flush=True
+            )
+
+            return True
+
+        return trajet["statut"] == "termine"
 
     def executer(self, lecture_terminee, arret_transmission):
 
@@ -74,6 +139,13 @@ class Transmission:
 
                 try:
 
+                    # Vérification du cycle de vie
+                    if lecture_terminee.is_set():
+
+                        if self.synchroniser_cycle_vie(stockage):
+                            break
+
+                    # Transmission des empreintes
                     nombre = self.transmettre_lot(stockage)
 
                     if nombre > 0:
@@ -84,9 +156,18 @@ class Transmission:
                             flush=True
                         )
 
-                    elif lecture_terminee.is_set():
+                    # Vérification après transmission du lot
+                    if lecture_terminee.is_set():
 
-                        break
+                        if self.synchroniser_cycle_vie(stockage):
+                            break
+
+                        # Compatibilité avec les anciens tests
+                        if (
+                            stockage.recuperer_trajet() is None
+                            and stockage.compter() == 0
+                        ):
+                            break
 
                 except ErreurTransmission as erreur:
 
@@ -96,7 +177,7 @@ class Transmission:
                     )
 
                     print(
-                        "Empreintes conservées localement.",
+                        "Données conservées localement.",
                         flush=True
                     )
 

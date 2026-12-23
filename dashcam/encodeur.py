@@ -76,6 +76,13 @@ class Encodeur:
 
             try:
 
+                writer.submit(
+                    stockage.initialiser_trajet,
+                    trajet_id,
+                    self.conducteur_id,
+                    self.vehicule_id
+                ).result()
+
                 debut_simulation = time.monotonic()
 
                 # Démarrage du thread de transmission
@@ -159,6 +166,31 @@ class Encodeur:
                 )
 
                 # La production ET la persistance sont terminées
+                # Vérification de la complétude de l'acquisition
+                if (
+                    numero_image <= 0
+                    or numero_image != acquisition.nombre_images
+                ):
+                    raise RuntimeError(
+                        "Acquisition incomplète : "
+                        "le trajet ne peut pas être finalisé."
+                    )
+
+                date_fin = datetime.now(timezone.utc).isoformat()
+
+                # Persistance des métadonnées de fin
+                writer.submit(
+                    stockage.enregistrer_fin_acquisition,
+                    date_fin,
+                    numero_image
+                ).result()
+
+                print(
+                    "Fin d'acquisition enregistrée dans SQLite.",
+                    flush=True
+                )
+
+                # La production ET la persistance sont terminées
                 lecture_terminee.set()
 
                 # Laisser le thread terminer ses transmissions
@@ -170,7 +202,8 @@ class Encodeur:
 
                     print(
                         "Synchronisation incomplète : "
-                        "les empreintes restantes sont conservées."
+                        "les empreintes et les métadonnées "
+                        "sont conservées dans SQLite."
                     )
 
                     arret_transmission.set()
@@ -180,6 +213,10 @@ class Encodeur:
                 # Vérifier la file locale
                 restantes = writer.submit(
                     stockage.compter
+                ).result()
+
+                trajet_local = writer.submit(
+                    stockage.recuperer_trajet
                 ).result()
 
                 duree_totale = (
@@ -208,5 +245,9 @@ class Encodeur:
             "duree_totale_s": round(duree_totale, 3),
             "fps_effectifs": round(
                 numero_image / duree_lecture, 2
-            ) if duree_lecture > 0 else 0
+            ) if duree_lecture > 0 else 0,
+            "nombre_echecs_rpc": transmission.nombre_echecs_rpc,
+            "statut_local": trajet_local["statut"],
+            "date_fin": trajet_local["date_fin"],
+            "nombre_images_declare": trajet_local["nombre_images"]
         }
