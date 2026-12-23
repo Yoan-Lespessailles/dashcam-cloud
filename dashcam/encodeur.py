@@ -4,6 +4,7 @@ from uuid import uuid4
 from datetime import datetime, timezone
 from threading import Event
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
+from threading import Timer
 
 from dashcam.configuration import DOSSIER_STOCKAGE_LOCAL
 from dashcam.acquisition import AcquisitionVideo
@@ -35,6 +36,130 @@ class Encodeur:
 
             acquisition.fermer()
 
+    def reprendre_trajet(self, trajet_id, delai=30):
+
+        chemin_bdd = (
+            DOSSIER_STOCKAGE_LOCAL / f"{trajet_id}.db"
+        )
+
+        if not chemin_bdd.is_file():
+
+            raise FileNotFoundError(
+                "Base SQLite du trajet introuvable."
+            )
+
+        stockage = StockageLocal(chemin_bdd)
+
+        try:
+
+            trajet = stockage.recuperer_trajet()
+
+            if not stockage.verifier_integrite():
+                raise RuntimeError("Base SQLite corrompue.")
+
+            if trajet is None:
+                raise RuntimeError("Métadonnées introuvables.")
+
+            if (
+                trajet["trajet_id"] != trajet_id
+                or trajet["conducteur_id"] != self.conducteur_id
+                or trajet["vehicule_id"] != self.vehicule_id
+            ):
+                raise ValueError(
+                    "Le trajet ne correspond pas au conducteur "
+                    "ou au véhicule."
+                )
+
+            statut_initial = trajet["statut"]
+
+            restantes_initiales = stockage.compter()
+
+            print("Trajet repris :", trajet_id)
+            print("Statut initial :", statut_initial)
+            print(
+                "Empreintes en attente :",
+                restantes_initiales
+            )
+
+            if statut_initial == "en_cours":
+
+                raise RuntimeError(
+                    "Acquisition interrompue : "
+                    "finalisation automatique interdite."
+                )
+
+            if (
+                statut_initial == "termine"
+                and restantes_initiales != 0
+            ):
+                raise RuntimeError(
+                    "Incohérence de la file locale."
+                )
+
+        finally:
+
+            stockage.fermer()
+
+        # L'acquisition est déjà terminée
+        lecture_terminee = Event()
+        lecture_terminee.set()
+
+        arret_transmission = Event()
+
+        transmission = Transmission(
+            chemin_bdd,
+            self.cloud
+        )
+
+        minuteur = Timer(
+            delai,
+            arret_transmission.set
+        )
+
+        debut = time.monotonic()
+
+        # Reprise de la synchronisation
+        minuteur.start()
+
+        try:
+
+            transmission.executer(
+                lecture_terminee,
+                arret_transmission
+            )
+
+        finally:
+
+            minuteur.cancel()
+
+        # Vérification du résultat
+        stockage = StockageLocal(chemin_bdd)
+
+        try:
+
+            trajet = stockage.recuperer_trajet()
+            restantes = stockage.compter()
+
+        finally:
+
+            stockage.fermer()
+
+        return {
+            "trajet_id": trajet_id,
+            "statut_initial": statut_initial,
+            "statut_final": trajet["statut"],
+            "empreintes_initiales": restantes_initiales,
+            "empreintes_confirmees":
+                transmission.empreintes_confirmees,
+            "empreintes_restantes": restantes,
+            "nombre_lots": transmission.nombre_lots,
+            "nombre_echecs": transmission.nombre_echecs,
+            "nombre_echecs_rpc":
+                transmission.nombre_echecs_rpc,
+            "duree_reprise_s": round(
+                time.monotonic() - debut, 3
+            )
+        }
 
     def traiter_video(self, acquisition):
 

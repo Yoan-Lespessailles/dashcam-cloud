@@ -1,0 +1,35 @@
+
+--- État après redémarrage ---
+Intégrité SQLite : VALIDÉE
+Trajet : 4322fcd4-a3e7-402a-8b66-952de96f182e
+Statut SQLite : fin_acquisition
+Empreintes en attente : 13
+Statut Supabase : en_cours
+Trajet repris : 4322fcd4-a3e7-402a-8b66-952de96f182e
+Statut initial : fin_acquisition
+Empreintes en attente : 13
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 13 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de la reprise ---
+trajet_id : 4322fcd4-a3e7-402a-8b66-952de96f182e
+statut_initial : fin_acquisition
+statut_final : termine
+empreintes_initiales : 13
+empreintes_confirmees : 13
+empreintes_restantes : 0
+nombre_lots : 1
+nombre_echecs : 0
+nombre_echecs_rpc : 0
+duree_reprise_s : 0.573
+
+--- Vérifications finales ---
+Intégrité SQLite : VALIDÉE
+Métadonnées conservées : VALIDÉ
+Ordre et complétude : VALIDÉS
+Conformité des empreintes retransmises : VALIDÉE
+Empreintes dans Supabase : 2339
+Statut Supabase : termine
+
+TEST DE REPRISE DU CYCLE DE VIE VALIDÉ

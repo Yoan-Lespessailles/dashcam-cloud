@@ -1,0 +1,29 @@
+Trajet créé : 6ed041e6-ca6b-4061-9678-559100cc4a2c
+Lot confirmé : 15 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 13 empreintes | File restante : 3
+Lot confirmé : 12 empreintes | File restante : 3
+Images traitées : 100
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 4
+Lot confirmé : 24 empreintes | File restante : 5
+Lot confirmé : 25 empreintes | File restante : 4
+Images traitées : 200
+Lot confirmé : 23 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 21 empreintes | File restante : 3
+Images traitées : 300
+
+--- État avant interruption ---
+Trajet : 6ed041e6-ca6b-4061-9678-559100cc4a2c
+Statut SQLite : en_cours
+Images enregistrées : 300
+Images attendues : 2339
+Date de fin : None
+Empreintes en attente : 4
+
+ARRÊT BRUTAL PENDANT L'ACQUISITION

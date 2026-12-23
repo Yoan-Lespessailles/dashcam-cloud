@@ -1,0 +1,24 @@
+
+--- État après redémarrage ---
+Trajet : 6ed041e6-ca6b-4061-9678-559100cc4a2c
+Intégrité SQLite : VALIDÉE
+Statut SQLite : en_cours
+Statut Supabase : en_cours
+Empreintes locales : 4
+Empreintes distantes : 296
+Empreintes distinctes conservées : 300
+Trajet repris : 6ed041e6-ca6b-4061-9678-559100cc4a2c
+Statut initial : en_cours
+Empreintes en attente : 4
+
+Refus attendu : Acquisition interrompue : finalisation automatique interdite.
+
+--- Vérifications finales ---
+Métadonnées locales conservées : VALIDÉ
+Empreintes locales conservées : VALIDÉ
+Absence de RPC : VALIDÉE
+Refus de finalisation automatique : VALIDÉ
+Statut final SQLite : en_cours
+Statut final Supabase : en_cours
+
+TEST D'ACQUISITION INTERROMPUE VALIDÉ

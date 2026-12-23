@@ -1,0 +1,34 @@
+
+--- État après redémarrage ---
+Intégrité SQLite : VALIDÉE
+Trajet : 5692052b-6583-450b-b216-41d386475ba8
+Statut SQLite : synchronisation
+Empreintes en attente : 0
+Statut Supabase : termine
+Trajet repris : 5692052b-6583-450b-b216-41d386475ba8
+Statut initial : synchronisation
+Empreintes en attente : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de la reprise ---
+trajet_id : 5692052b-6583-450b-b216-41d386475ba8
+statut_initial : synchronisation
+statut_final : termine
+empreintes_initiales : 0
+empreintes_confirmees : 0
+empreintes_restantes : 0
+nombre_lots : 0
+nombre_echecs : 0
+nombre_echecs_rpc : 0
+duree_reprise_s : 0.073
+Absence de retransmission inutile : VALIDÉE
+
+--- Vérifications finales ---
+Intégrité SQLite : VALIDÉE
+Métadonnées conservées : VALIDÉ
+Ordre et complétude : VALIDÉS
+Conformité des empreintes retransmises : VALIDÉE
+Empreintes dans Supabase : 2339
+Statut Supabase : termine
+
+TEST DE REPRISE DU CYCLE DE VIE VALIDÉ
