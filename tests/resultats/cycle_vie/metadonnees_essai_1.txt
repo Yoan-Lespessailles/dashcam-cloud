@@ -1,0 +1,11 @@
+Initialisation du trajet : VALIDÉE
+Reprise avant fin d'acquisition : VALIDÉE
+Enregistrement de la fin : VALIDÉ
+Persistance des métadonnées : VALIDÉE
+Idempotence : VALIDÉE
+Modification du nombre d'images : REFUSÉE
+Passage en synchronisation : VALIDÉ
+Finalisation avec file non vide : REFUSÉE
+Persistance de la finalisation : VALIDÉE
+
+TEST DES MÉTADONNÉES VALIDÉ
