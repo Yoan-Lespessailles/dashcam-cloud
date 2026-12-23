@@ -1,0 +1,211 @@
+Trajet créé : 0e5266b0-47fd-4362-aa09-ee0aabe63f0f
+Lot confirmé : 15 empreintes | File restante : 8
+Lot confirmé : 21 empreintes | File restante : 10
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 4
+Images traitées : 100
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 17 empreintes | File restante : 4
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 23 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 5
+Images traitées : 200
+Lot confirmé : 21 empreintes | File restante : 8
+Lot confirmé : 23 empreintes | File restante : 4
+Lot confirmé : 13 empreintes | File restante : 3
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 5
+Images traitées : 300
+Lot confirmé : 21 empreintes | File restante : 8
+Lot confirmé : 29 empreintes | File restante : 4
+Lot confirmé : 23 empreintes | File restante : 3
+Lot confirmé : 16 empreintes | File restante : 4
+Images traitées : 400
+ÉCHEC DE TRANSMISSION : The read operation timed out
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 500
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 600
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 700
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 800
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 900
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Images traitées : 1000
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Lot confirmé : 250 empreintes | File restante : 412
+Lot confirmé : 250 empreintes | File restante : 200
+Lot confirmé : 218 empreintes | File restante : 10
+Images traitées : 1100
+Lot confirmé : 27 empreintes | File restante : 8
+Lot confirmé : 24 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Images traitées : 1200
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 7
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Images traitées : 1300
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 1400
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Images traitées : 1500
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 1600
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Images traitées : 1700
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Images traitées : 1800
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 1900
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Images traitées : 2000
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Images traitées : 2100
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Images traitées : 2200
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Images traitées : 2300
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 5 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de l'encodeur ---
+trajet_id : 0e5266b0-47fd-4362-aa09-ee0aabe63f0f
+fps_video : 30.0
+images_attendues : 2339
+images_traitees : 2339
+empreintes_confirmees : 2339
+empreintes_restantes : 0
+nombre_lots : 87
+nombre_echecs : 35
+duree_lecture_s : 77.968
+duree_totale_s : 78.73
+fps_effectifs : 30.0
+nombre_echecs_rpc : 0
+statut_local : termine
+date_fin : 2026-12-23T21:46:39.676819+00:00
+nombre_images_declare : 2339
+Empreintes en base : 2339
+Cycle de vie local : VALIDÉ
+Cycle de vie distant : VALIDÉ
+Statut Supabase : termine
+Date de fin : 2026-12-23T21:46:39.676819+00:00
+Date d'expiration : 2027-01-22T21:46:39.676819+00:00
+
+TEST D'INTÉGRATION DU CYCLE DE VIE VALIDÉ
+
+TEST D'INTÉGRATION DE L'ENCODEUR VALIDÉ

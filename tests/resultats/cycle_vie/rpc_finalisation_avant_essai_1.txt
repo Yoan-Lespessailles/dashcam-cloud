@@ -1,0 +1,208 @@
+Scénario : avant
+Trajet créé : 96a37267-0e3c-4672-8386-3b3dafb854bb
+Lot confirmé : 15 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 17 empreintes | File restante : 4
+Lot confirmé : 17 empreintes | File restante : 3
+Images traitées : 100
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 27 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 200
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 300
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 2
+Images traitées : 400
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 500
+Lot confirmé : 19 empreintes | File restante : 2
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 600
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 700
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 800
+Lot confirmé : 19 empreintes | File restante : 2
+Lot confirmé : 18 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 14 empreintes | File restante : 4
+Lot confirmé : 24 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 900
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images traitées : 1000
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Images traitées : 1100
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Images traitées : 1200
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images traitées : 1300
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images traitées : 1400
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 20 empreintes | File restante : 7
+Images traitées : 1500
+Lot confirmé : 24 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 21 empreintes | File restante : 4
+Images traitées : 1600
+Lot confirmé : 19 empreintes | File restante : 12
+Lot confirmé : 27 empreintes | File restante : 8
+Lot confirmé : 25 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Images traitées : 1700
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images traitées : 1800
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Images traitées : 1900
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Images traitées : 2000
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 5
+Images traitées : 2100
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Images traitées : 2200
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 3
+Images traitées : 2300
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 15 empreintes | File restante : 0
+
+Tentative RPC finalisation : 1
+Statut SQLite : synchronisation
+Empreintes en attente : 0
+Statut Supabase avant RPC : synchronisation
+Empreintes présentes dans Supabase : 2339
+PANNE INJECTÉE : requête non envoyée.
+ÉCHEC DE TRANSMISSION : RPC finaliser_trajet : Interruption simulée avant la finalisation
+Données conservées localement.
+
+Tentative RPC finalisation : 2
+Statut SQLite : synchronisation
+Empreintes en attente : 0
+Statut Supabase avant RPC : synchronisation
+Empreintes présentes dans Supabase : 2339
+PANNE INJECTÉE : requête non envoyée.
+ÉCHEC DE TRANSMISSION : RPC finaliser_trajet : Interruption simulée avant la finalisation
+Données conservées localement.
+
+Tentative RPC finalisation : 3
+Statut SQLite : synchronisation
+Empreintes en attente : 0
+Statut Supabase avant RPC : synchronisation
+Empreintes présentes dans Supabase : 2339
+PANNE INJECTÉE : requête non envoyée.
+ÉCHEC DE TRANSMISSION : RPC finaliser_trajet : Interruption simulée avant la finalisation
+Données conservées localement.
+
+Tentative RPC finalisation : 4
+Statut SQLite : synchronisation
+Empreintes en attente : 0
+Statut Supabase avant RPC : synchronisation
+Empreintes présentes dans Supabase : 2339
+RPC finalisation confirmé.
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de la résilience du second RPC ---
+trajet_id : 96a37267-0e3c-4672-8386-3b3dafb854bb
+fps_video : 30.0
+images_attendues : 2339
+images_traitees : 2339
+empreintes_confirmees : 2339
+empreintes_restantes : 0
+nombre_lots : 120
+nombre_echecs : 0
+duree_lecture_s : 77.967
+duree_totale_s : 80.519
+fps_effectifs : 30.0
+nombre_echecs_rpc : 3
+statut_local : termine
+date_fin : 2026-12-23T22:11:24.377305+00:00
+nombre_images_declare : 2339
+Pannes injectées : 3
+Tentatives RPC : 4
+Identifiant du trajet conservé : VALIDÉ
+Persistance du statut final : VALIDÉE
+Empreintes en base : 2339
+Statut Supabase : termine
+Date de fin conservée : VALIDÉE
+
+TEST DE RÉSILIENCE DU SECOND RPC VALIDÉ
