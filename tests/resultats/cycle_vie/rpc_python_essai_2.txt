@@ -1,0 +1,14 @@
+Compte connecté : conducteur1@exemple.com
+
+Trajet créé : 3c13d24a-63cd-4f01-8c3c-42e9daaceef7
+Statut initial : en_cours
+Empreintes transmises : 2 / 3
+Traceback (most recent call last):
+  File "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/test_rpc_cycle_vie.py", line 74, in <module>
+    cloud.terminer_acquisition(
+  File "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/dashcam/stockage_cloud.py", line 151, in terminer_acquisition
+    ).execute()
+      ^^^^^^^^^
+  File "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/.venv/lib/python3.12/site-packages/postgrest/_sync/request_builder.py", line 142, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'Date de fin invalide', 'code': 'P0001', 'hint': None, 'details': None}

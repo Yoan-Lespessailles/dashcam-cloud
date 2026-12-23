@@ -1,0 +1,15 @@
+Compte connecté : conducteur1@exemple.com
+
+Trajet créé : b64a073d-0200-4e7a-b538-7757c0bd238d
+Statut initial : en_cours
+Empreintes transmises : 2 / 3
+Statut : synchronisation
+Nombre d'images attendu : 3
+Finalisation prématurée : REFUSÉE
+Empreintes transmises : 3 / 3
+Conformité des empreintes : VALIDÉE
+Statut final : termine
+Date d'expiration : 2027-01-22T13:50:24.518109+00:00
+Répétition des appels RPC : VALIDÉE
+
+TEST DU CYCLE DE VIE PYTHON VALIDÉ

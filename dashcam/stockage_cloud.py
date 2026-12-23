@@ -133,3 +133,42 @@ class StockageCloud:
             debut += taille_page
 
         return empreintes
+
+    def terminer_acquisition(
+        self,
+        trajet_id,
+        date_fin,
+        nombre_images
+    ):
+
+        self.supabase.rpc(
+            "terminer_acquisition",
+            {
+                "p_trajet_id": trajet_id,
+                "p_date_fin": date_fin,
+                "p_nombre_images": nombre_images
+            }
+        ).execute()
+
+
+    def finaliser_trajet(self, trajet_id):
+
+        self.supabase.rpc(
+            "finaliser_trajet",
+            {
+                "p_trajet_id": trajet_id
+            }
+        ).execute()
+
+
+    def recuperer_trajet(self, trajet_id):
+
+        resultat = (
+            self.supabase.table("trajet")
+            .select("*")
+            .eq("id", trajet_id)
+            .single()
+            .execute()
+        )
+
+        return resultat.data

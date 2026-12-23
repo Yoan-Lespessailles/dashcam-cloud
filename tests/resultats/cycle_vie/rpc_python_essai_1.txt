@@ -1,0 +1,5 @@
+Compte connecté : conducteur1@exemple.com
+
+Trajet créé : 24417e1e-277a-4c8f-9bb6-3590e4b677cc
+Statut initial : en_cours
+Empreintes transmises : 2 / 3
