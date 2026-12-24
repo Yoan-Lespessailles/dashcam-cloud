@@ -1,7 +1,9 @@
 import os
 import cv2
 import argparse
+import time
 
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -9,6 +11,7 @@ from dashcam.configuration import charger_configuration_supabase
 from dashcam.authentification import connecter_utilisateur
 from dashcam.decodeur import Decodeur
 from dashcam.acquisition import AcquisitionVideo
+from dashcam.alignement import analyser_alignement
 
 
 # Configuration
@@ -36,6 +39,11 @@ parser.add_argument(
     help="Nombre d'images à permuter deux par deux"
 )
 
+parser.add_argument(
+    "--alignement",
+    action="store_true"
+)
+
 args = parser.parse_args()
 
 FIN_PERMUTATION = (
@@ -52,7 +60,6 @@ def creer_video_permutee(chemin_sortie):
 
     numero_image = 0
     images_ecrites = 0
-
     image_en_attente = None
 
     try:
@@ -81,18 +88,21 @@ def creer_video_permutee(chemin_sortie):
                         "Impossible d'utiliser FFV1."
                     )
 
-            # Images situées dans la zone de permutation
-            if DEBUT_PERMUTATION <= numero_image < FIN_PERMUTATION:
+            # Permutation des images deux par deux
+            if (
+                DEBUT_PERMUTATION
+                <= numero_image
+                < FIN_PERMUTATION
+            ):
 
                 if image_en_attente is None:
 
-                    # Conservation de la première image
                     image_en_attente = image.copy()
 
                 else:
 
-                    # Écriture dans l'ordre inverse
                     writer.write(image)
+
                     writer.write(image_en_attente)
 
                     images_ecrites += 2
@@ -101,7 +111,6 @@ def creer_video_permutee(chemin_sortie):
 
             else:
 
-                # Conservation de l'ordre original
                 writer.write(image)
 
                 images_ecrites += 1
@@ -123,6 +132,7 @@ def creer_video_permutee(chemin_sortie):
     assert images_ecrites == NOMBRE_IMAGES_ATTENDUES
 
     print("Images originales :", numero_image)
+
     print("Images écrites :", images_ecrites)
 
 
@@ -152,7 +162,7 @@ hashs_reference = [
 ]
 
 
-# Construction de la séquence attendue
+# Construction indépendante de la séquence attendue
 hashs_attendus = hashs_reference.copy()
 
 for numero in range(
@@ -174,17 +184,14 @@ divergences_attendues = [
     if hashs_attendus[numero] != hashs_reference[numero]
 ]
 
-# Vérification que les empreintes attendues sont conservées
-assert sorted(hashs_attendus) == sorted(hashs_reference)
+assert Counter(hashs_attendus) == Counter(hashs_reference)
 
-# Le scénario doit effectivement produire une différence
 assert divergences_attendues, (
-    "La permutation ne modifie pas la séquence "
-    "d'empreintes."
+    "La permutation ne modifie pas la séquence."
 )
 
 
-# Création de la vidéo temporaire
+# Création et analyse de la vidéo temporaire
 with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
     chemin_video = (
@@ -195,10 +202,7 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
     print("Images déplacées :", args.permutations)
 
-    print(
-        "Nombre de permutations :",
-        args.permutations // 2
-    )
+    print("Nombre d'échanges :", args.permutations // 2)
 
     print("Premier indice :", DEBUT_PERMUTATION)
 
@@ -211,10 +215,15 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
     creer_video_permutee(chemin_video)
 
-    # Analyse par le décodeur
     resultats = decodeur.verifier_video(
         TRAJET_ID,
-        chemin_video
+        chemin_video,
+        inclure_empreintes=args.alignement
+    )
+
+    hashs_video = resultats.pop(
+        "empreintes_video",
+        None
     )
 
     print("\n--- Bilan du décodeur ---")
@@ -222,6 +231,7 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     for cle, valeur in resultats.items():
 
         print(f"{cle} : {valeur}")
+
 
     # Vérification du verdict
     assert resultats["verdict"] == "NON CONFORME", resultats
@@ -258,4 +268,130 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     print("TEST DE PERMUTATION VIDEO VALIDE")
 
 
-print("Vidéo temporaire supprimée.")
+    # Analyse après alignement
+    if args.alignement:
+
+        print("\n--- Analyse après alignement ---")
+
+        # Vérification indépendante de la transformation
+        assert hashs_video == hashs_attendus
+
+        print("Transformation de la vidéo : VALIDÉE")
+
+        debut = time.perf_counter()
+
+        alignement = analyser_alignement(
+            hashs_reference,
+            hashs_video
+        )
+
+        duree_alignement = time.perf_counter() - debut
+
+        nombre_correspondances = 0
+
+        reference_alignee = 0
+        video_alignee = 0
+
+        for operation in alignement["operations"]:
+
+            nom = operation["operation"]
+
+            i1 = operation["debut_reference"]
+            i2 = operation["fin_reference"]
+
+            j1 = operation["debut_video"]
+            j2 = operation["fin_video"]
+
+            print(
+                f"{nom:8} | "
+                f"Référence [{i1}:{i2}] | "
+                f"Vidéo [{j1}:{j2}]"
+            )
+
+            # Vérification de la continuité des blocs
+            assert i1 == reference_alignee
+            assert j1 == video_alignee
+
+            reference_alignee = i2
+            video_alignee = j2
+
+            if nom == "equal":
+
+                assert (
+                    hashs_reference[i1:i2]
+                    == hashs_video[j1:j2]
+                )
+
+                nombre_correspondances += i2 - i1
+
+
+        # Vérification de la couverture des séquences
+        assert reference_alignee == len(hashs_reference)
+
+        assert video_alignee == len(hashs_video)
+
+
+        # Comparaison du contenu indépendamment de l'ordre
+        compteur_reference = Counter(hashs_reference)
+
+        compteur_video = Counter(hashs_video)
+
+        empreintes_absentes = sum(
+            (compteur_reference - compteur_video).values()
+        )
+
+        empreintes_ajoutees = sum(
+            (compteur_video - compteur_reference).values()
+        )
+
+        print(
+            "\nCorrespondances ordonnées :",
+            nombre_correspondances
+        )
+
+        print(
+            "Empreintes réellement absentes :",
+            empreintes_absentes
+        )
+
+        print(
+            "Empreintes réellement ajoutées :",
+            empreintes_ajoutees
+        )
+
+        print(
+            "Contenu identique :",
+            alignement["contenu_identique"]
+        )
+
+        print(
+            "Réordonnancement possible :",
+            alignement["reordonnancement_possible"]
+        )
+
+        print(
+            "Conformité après alignement :",
+            alignement["conforme"]
+        )
+
+        print(
+            "Durée de l'alignement (ms) :",
+            round(duree_alignement * 1000, 3)
+        )
+
+
+        # Validation du diagnostic
+        assert empreintes_absentes == 0
+
+        assert empreintes_ajoutees == 0
+
+        assert alignement["contenu_identique"] is True
+
+        assert alignement["reordonnancement_possible"] is True
+
+        assert alignement["conforme"] is False
+
+        print("TEST D'ALIGNEMENT PERMUTATION VALIDÉ")
+
+
+print("\nVidéo temporaire supprimée.")

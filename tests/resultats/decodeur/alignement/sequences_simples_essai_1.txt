@@ -1,0 +1,145 @@
+
+============================================================
+T1 - Séquence identique
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'C', 'D', 'E', 'F']
+Verdict : CONFORME
+Contenu identique : True
+Réordonnancement possible : False
+equal    | Référence [0:6] ['A', 'B', 'C', 'D', 'E', 'F'] | Vidéo [0:6] ['A', 'B', 'C', 'D', 'E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T2 - Modification
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'X', 'D', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:2] ['A', 'B'] | Vidéo [0:2] ['A', 'B']
+replace  | Référence [2:3] ['C'] | Vidéo [2:3] ['X']
+equal    | Référence [3:6] ['D', 'E', 'F'] | Vidéo [3:6] ['D', 'E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T3 - Suppression en fin
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'C', 'D', 'E']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:5] ['A', 'B', 'C', 'D', 'E'] | Vidéo [0:5] ['A', 'B', 'C', 'D', 'E']
+delete   | Référence [5:6] ['F'] | Vidéo [5:5] []
+
+TEST VALIDÉ
+
+============================================================
+T4 - Suppression au milieu
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'D', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:2] ['A', 'B'] | Vidéo [0:2] ['A', 'B']
+delete   | Référence [2:3] ['C'] | Vidéo [2:2] []
+equal    | Référence [3:6] ['D', 'E', 'F'] | Vidéo [2:5] ['D', 'E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T5 - Ajout en fin
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'C', 'D', 'E', 'F', 'X']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:6] ['A', 'B', 'C', 'D', 'E', 'F'] | Vidéo [0:6] ['A', 'B', 'C', 'D', 'E', 'F']
+insert   | Référence [6:6] [] | Vidéo [6:7] ['X']
+
+TEST VALIDÉ
+
+============================================================
+T6 - Ajout au milieu
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'C', 'X', 'D', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:3] ['A', 'B', 'C'] | Vidéo [0:3] ['A', 'B', 'C']
+insert   | Référence [3:3] [] | Vidéo [3:4] ['X']
+equal    | Référence [3:6] ['D', 'E', 'F'] | Vidéo [4:7] ['D', 'E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T7 - Permutation
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'D', 'C', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : True
+Réordonnancement possible : True
+equal    | Référence [0:2] ['A', 'B'] | Vidéo [0:2] ['A', 'B']
+insert   | Référence [2:2] [] | Vidéo [2:3] ['D']
+equal    | Référence [2:3] ['C'] | Vidéo [3:4] ['C']
+delete   | Référence [3:4] ['D'] | Vidéo [4:4] []
+equal    | Référence [4:6] ['E', 'F'] | Vidéo [4:6] ['E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T8 - Suppressions multiples
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:2] ['A', 'B'] | Vidéo [0:2] ['A', 'B']
+delete   | Référence [2:4] ['C', 'D'] | Vidéo [2:2] []
+equal    | Référence [4:6] ['E', 'F'] | Vidéo [2:4] ['E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T9 - Ajouts multiples
+============================================================
+Référence : ['A', 'B', 'C', 'D', 'E', 'F']
+Vidéo     : ['A', 'B', 'X', 'Y', 'C', 'D', 'E', 'F']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+equal    | Référence [0:2] ['A', 'B'] | Vidéo [0:2] ['A', 'B']
+insert   | Référence [2:2] [] | Vidéo [2:4] ['X', 'Y']
+equal    | Référence [2:6] ['C', 'D', 'E', 'F'] | Vidéo [4:8] ['C', 'D', 'E', 'F']
+
+TEST VALIDÉ
+
+============================================================
+T10 - Empreintes répétées
+============================================================
+Référence : ['A', 'A', 'B', 'B', 'C', 'D']
+Vidéo     : ['A', 'B', 'B', 'C', 'D']
+Verdict : NON CONFORME
+Contenu identique : False
+Réordonnancement possible : False
+delete   | Référence [0:1] ['A'] | Vidéo [0:0] []
+equal    | Référence [1:6] ['A', 'B', 'B', 'C', 'D'] | Vidéo [0:5] ['A', 'B', 'B', 'C', 'D']
+
+TEST VALIDÉ
+
+============================================================
+BILAN
+============================================================
+Nombre de tests : 10
+Tests validés : 10
+Tests échoués : 0
+TEST D'ALIGNEMENT VALIDÉ

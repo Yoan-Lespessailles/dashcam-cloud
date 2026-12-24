@@ -1,0 +1,172 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Images déplacées : 100
+Nombre d'échanges : 50
+Premier indice : 1000
+Dernier indice : 1099
+Divergences attendues : 100
+Images originales : 2339
+Images écrites : 2339
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2239
+nombre_divergences : 100
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1073, 1074, 1075, 1076, 1077, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099]
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 95.72
+duree_recuperation_s : 1.123
+duree_analyse_s : 84.565
+duree_totale_s : 85.688
+fps_effectifs : 27.66
+
+Détection de la permutation : VALIDÉE
+Localisation des divergences : VALIDÉE
+TEST DE PERMUTATION VIDEO VALIDE
+
+--- Analyse après alignement ---
+Transformation de la vidéo : VALIDÉE
+equal    | Référence [0:1000] | Vidéo [0:1000]
+insert   | Référence [1000:1000] | Vidéo [1000:1001]
+equal    | Référence [1000:1001] | Vidéo [1001:1002]
+replace  | Référence [1001:1002] | Vidéo [1002:1003]
+equal    | Référence [1002:1003] | Vidéo [1003:1004]
+replace  | Référence [1003:1004] | Vidéo [1004:1005]
+equal    | Référence [1004:1005] | Vidéo [1005:1006]
+replace  | Référence [1005:1006] | Vidéo [1006:1007]
+equal    | Référence [1006:1007] | Vidéo [1007:1008]
+replace  | Référence [1007:1008] | Vidéo [1008:1009]
+equal    | Référence [1008:1009] | Vidéo [1009:1010]
+replace  | Référence [1009:1010] | Vidéo [1010:1011]
+equal    | Référence [1010:1011] | Vidéo [1011:1012]
+replace  | Référence [1011:1012] | Vidéo [1012:1013]
+equal    | Référence [1012:1013] | Vidéo [1013:1014]
+replace  | Référence [1013:1014] | Vidéo [1014:1015]
+equal    | Référence [1014:1015] | Vidéo [1015:1016]
+replace  | Référence [1015:1016] | Vidéo [1016:1017]
+equal    | Référence [1016:1017] | Vidéo [1017:1018]
+replace  | Référence [1017:1018] | Vidéo [1018:1019]
+equal    | Référence [1018:1019] | Vidéo [1019:1020]
+replace  | Référence [1019:1020] | Vidéo [1020:1021]
+equal    | Référence [1020:1021] | Vidéo [1021:1022]
+replace  | Référence [1021:1022] | Vidéo [1022:1023]
+equal    | Référence [1022:1023] | Vidéo [1023:1024]
+replace  | Référence [1023:1024] | Vidéo [1024:1025]
+equal    | Référence [1024:1025] | Vidéo [1025:1026]
+replace  | Référence [1025:1026] | Vidéo [1026:1027]
+equal    | Référence [1026:1027] | Vidéo [1027:1028]
+replace  | Référence [1027:1028] | Vidéo [1028:1029]
+equal    | Référence [1028:1029] | Vidéo [1029:1030]
+replace  | Référence [1029:1030] | Vidéo [1030:1031]
+equal    | Référence [1030:1031] | Vidéo [1031:1032]
+replace  | Référence [1031:1032] | Vidéo [1032:1033]
+equal    | Référence [1032:1033] | Vidéo [1033:1034]
+replace  | Référence [1033:1034] | Vidéo [1034:1035]
+equal    | Référence [1034:1035] | Vidéo [1035:1036]
+replace  | Référence [1035:1036] | Vidéo [1036:1037]
+equal    | Référence [1036:1037] | Vidéo [1037:1038]
+replace  | Référence [1037:1038] | Vidéo [1038:1039]
+equal    | Référence [1038:1039] | Vidéo [1039:1040]
+replace  | Référence [1039:1040] | Vidéo [1040:1041]
+equal    | Référence [1040:1041] | Vidéo [1041:1042]
+replace  | Référence [1041:1042] | Vidéo [1042:1043]
+equal    | Référence [1042:1043] | Vidéo [1043:1044]
+replace  | Référence [1043:1044] | Vidéo [1044:1045]
+equal    | Référence [1044:1045] | Vidéo [1045:1046]
+replace  | Référence [1045:1046] | Vidéo [1046:1047]
+equal    | Référence [1046:1047] | Vidéo [1047:1048]
+replace  | Référence [1047:1048] | Vidéo [1048:1049]
+equal    | Référence [1048:1049] | Vidéo [1049:1050]
+replace  | Référence [1049:1050] | Vidéo [1050:1051]
+equal    | Référence [1050:1051] | Vidéo [1051:1052]
+replace  | Référence [1051:1052] | Vidéo [1052:1053]
+equal    | Référence [1052:1053] | Vidéo [1053:1054]
+replace  | Référence [1053:1054] | Vidéo [1054:1055]
+equal    | Référence [1054:1055] | Vidéo [1055:1056]
+replace  | Référence [1055:1056] | Vidéo [1056:1057]
+equal    | Référence [1056:1057] | Vidéo [1057:1058]
+replace  | Référence [1057:1058] | Vidéo [1058:1059]
+equal    | Référence [1058:1059] | Vidéo [1059:1060]
+replace  | Référence [1059:1060] | Vidéo [1060:1061]
+equal    | Référence [1060:1061] | Vidéo [1061:1062]
+replace  | Référence [1061:1062] | Vidéo [1062:1063]
+equal    | Référence [1062:1063] | Vidéo [1063:1064]
+replace  | Référence [1063:1064] | Vidéo [1064:1065]
+equal    | Référence [1064:1065] | Vidéo [1065:1066]
+replace  | Référence [1065:1066] | Vidéo [1066:1067]
+equal    | Référence [1066:1067] | Vidéo [1067:1068]
+replace  | Référence [1067:1068] | Vidéo [1068:1069]
+equal    | Référence [1068:1069] | Vidéo [1069:1070]
+replace  | Référence [1069:1070] | Vidéo [1070:1071]
+equal    | Référence [1070:1071] | Vidéo [1071:1072]
+replace  | Référence [1071:1072] | Vidéo [1072:1073]
+equal    | Référence [1072:1073] | Vidéo [1073:1074]
+replace  | Référence [1073:1074] | Vidéo [1074:1075]
+equal    | Référence [1074:1075] | Vidéo [1075:1076]
+replace  | Référence [1075:1076] | Vidéo [1076:1077]
+equal    | Référence [1076:1077] | Vidéo [1077:1078]
+replace  | Référence [1077:1078] | Vidéo [1078:1079]
+equal    | Référence [1078:1079] | Vidéo [1079:1080]
+replace  | Référence [1079:1080] | Vidéo [1080:1081]
+equal    | Référence [1080:1081] | Vidéo [1081:1082]
+replace  | Référence [1081:1082] | Vidéo [1082:1083]
+equal    | Référence [1082:1083] | Vidéo [1083:1084]
+replace  | Référence [1083:1084] | Vidéo [1084:1085]
+equal    | Référence [1084:1085] | Vidéo [1085:1086]
+replace  | Référence [1085:1086] | Vidéo [1086:1087]
+equal    | Référence [1086:1087] | Vidéo [1087:1088]
+replace  | Référence [1087:1088] | Vidéo [1088:1089]
+equal    | Référence [1088:1089] | Vidéo [1089:1090]
+replace  | Référence [1089:1090] | Vidéo [1090:1091]
+equal    | Référence [1090:1091] | Vidéo [1091:1092]
+replace  | Référence [1091:1092] | Vidéo [1092:1093]
+equal    | Référence [1092:1093] | Vidéo [1093:1094]
+replace  | Référence [1093:1094] | Vidéo [1094:1095]
+equal    | Référence [1094:1095] | Vidéo [1095:1096]
+replace  | Référence [1095:1096] | Vidéo [1096:1097]
+equal    | Référence [1096:1097] | Vidéo [1097:1098]
+replace  | Référence [1097:1098] | Vidéo [1098:1099]
+equal    | Référence [1098:1099] | Vidéo [1099:1100]
+delete   | Référence [1099:1100] | Vidéo [1100:1100]
+equal    | Référence [1100:2339] | Vidéo [1100:2339]
+
+Correspondances ordonnées : 2289
+Empreintes réellement absentes : 0
+Empreintes réellement ajoutées : 0
+Contenu identique : True
+Réordonnancement possible : True
+Conformité après alignement : False
+Durée de l'alignement (ms) : 4.893
+TEST D'ALIGNEMENT PERMUTATION VALIDÉ
+
+Vidéo temporaire supprimée.

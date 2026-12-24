@@ -1,3 +1,4 @@
+
 import time
 import re
 
@@ -70,7 +71,12 @@ class Decodeur:
         return trajet, empreintes
 
 
-    def verifier_video(self, trajet_id, chemin_video):
+    def verifier_video(
+        self,
+        trajet_id,
+        chemin_video,
+        inclure_empreintes=False
+    ):
 
         debut_total = time.monotonic()
 
@@ -101,6 +107,9 @@ class Decodeur:
         divergences = []
         supplementaires = []
 
+        # Conservation facultative des empreintes
+        empreintes_video = []
+
         debut_analyse = time.monotonic()
 
         # Lecture et comparaison des images
@@ -118,6 +127,11 @@ class Decodeur:
                         break
 
                     hash_image = calculer_empreinte(image)
+
+                    # Conservation pour l'alignement
+                    if inclure_empreintes:
+
+                        empreintes_video.append(hash_image)
 
                     if numero_image >= nombre_attendu:
 
@@ -175,6 +189,7 @@ class Decodeur:
             range(numero_image, nombre_attendu)
         )
 
+        # Détermination du verdict
         if (
             numero_image == nombre_attendu
             and conformes == nombre_attendu
@@ -191,7 +206,7 @@ class Decodeur:
 
         duree_totale = time.monotonic() - debut_total
 
-        return {
+        resultats = {
             "trajet_id": trajet_id,
             "verdict": verdict,
             "images_attendues": nombre_attendu,
@@ -219,3 +234,10 @@ class Decodeur:
                 numero_image / duree_analyse, 2
             ) if duree_analyse > 0 else 0
         }
+
+        # Ajout facultatif des empreintes au résultat
+        if inclure_empreintes:
+
+            resultats["empreintes_video"] = empreintes_video
+
+        return resultats

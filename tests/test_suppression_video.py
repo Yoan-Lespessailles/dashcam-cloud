@@ -1,6 +1,8 @@
+
 import os
 import cv2
 import argparse
+import time
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +11,7 @@ from dashcam.configuration import charger_configuration_supabase
 from dashcam.authentification import connecter_utilisateur
 from dashcam.decodeur import Decodeur
 from dashcam.acquisition import AcquisitionVideo
+from dashcam.alignement import analyser_alignement
 
 
 # Configuration
@@ -37,6 +40,11 @@ parser.add_argument(
     "--position",
     choices=["milieu", "fin"],
     required=True
+)
+
+parser.add_argument(
+    "--alignement",
+    action="store_true"
 )
 
 args = parser.parse_args()
@@ -191,10 +199,15 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
     creer_video_tronquee(chemin_video)
 
+    # Vérification par le décodeur
     resultats = decodeur.verifier_video(
         TRAJET_ID,
-        chemin_video
+        chemin_video,
+        inclure_empreintes=args.alignement
     )
+
+    # Récupération des empreintes calculées
+    hashs_video = resultats.pop("empreintes_video", None)
 
     print("\n--- Bilan du décodeur ---")
 
@@ -238,6 +251,182 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     print("Comportement après décalage : VALIDÉ")
 
     print("TEST DE SUPPRESSION VIDEO VALIDE")
+
+
+    # Analyse facultative par alignement
+    if args.alignement:
+
+        print("\n--- Analyse après alignement ---")
+
+        # Diagnostic de la récupération des empreintes
+        print("Type de hashs_video :", type(hashs_video))
+
+        print(
+            "Nombre d'empreintes récupérées :",
+            len(hashs_video) if hashs_video is not None else 0
+        )
+
+        print(
+            "Nombre d'empreintes attendues :",
+            len(hashs_restants)
+        )
+
+        # Vérification de la récupération des empreintes
+        assert hashs_video is not None, (
+            "Le décodeur n'a pas retourné les empreintes."
+        )
+
+        assert len(hashs_video) == len(hashs_restants), (
+            "Nombre d'empreintes incorrect."
+        )
+
+        # Vérification indépendante de la transformation
+        differences = [
+            numero
+            for numero, (obtenu, attendu) in enumerate(
+                zip(hashs_video, hashs_restants)
+            )
+            if obtenu != attendu
+        ]
+
+        print(
+            "Différences avec la séquence attendue :",
+            len(differences)
+        )
+
+        if differences:
+
+            print(
+                "Premiers indices différents :",
+                differences[:10]
+            )
+
+        assert not differences, (
+            "Les empreintes obtenues ne correspondent "
+            "pas à la transformation attendue."
+        )
+
+        print("Séquence d'empreintes : VALIDÉE")
+
+        # Mesure du temps d'alignement
+        debut = time.perf_counter()
+
+        alignement = analyser_alignement(
+            hashs_reference,
+            hashs_video
+        )
+
+        duree_alignement = time.perf_counter() - debut
+
+        positions_supprimees_detectees = []
+        nombre_correspondances = 0
+
+        print("\n--- Opérations d'alignement ---")
+
+        for operation in alignement["operations"]:
+
+            nom = operation["operation"]
+
+            i1 = operation["debut_reference"]
+            i2 = operation["fin_reference"]
+            j1 = operation["debut_video"]
+            j2 = operation["fin_video"]
+
+            print(
+                f"{nom:8} | "
+                f"Référence [{i1}:{i2}] | "
+                f"Vidéo [{j1}:{j2}]"
+            )
+
+            if nom == "equal":
+
+                nombre_correspondances += i2 - i1
+
+            elif nom == "delete":
+
+                positions_supprimees_detectees.extend(
+                    range(i1, i2)
+                )
+
+            else:
+
+                raise AssertionError(
+                    f"Opération inattendue : {nom}"
+                )
+
+        print("\n--- Bilan de l'alignement ---")
+
+        print(
+            "Images correspondantes :",
+            nombre_correspondances
+        )
+
+        print(
+            "Images manquantes :",
+            len(positions_supprimees_detectees)
+        )
+
+        print(
+            "Indices manquants attendus :",
+            positions_supprimees
+        )
+
+        print(
+            "Indices manquants détectés :",
+            positions_supprimees_detectees
+        )
+
+        print(
+            "Durée de l'alignement (ms) :",
+            round(duree_alignement * 1000, 3)
+        )
+
+        print(
+            "Verdict après alignement :",
+            "CONFORME"
+            if alignement["conforme"]
+            else "NON CONFORME"
+        )
+
+        # Comparaison avant et après alignement
+        print(
+            "Images conformes avant alignement :",
+            resultats["images_conformes"]
+        )
+
+        print(
+            "Images correspondantes après alignement :",
+            nombre_correspondances
+        )
+
+        print(
+            "Correspondances récupérées :",
+            nombre_correspondances
+            - resultats["images_conformes"]
+        )
+
+        # Vérification du verdict
+        assert alignement["conforme"] is False
+
+        # Vérification du nombre de correspondances
+        assert (
+            nombre_correspondances
+            == nombre_images_restantes
+        )
+
+        # Vérification du nombre de suppressions
+        assert (
+            len(positions_supprimees_detectees)
+            == args.suppressions
+        )
+
+        # Vérification de la localisation exacte
+        assert (
+            positions_supprimees_detectees
+            == positions_supprimees
+        ), "Localisation différente de celle attendue."
+
+        print("\nTEST D'ALIGNEMENT SUPPRESSION VALIDÉ")
 
 
 print("Vidéo temporaire supprimée.")
