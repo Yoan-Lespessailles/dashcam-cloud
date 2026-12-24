@@ -1,0 +1,56 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Images déplacées : 2
+Nombre de permutations : 1
+Premier indice : 1000
+Dernier indice : 1001
+Divergences attendues : 2
+Images originales : 2339
+Images écrites : 2339
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2337
+nombre_divergences : 2
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : [1000, 1001]
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 99.91
+duree_recuperation_s : 1.108
+duree_analyse_s : 92.675
+duree_totale_s : 93.783
+fps_effectifs : 25.24
+
+Détection de la permutation : VALIDÉE
+Localisation des divergences : VALIDÉE
+TEST DE PERMUTATION VIDEO VALIDE
+Vidéo temporaire supprimée.
