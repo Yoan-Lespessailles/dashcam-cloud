@@ -5,7 +5,9 @@ from datetime import datetime, timezone
 from threading import Event
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from threading import Timer
+from math import isfinite
 
+from dashcam.lecture_empreintes import lire_empreintes
 from dashcam.configuration import DOSSIER_STOCKAGE_LOCAL
 from dashcam.acquisition import AcquisitionVideo
 from dashcam.hachage import calculer_empreinte
@@ -35,6 +37,27 @@ class Encodeur:
         finally:
 
             acquisition.fermer()
+
+    def executer_txt(self, chemin_fichier, cadence=30):
+
+        if not isfinite(cadence) or cadence <= 0:
+
+            raise ValueError(
+                "La cadence doit être positive et finie."
+            )
+
+        # Validation complète avant la création du trajet
+        empreintes = lire_empreintes(chemin_fichier)
+
+        iterateur = iter(empreintes)
+
+        return self._traiter_source(
+            lire_element=lambda: next(iterateur, None),
+            calculer_hash=lambda empreinte: empreinte,
+            cadence=cadence,
+            nombre_attendu=len(empreintes),
+            source="txt"
+        )
 
     def reprendre_trajet(self, trajet_id, delai=30):
 
@@ -163,6 +186,23 @@ class Encodeur:
 
     def traiter_video(self, acquisition):
 
+        return self._traiter_source(
+            lire_element=acquisition.lire_image,
+            calculer_hash=calculer_empreinte,
+            cadence=acquisition.fps,
+            nombre_attendu=acquisition.nombre_images,
+            source="video"
+        )
+    
+    def _traiter_source(
+        self,
+        lire_element,
+        calculer_hash,
+        cadence,
+        nombre_attendu,
+        source
+    ):
+
         # Création du trajet dans Supabase
         trajet_id = self.cloud.creer_trajet(
             self.conducteur_id,
@@ -232,7 +272,7 @@ class Encodeur:
                     # Respect de la cadence de la vidéo
                     temps_cible = (
                         debut_simulation
-                        + numero_image / acquisition.fps
+                        + numero_image / cadence
                     )
 
                     attente = temps_cible - time.monotonic()
@@ -240,18 +280,18 @@ class Encodeur:
                     if attente > 0:
                         time.sleep(attente)
 
-                    # Lecture de l'image
-                    image = acquisition.lire_image()
+                    # Lecture d'une image ou d'une empreinte
+                    element = lire_element()
 
-                    if image is None:
+                    if element is None:
                         break
 
                     date_capture = datetime.now(
                         timezone.utc
                     ).isoformat()
 
-                    # Calcul SHA-256
-                    hash_image = calculer_empreinte(image)
+                    # Calcul SHA-256 ou récupération directe
+                    hash_image = calculer_hash(element)
 
                     empreinte = (
                         str(uuid4()),
@@ -277,7 +317,7 @@ class Encodeur:
                     if numero_image % 100 == 0:
 
                         print(
-                            "Images traitées :", numero_image,
+                            "Empreintes traitées :", numero_image,
                             flush=True
                         )
 
@@ -294,7 +334,7 @@ class Encodeur:
                 # Vérification de la complétude de l'acquisition
                 if (
                     numero_image <= 0
-                    or numero_image != acquisition.nombre_images
+                    or numero_image != nombre_attendu
                 ):
                     raise RuntimeError(
                         "Acquisition incomplète : "
@@ -358,8 +398,10 @@ class Encodeur:
 
         return {
             "trajet_id": trajet_id,
-            "fps_video": acquisition.fps,
-            "images_attendues": acquisition.nombre_images,
+            "source": source,
+            "cadence_empreintes_s": cadence,
+            "fps_video": cadence if source == "video" else None,
+            "images_attendues": nombre_attendu,
             "images_traitees": numero_image,
             "empreintes_confirmees":
                 transmission.empreintes_confirmees,

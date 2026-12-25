@@ -1,0 +1,230 @@
+Conducteur connecté : conducteur1@exemple.com
+
+--- Encodage de la vidéo ---
+Trajet créé : a3be4677-bb32-4be9-bbfe-70a55b9c8f7e
+Lot confirmé : 15 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 100
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 200
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 300
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 400
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 500
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 600
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 700
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 17
+Empreintes traitées : 800
+Lot confirmé : 32 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 900
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 1000
+Lot confirmé : 19 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 1100
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Empreintes traitées : 1200
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 6
+Empreintes traitées : 1300
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 1400
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Empreintes traitées : 1500
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 6
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Empreintes traitées : 1600
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 1700
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 5
+Empreintes traitées : 1800
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 1900
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 2000
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Empreintes traitées : 2100
+Lot confirmé : 18 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 2200
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 2300
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 13 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de l'encodeur ---
+trajet_id : a3be4677-bb32-4be9-bbfe-70a55b9c8f7e
+source : video
+cadence_empreintes_s : 30.0
+fps_video : 30.0
+images_attendues : 2339
+images_traitees : 2339
+empreintes_confirmees : 2339
+empreintes_restantes : 0
+nombre_lots : 120
+nombre_echecs : 0
+duree_lecture_s : 77.967
+duree_totale_s : 78.463
+fps_effectifs : 30.0
+nombre_echecs_rpc : 0
+statut_local : termine
+date_fin : 2026-12-25T20:55:49.456873+00:00
+nombre_images_declare : 2339
+
+T5.1 - Source vidéo : VALIDÉ
+T5.2 - Acquisition complète : VALIDÉ
+T5.3 - Transmission complète : VALIDÉ
+T5.4 - File SQLite vidée : VALIDÉ
+T5.5 - Finalisation du trajet : VALIDÉ
+
+Assureur connecté : assureur@exemple.com
+
+--- Vérification de la vidéo ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : a3be4677-bb32-4be9-bbfe-70a55b9c8f7e
+verdict : CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2339
+nombre_divergences : 0
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : []
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 100.0
+duree_recuperation_s : 0.817
+duree_analyse_s : 46.988
+duree_totale_s : 47.809
+fps_effectifs : 49.78
+alignement : {'conforme': True, 'contenu_identique': True, 'reordonnancement_possible': False, 'operations': [{'operation': 'equal', 'debut_reference': 0, 'fin_reference': 2339, 'debut_video': 0, 'fin_video': 2339}], 'correspondances_ordonnees': 2339, 'correspondances_recuperees': 0, 'empreintes_absentes': 0, 'empreintes_ajoutees': 0, 'duree_alignement_ms': 4.075}
+
+T5.6 - Vérification complète : VALIDÉ
+T5.7 - Absence d'anomalies : VALIDÉ
+T5.8 - Verdict du décodeur : VALIDÉ
+
+--- Bilan final ---
+Trajet : a3be4677-bb32-4be9-bbfe-70a55b9c8f7e
+Tests validés : 8 / 8
+TEST DE NON-RÉGRESSION VIDÉO VALIDÉ

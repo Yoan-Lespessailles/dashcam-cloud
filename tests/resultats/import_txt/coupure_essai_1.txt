@@ -1,0 +1,218 @@
+Compte connecté : conducteur1@exemple.com
+
+--- Configuration du test ---
+Fichier TXT : empreintes.txt
+Empreintes générées : 1800
+Cadence : 30 empreintes/s
+Durée théorique : 60.0 secondes
+Trajet créé : b7d20a31-4db8-4f3e-abaa-13b36ee48944
+Lot confirmé : 16 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Empreintes traitées : 100
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Empreintes traitées : 200
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 8
+Lot confirmé : 23 empreintes | File restante : 5
+Empreintes traitées : 300
+Lot confirmé : 20 empreintes | File restante : 23
+Lot confirmé : 38 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Empreintes traitées : 400
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 3
+Empreintes traitées : 500
+Lot confirmé : 18 empreintes | File restante : 6
+Empreintes traitées : 600
+ÉCHEC DE TRANSMISSION : The read operation timed out
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 700
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 800
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 900
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 1000
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 1100
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 1200
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : [Errno -2] Name or service not known
+Données conservées localement.
+Empreintes traitées : 1300
+Lot confirmé : 250 empreintes | File restante : 551
+Lot confirmé : 250 empreintes | File restante : 328
+Lot confirmé : 250 empreintes | File restante : 107
+Lot confirmé : 122 empreintes | File restante : 8
+Empreintes traitées : 1400
+Lot confirmé : 24 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 1500
+Lot confirmé : 20 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 3
+Empreintes traitées : 1600
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 1700
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Empreintes traitées : 1800
+Lot confirmé : 19 empreintes | File restante : 7
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 7 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de l'encodeur ---
+trajet_id : b7d20a31-4db8-4f3e-abaa-13b36ee48944
+source : txt
+cadence_empreintes_s : 30
+fps_video : None
+images_attendues : 1800
+images_traitees : 1800
+empreintes_confirmees : 1800
+empreintes_restantes : 0
+nombre_lots : 50
+nombre_echecs : 44
+duree_lecture_s : 60.0
+duree_totale_s : 60.737
+fps_effectifs : 30.0
+nombre_echecs_rpc : 0
+statut_local : termine
+date_fin : 2026-12-25T20:48:54.614328+00:00
+nombre_images_declare : 1800
+
+T3.1 - Traitement complet : VALIDÉ
+T3.2 - Transmission complète : VALIDÉ
+
+Empreintes présentes dans Supabase : 1800
+T3.3 - Stockage cloud : VALIDÉ
+T3.4 - Numérotation et séquence : VALIDÉ
+T3.5 - Intégrité des empreintes : VALIDÉ
+Durée entre première et dernière acquisition : 59.944 secondes
+T3.6 - Horodatage : VALIDÉ
+T3.7 - File SQLite vidée : VALIDÉ
+T3.8 - Finalisation du trajet : VALIDÉ
+
+--- Vérification de la résilience ---
+Échecs de transmission : 44
+Échecs RPC : 0
+Reprise des transmissions : VALIDÉE
+Absence de pertes : VALIDÉE
+Absence de doublons : VALIDÉE
+Intégrité après reconnexion : VALIDÉE
+
+TEST DE RÉSILIENCE TXT VALIDÉ
+
+--- Bilan final ---
+Trajet : b7d20a31-4db8-4f3e-abaa-13b36ee48944
+Empreintes initiales : 1800
+Empreintes dans le cloud : 1800
+Empreintes restantes : 0
+Statut cloud : termine
+Tests validés : 8 / 8
+
+TEST DE TRANSMISSION TXT VALIDÉ

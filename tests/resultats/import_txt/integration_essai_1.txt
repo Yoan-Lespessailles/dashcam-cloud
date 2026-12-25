@@ -1,0 +1,9 @@
+T2.1 - Intégration TXT : VALIDÉ
+T2.2 - Conservation des empreintes : VALIDÉ
+T2.3 - Fin de lecture : VALIDÉ
+T2.4 - Refus avant traitement : VALIDÉ
+T2.5 - Cadences invalides : VALIDÉ
+T2.6 - Compatibilité vidéo : VALIDÉ
+
+TEST D'INTÉGRATION TXT VALIDÉ
+Tests validés : 6 / 6

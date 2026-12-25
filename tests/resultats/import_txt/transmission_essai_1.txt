@@ -1,0 +1,70 @@
+Compte connecté : conducteur1@exemple.com
+
+--- Configuration du test ---
+Fichier TXT : empreintes.txt
+Empreintes générées : 300
+Cadence : 30 empreintes/s
+Durée théorique : 10.0 secondes
+Trajet créé : 2ff1df81-ec49-4fe3-acf7-75ab0274be1a
+Lot confirmé : 15 empreintes | File restante : 9
+Lot confirmé : 24 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 7
+Empreintes traitées : 100
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 200
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 21 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 300
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 13 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan de l'encodeur ---
+trajet_id : 2ff1df81-ec49-4fe3-acf7-75ab0274be1a
+source : txt
+cadence_empreintes_s : 30
+fps_video : None
+images_attendues : 300
+images_traitees : 300
+empreintes_confirmees : 300
+empreintes_restantes : 0
+nombre_lots : 15
+nombre_echecs : 0
+duree_lecture_s : 10.0
+duree_totale_s : 10.54
+fps_effectifs : 30.0
+nombre_echecs_rpc : 0
+statut_local : termine
+date_fin : 2026-12-25T20:39:38.963795+00:00
+nombre_images_declare : 300
+
+T3.1 - Traitement complet : VALIDÉ
+T3.2 - Transmission complète : VALIDÉ
+
+Empreintes présentes dans Supabase : 300
+T3.3 - Stockage cloud : VALIDÉ
+T3.4 - Numérotation et séquence : VALIDÉ
+T3.5 - Intégrité des empreintes : VALIDÉ
+Durée entre première et dernière acquisition : 9.966 secondes
+T3.6 - Horodatage : VALIDÉ
+T3.7 - File SQLite vidée : VALIDÉ
+T3.8 - Finalisation du trajet : VALIDÉ
+
+--- Bilan final ---
+Trajet : 2ff1df81-ec49-4fe3-acf7-75ab0274be1a
+Empreintes initiales : 300
+Empreintes dans le cloud : 300
+Empreintes restantes : 0
+Statut cloud : termine
+Tests validés : 8 / 8
+
+TEST DE TRANSMISSION TXT VALIDÉ
