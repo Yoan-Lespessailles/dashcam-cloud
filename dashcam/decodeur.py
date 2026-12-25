@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from dashcam.acquisition import AcquisitionVideo
 from dashcam.hachage import calculer_empreinte
 from dashcam.stockage_cloud import StockageCloud
+from collections import Counter
+from dashcam.alignement import analyser_alignement
 
 
 class Decodeur:
@@ -75,7 +77,8 @@ class Decodeur:
         self,
         trajet_id,
         chemin_video,
-        inclure_empreintes=False
+        inclure_empreintes=False,
+        avec_alignement=True
     ):
 
         debut_total = time.monotonic()
@@ -129,7 +132,7 @@ class Decodeur:
                     hash_image = calculer_empreinte(image)
 
                     # Conservation pour l'alignement
-                    if inclure_empreintes:
+                    if inclure_empreintes or avec_alignement:
 
                         empreintes_video.append(hash_image)
 
@@ -204,6 +207,55 @@ class Decodeur:
 
             verdict = "NON CONFORME"
 
+        # Diagnostic complémentaire par alignement
+        diagnostic_alignement = None
+
+        if avec_alignement:
+
+            hashs_reference = [
+                empreinte["hash"]
+                for empreinte in empreintes
+            ]
+
+            debut_alignement = time.perf_counter()
+
+            diagnostic_alignement = analyser_alignement(
+                hashs_reference,
+                empreintes_video
+            )
+
+            compteur_reference = Counter(hashs_reference)
+
+            compteur_video = Counter(empreintes_video)
+
+            nombre_correspondances = sum(
+                operation["fin_reference"]
+                - operation["debut_reference"]
+                for operation in diagnostic_alignement["operations"]
+                if operation["operation"] == "equal"
+            )
+
+            diagnostic_alignement["correspondances_ordonnees"] = (
+                nombre_correspondances
+            )
+
+            diagnostic_alignement["correspondances_recuperees"] = (
+                nombre_correspondances - conformes
+            )
+
+            diagnostic_alignement["empreintes_absentes"] = sum(
+                (compteur_reference - compteur_video).values()
+            )
+
+            diagnostic_alignement["empreintes_ajoutees"] = sum(
+                (compteur_video - compteur_reference).values()
+            )
+
+            diagnostic_alignement["duree_alignement_ms"] = round(
+                (time.perf_counter() - debut_alignement) * 1000,
+                3
+            )
+
         duree_totale = time.monotonic() - debut_total
 
         resultats = {
@@ -239,5 +291,9 @@ class Decodeur:
         if inclure_empreintes:
 
             resultats["empreintes_video"] = empreintes_video
+
+        if avec_alignement:
+
+            resultats["alignement"] = diagnostic_alignement
 
         return resultats

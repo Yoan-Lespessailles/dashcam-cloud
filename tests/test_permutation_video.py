@@ -1,7 +1,6 @@
 import os
 import cv2
 import argparse
-import time
 
 from collections import Counter
 from pathlib import Path
@@ -11,7 +10,6 @@ from dashcam.configuration import charger_configuration_supabase
 from dashcam.authentification import connecter_utilisateur
 from dashcam.decodeur import Decodeur
 from dashcam.acquisition import AcquisitionVideo
-from dashcam.alignement import analyser_alignement
 
 
 # Configuration
@@ -218,7 +216,8 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     resultats = decodeur.verifier_video(
         TRAJET_ID,
         chemin_video,
-        inclure_empreintes=args.alignement
+        inclure_empreintes=args.alignement,
+        avec_alignement=args.alignement
     )
 
     hashs_video = resultats.pop(
@@ -268,24 +267,20 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     print("TEST DE PERMUTATION VIDEO VALIDE")
 
 
-    # Analyse après alignement
+        # Vérification du diagnostic intégré
     if args.alignement:
 
-        print("\n--- Analyse après alignement ---")
+        print("\n--- Diagnostic intégré du décodeur ---")
 
         # Vérification indépendante de la transformation
         assert hashs_video == hashs_attendus
 
-        print("Transformation de la vidéo : VALIDÉE")
-
-        debut = time.perf_counter()
-
-        alignement = analyser_alignement(
-            hashs_reference,
-            hashs_video
+        assert (
+            Counter(hashs_video)
+            == Counter(hashs_reference)
         )
 
-        duree_alignement = time.perf_counter() - debut
+        alignement = resultats["alignement"]
 
         nombre_correspondances = 0
 
@@ -308,7 +303,7 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
                 f"Vidéo [{j1}:{j2}]"
             )
 
-            # Vérification de la continuité des blocs
+            # Vérification de la continuité
             assert i1 == reference_alignee
             assert j1 == video_alignee
 
@@ -324,39 +319,72 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
                 nombre_correspondances += i2 - i1
 
-
-        # Vérification de la couverture des séquences
+        # Vérification de la couverture
         assert reference_alignee == len(hashs_reference)
 
         assert video_alignee == len(hashs_video)
 
+        # Vérification du diagnostic
+        assert alignement["conforme"] is False
 
-        # Comparaison du contenu indépendamment de l'ordre
-        compteur_reference = Counter(hashs_reference)
+        assert alignement["contenu_identique"] is True
 
-        compteur_video = Counter(hashs_video)
-
-        empreintes_absentes = sum(
-            (compteur_reference - compteur_video).values()
+        assert (
+            alignement["reordonnancement_possible"]
+            is True
         )
 
-        empreintes_ajoutees = sum(
-            (compteur_video - compteur_reference).values()
+        assert alignement["empreintes_absentes"] == 0
+
+        assert alignement["empreintes_ajoutees"] == 0
+
+        # Vérification des correspondances
+        assert (
+            alignement["correspondances_ordonnees"]
+            == nombre_correspondances
+        )
+
+        assert (
+            alignement["correspondances_recuperees"]
+            == nombre_correspondances
+            - resultats["images_conformes"]
+        )
+
+        # Non-régression sur le scénario de 10 images
+        if args.permutations == 10:
+
+            assert nombre_correspondances == 2334
+
+            assert (
+                alignement["correspondances_recuperees"]
+                == 5
+            )
+
+        print("\n--- Bilan du diagnostic intégré ---")
+
+        print(
+            "Correspondances positionnelles :",
+            resultats["images_conformes"]
         )
 
         print(
-            "\nCorrespondances ordonnées :",
-            nombre_correspondances
+            "Correspondances ordonnées :",
+            alignement["correspondances_ordonnees"]
         )
 
         print(
-            "Empreintes réellement absentes :",
-            empreintes_absentes
+            "Correspondances récupérées :",
+            alignement["correspondances_recuperees"]
         )
 
         print(
-            "Empreintes réellement ajoutées :",
-            empreintes_ajoutees
+            "Empreintes absentes :",
+            alignement["empreintes_absentes"]
+        )
+
+        print(
+            "Empreintes ajoutées :",
+            alignement["empreintes_ajoutees"]
         )
 
         print(
@@ -375,23 +403,19 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
         )
 
         print(
-            "Durée de l'alignement (ms) :",
-            round(duree_alignement * 1000, 3)
+            "Positions divergentes :",
+            resultats["positions_divergentes"]
+        )
+
+        print(
+            "Durée du diagnostic (ms) :",
+            alignement["duree_alignement_ms"]
+        )
+
+        print(
+            "\nTEST D'INTEGRATION ALIGNEMENT "
+            "PERMUTATION VALIDE"
         )
 
 
-        # Validation du diagnostic
-        assert empreintes_absentes == 0
-
-        assert empreintes_ajoutees == 0
-
-        assert alignement["contenu_identique"] is True
-
-        assert alignement["reordonnancement_possible"] is True
-
-        assert alignement["conforme"] is False
-
-        print("TEST D'ALIGNEMENT PERMUTATION VALIDÉ")
-
-
-print("\nVidéo temporaire supprimée.")
+print("Vidéo temporaire supprimée.")

@@ -1,0 +1,86 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Images déplacées : 10
+Nombre d'échanges : 5
+Premier indice : 1000
+Dernier indice : 1009
+Divergences attendues : 10
+Images originales : 2339
+Images écrites : 2339
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2329
+nombre_divergences : 10
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 99.57
+duree_recuperation_s : 1.129
+duree_analyse_s : 84.945
+duree_totale_s : 86.079
+fps_effectifs : 27.54
+alignement : {'conforme': False, 'contenu_identique': True, 'reordonnancement_possible': True, 'operations': [{'operation': 'equal', 'debut_reference': 0, 'fin_reference': 1000, 'debut_video': 0, 'fin_video': 1000}, {'operation': 'insert', 'debut_reference': 1000, 'fin_reference': 1000, 'debut_video': 1000, 'fin_video': 1001}, {'operation': 'equal', 'debut_reference': 1000, 'fin_reference': 1001, 'debut_video': 1001, 'fin_video': 1002}, {'operation': 'replace', 'debut_reference': 1001, 'fin_reference': 1002, 'debut_video': 1002, 'fin_video': 1003}, {'operation': 'equal', 'debut_reference': 1002, 'fin_reference': 1003, 'debut_video': 1003, 'fin_video': 1004}, {'operation': 'replace', 'debut_reference': 1003, 'fin_reference': 1004, 'debut_video': 1004, 'fin_video': 1005}, {'operation': 'equal', 'debut_reference': 1004, 'fin_reference': 1005, 'debut_video': 1005, 'fin_video': 1006}, {'operation': 'replace', 'debut_reference': 1005, 'fin_reference': 1006, 'debut_video': 1006, 'fin_video': 1007}, {'operation': 'equal', 'debut_reference': 1006, 'fin_reference': 1007, 'debut_video': 1007, 'fin_video': 1008}, {'operation': 'replace', 'debut_reference': 1007, 'fin_reference': 1008, 'debut_video': 1008, 'fin_video': 1009}, {'operation': 'equal', 'debut_reference': 1008, 'fin_reference': 1009, 'debut_video': 1009, 'fin_video': 1010}, {'operation': 'delete', 'debut_reference': 1009, 'fin_reference': 1010, 'debut_video': 1010, 'fin_video': 1010}, {'operation': 'equal', 'debut_reference': 1010, 'fin_reference': 2339, 'debut_video': 1010, 'fin_video': 2339}], 'correspondances_ordonnees': 2334, 'correspondances_recuperees': 5, 'empreintes_absentes': 0, 'empreintes_ajoutees': 0, 'duree_alignement_ms': 4.733}
+
+Détection de la permutation : VALIDÉE
+Localisation des divergences : VALIDÉE
+TEST DE PERMUTATION VIDEO VALIDE
+
+--- Diagnostic intégré du décodeur ---
+equal    | Référence [0:1000] | Vidéo [0:1000]
+insert   | Référence [1000:1000] | Vidéo [1000:1001]
+equal    | Référence [1000:1001] | Vidéo [1001:1002]
+replace  | Référence [1001:1002] | Vidéo [1002:1003]
+equal    | Référence [1002:1003] | Vidéo [1003:1004]
+replace  | Référence [1003:1004] | Vidéo [1004:1005]
+equal    | Référence [1004:1005] | Vidéo [1005:1006]
+replace  | Référence [1005:1006] | Vidéo [1006:1007]
+equal    | Référence [1006:1007] | Vidéo [1007:1008]
+replace  | Référence [1007:1008] | Vidéo [1008:1009]
+equal    | Référence [1008:1009] | Vidéo [1009:1010]
+delete   | Référence [1009:1010] | Vidéo [1010:1010]
+equal    | Référence [1010:2339] | Vidéo [1010:2339]
+
+--- Bilan du diagnostic intégré ---
+Correspondances positionnelles : 2329
+Correspondances ordonnées : 2334
+Correspondances récupérées : 5
+Empreintes absentes : 0
+Empreintes ajoutées : 0
+Contenu identique : True
+Réordonnancement possible : True
+Conformité après alignement : False
+Positions divergentes : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+Durée du diagnostic (ms) : 4.733
+
+TEST D'INTEGRATION ALIGNEMENT PERMUTATION VALIDE
+Vidéo temporaire supprimée.

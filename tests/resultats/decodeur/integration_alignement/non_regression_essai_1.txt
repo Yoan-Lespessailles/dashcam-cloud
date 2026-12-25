@@ -1,0 +1,71 @@
+Compte connecté : assureur@exemple.com
+
+--- Vérification avec alignement ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+Verdict : CONFORME
+Diagnostic disponible : OUI
+TEST AVEC ALIGNEMENT VALIDÉ
+
+--- Vérification sans alignement ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+Verdict : CONFORME
+Diagnostic disponible : NON
+Algorithme exécuté : NON
+TEST SANS ALIGNEMENT VALIDÉ
+
+--- Comparaison des deux modes ---
+verdict : CONFORME == CONFORME
+images_analysees : 2339 == 2339
+images_conformes : 2339 == 2339
+nombre_divergences : 0 == 0
+nombre_manquantes : 0 == 0
+nombre_supplementaires : 0 == 0
+positions_divergentes : [] == []
+
+Résultats identiques : OUI
+Empreintes brutes retournées : NON
+TEST DE NON-RÉGRESSION VALIDÉ

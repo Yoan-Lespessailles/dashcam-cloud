@@ -2,7 +2,6 @@
 import os
 import cv2
 import argparse
-import time
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +11,6 @@ from dashcam.authentification import connecter_utilisateur
 from dashcam.decodeur import Decodeur
 from dashcam.acquisition import AcquisitionVideo
 from dashcam.hachage import calculer_empreinte
-from dashcam.alignement import analyser_alignement
 
 
 # Configuration
@@ -231,7 +229,8 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     resultats = decodeur.verifier_video(
         TRAJET_ID,
         chemin_video,
-        inclure_empreintes=args.alignement
+        inclure_empreintes=args.alignement,
+        avec_alignement=args.alignement
     )
 
     hashs_video = resultats.pop(
@@ -287,59 +286,17 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
     print("TEST D'AJOUT VIDEO VALIDE")
 
 
-    # Analyse facultative par alignement
+    # Vérification du diagnostic intégré
     if args.alignement:
 
-        print("\n--- Analyse après alignement ---")
-
-        assert hashs_video is not None, (
-            "Le décodeur n'a pas retourné les empreintes."
-        )
-
-        print(
-            "Nombre d'empreintes récupérées :",
-            len(hashs_video)
-        )
-
-        print(
-            "Nombre d'empreintes attendues :",
-            len(hashs_attendus)
-        )
-
-        assert len(hashs_video) == len(hashs_attendus)
+        print("\n--- Diagnostic intégré du décodeur ---")
 
         # Vérification indépendante de la transformation
-        differences = [
-            numero
-            for numero, (obtenu, attendu) in enumerate(
-                zip(hashs_video, hashs_attendus)
-            )
-            if obtenu != attendu
-        ]
+        assert hashs_video == hashs_attendus
 
-        print(
-            "Différences avec la séquence attendue :",
-            len(differences)
-        )
-
-        assert not differences
-
-        print("Séquence d'empreintes : VALIDÉE")
-
-        # Mesure du temps d'alignement
-        debut = time.perf_counter()
-
-        alignement = analyser_alignement(
-            hashs_reference,
-            hashs_video
-        )
-
-        duree_alignement = time.perf_counter() - debut
+        alignement = resultats["alignement"]
 
         positions_ajoutees_detectees = []
-        nombre_correspondances = 0
-
-        print("\n--- Opérations d'alignement ---")
 
         for operation in alignement["operations"]:
 
@@ -347,6 +304,7 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
 
             i1 = operation["debut_reference"]
             i2 = operation["fin_reference"]
+
             j1 = operation["debut_video"]
             j2 = operation["fin_video"]
 
@@ -356,14 +314,17 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
                 f"Vidéo [{j1}:{j2}]"
             )
 
-            if nom == "equal":
-
-                nombre_correspondances += i2 - i1
-
-            elif nom == "insert":
+            if nom == "insert":
 
                 positions_ajoutees_detectees.extend(
                     range(j1, j2)
+                )
+
+            elif nom == "equal":
+
+                assert (
+                    hashs_reference[i1:i2]
+                    == hashs_video[j1:j2]
                 )
 
             else:
@@ -372,16 +333,63 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
                     f"Opération inattendue : {nom}"
                 )
 
-        print("\n--- Bilan de l'alignement ---")
+        # Vérification du diagnostic
+        assert alignement["conforme"] is False
+
+        assert alignement["contenu_identique"] is False
+
+        assert (
+            alignement["reordonnancement_possible"]
+            is False
+        )
+
+        assert (
+            alignement["correspondances_ordonnees"]
+            == NOMBRE_IMAGES_ATTENDUES
+        )
+
+        assert (
+            alignement["correspondances_recuperees"]
+            == len(divergences_attendues)
+        )
+
+        assert alignement["empreintes_absentes"] == 0
+
+        assert (
+            alignement["empreintes_ajoutees"]
+            == args.ajouts
+        )
+
+        assert (
+            positions_ajoutees_detectees
+            == positions_ajoutees
+        )
+
+        print("\n--- Bilan du diagnostic intégré ---")
 
         print(
-            "Images correspondantes :",
-            nombre_correspondances
+            "Correspondances positionnelles :",
+            resultats["images_conformes"]
         )
 
         print(
-            "Images ajoutées :",
-            len(positions_ajoutees_detectees)
+            "Correspondances ordonnées :",
+            alignement["correspondances_ordonnees"]
+        )
+
+        print(
+            "Correspondances récupérées :",
+            alignement["correspondances_recuperees"]
+        )
+
+        print(
+            "Empreintes absentes :",
+            alignement["empreintes_absentes"]
+        )
+
+        print(
+            "Empreintes ajoutées :",
+            alignement["empreintes_ajoutees"]
         )
 
         print(
@@ -395,55 +403,14 @@ with TemporaryDirectory(dir=DOSSIER_VIDEO) as dossier:
         )
 
         print(
-            "Durée de l'alignement (ms) :",
-            round(duree_alignement * 1000, 3)
+            "Durée du diagnostic (ms) :",
+            alignement["duree_alignement_ms"]
         )
 
         print(
-            "Verdict après alignement :",
-            "CONFORME"
-            if alignement["conforme"]
-            else "NON CONFORME"
+            "\nTEST D'INTEGRATION ALIGNEMENT "
+            "AJOUT VALIDE"
         )
-
-        print(
-            "Images conformes avant alignement :",
-            resultats["images_conformes"]
-        )
-
-        print(
-            "Images correspondantes après alignement :",
-            nombre_correspondances
-        )
-
-        print(
-            "Correspondances récupérées :",
-            nombre_correspondances
-            - resultats["images_conformes"]
-        )
-
-        # Vérification du verdict
-        assert alignement["conforme"] is False
-
-        # Vérification du nombre de correspondances
-        assert (
-            nombre_correspondances
-            == NOMBRE_IMAGES_ATTENDUES
-        )
-
-        # Vérification du nombre d'ajouts
-        assert (
-            len(positions_ajoutees_detectees)
-            == args.ajouts
-        )
-
-        # Vérification de la localisation exacte
-        assert (
-            positions_ajoutees_detectees
-            == positions_ajoutees
-        ), "Localisation différente de celle attendue."
-
-        print("\nTEST D'ALIGNEMENT AJOUT VALIDÉ")
 
 
 print("Vidéo temporaire supprimée.")
