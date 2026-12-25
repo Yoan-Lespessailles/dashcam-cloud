@@ -1,0 +1,153 @@
+Compte connecté : assureur@exemple.com
+
+--- Essai 1/3 ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+essai : 1
+date_test : 2026-12-25T20:12:44.489159+00:00
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+images_analysees : 2339
+verdict : CONFORME
+duree_recuperation_s : 1.646
+duree_analyse_s : 56.491
+duree_alignement_ms : 8.592
+duree_totale_s : 58.146
+fps_effectifs : 41.4
+ESSAI VALIDÉ
+
+--- Essai 2/3 ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+essai : 2
+date_test : 2026-12-25T20:13:39.522360+00:00
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+images_analysees : 2339
+verdict : CONFORME
+duree_recuperation_s : 0.759
+duree_analyse_s : 54.266
+duree_alignement_ms : 7.598
+duree_totale_s : 55.032
+fps_effectifs : 43.1
+ESSAI VALIDÉ
+
+--- Essai 3/3 ---
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+essai : 3
+date_test : 2026-12-25T20:14:37.691301+00:00
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+images_analysees : 2339
+verdict : CONFORME
+duree_recuperation_s : 0.942
+duree_analyse_s : 57.218
+duree_alignement_ms : 7.966
+duree_totale_s : 58.169
+fps_effectifs : 40.88
+ESSAI VALIDÉ
+
+--- Bilan statistique ---
+
+duree_recuperation_s
+minimum : 0.759
+maximum : 1.646
+moyenne : 1.116
+ecart_type : 0.468
+coefficient_variation_pct : 41.98
+
+duree_analyse_s
+minimum : 54.266
+maximum : 57.218
+moyenne : 55.992
+ecart_type : 1.538
+coefficient_variation_pct : 2.75
+
+duree_alignement_ms
+minimum : 7.598
+maximum : 8.592
+moyenne : 8.052
+ecart_type : 0.503
+coefficient_variation_pct : 6.24
+
+duree_totale_s
+minimum : 55.032
+maximum : 58.169
+moyenne : 57.116
+ecart_type : 1.805
+coefficient_variation_pct : 3.16
+
+fps_effectifs
+minimum : 40.88
+maximum : 43.1
+moyenne : 41.793
+ecart_type : 1.161
+coefficient_variation_pct : 2.78
+
+--- Bilan de l'expérimentation ---
+Essais validés : 3
+Verdicts identiques : OUI
+Mesures enregistrées : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/decodeur/performance/mesures_20261225_201437_691951.csv
+Statistiques enregistrées : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/decodeur/performance/statistiques_20261225_201437_691951.csv
+TEST DE REPETABILITE DU DECODEUR VALIDE
