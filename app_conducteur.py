@@ -1,0 +1,300 @@
+import streamlit as st
+
+from dashcam.authentification import (
+    connecter_utilisateur,
+    deconnecter_utilisateur
+)
+
+from dashcam.stockage_cloud import StockageCloud
+
+
+# Configuration de la page
+st.set_page_config(
+    page_title="Smart Dashcam - Conducteur",
+    page_icon="🚘",
+    layout="centered",
+    initial_sidebar_state="collapsed"
+)
+
+
+# Personnalisation de l'interface mobile
+st.markdown(
+    """
+    <style>
+
+    .block-container {
+        max-width: 480px;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .stButton button,
+    .stFormSubmitButton button {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+    .stTextInput input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 28px !important;
+    }
+
+    h2 {
+        font-size: 22px !important;
+    }
+
+    h3 {
+        font-size: 18px !important;
+    }
+
+    @media (max-width: 480px) {
+
+        .block-container {
+            padding-top: 1.5rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# Initialisation de la session
+if "supabase" not in st.session_state:
+
+    st.session_state.supabase = None
+
+if "utilisateur" not in st.session_state:
+
+    st.session_state.utilisateur = None
+
+if "profil" not in st.session_state:
+
+    st.session_state.profil = None
+
+
+# En-tête
+st.title("🚘 Smart Dashcam")
+
+st.caption("Application conducteur")
+
+
+# Écran de connexion
+if st.session_state.utilisateur is None:
+
+    st.divider()
+
+    st.subheader("Connexion")
+
+    with st.form(
+        "formulaire_connexion",
+        clear_on_submit=True
+    ):
+
+        email = st.text_input(
+            "Adresse e-mail",
+            placeholder="conducteur@exemple.com"
+        )
+
+        mot_de_passe = st.text_input(
+            "Mot de passe",
+            type="password",
+            placeholder="Votre mot de passe"
+        )
+
+        connexion = st.form_submit_button(
+            "Se connecter",
+            type="primary",
+            width="stretch"
+        )
+
+    if connexion:
+
+        if not email.strip() or not mot_de_passe:
+
+            st.warning(
+                "Veuillez renseigner vos identifiants."
+            )
+
+        else:
+
+            client = None
+
+            try:
+
+                with st.spinner("Connexion en cours..."):
+
+                    client, utilisateur = (
+                        connecter_utilisateur(
+                            email.strip(),
+                            mot_de_passe
+                        )
+                    )
+
+                    # Vérification du profil conducteur
+                    profil = (
+                        client.table("conducteur")
+                        .select("id, nom, prenom")
+                        .eq("id", utilisateur.id)
+                        .execute()
+                    ).data
+
+                    if not profil:
+
+                        deconnecter_utilisateur(client)
+
+                        st.error(
+                            "Ce compte ne possède pas "
+                            "de profil conducteur."
+                        )
+
+                    else:
+
+                        st.session_state.supabase = client
+
+                        st.session_state.utilisateur = (
+                            utilisateur
+                        )
+
+                        st.session_state.profil = profil[0]
+
+                        st.rerun()
+
+            except Exception:
+
+                if client is not None:
+
+                    try:
+
+                        deconnecter_utilisateur(client)
+
+                    except Exception:
+
+                        pass
+
+                st.error(
+                    "Connexion impossible. "
+                    "Vérifiez vos identifiants "
+                    "et votre connexion réseau."
+                )
+
+    st.stop()
+
+
+# Utilisateur authentifié
+supabase = st.session_state.supabase
+
+utilisateur = st.session_state.utilisateur
+
+profil = st.session_state.profil
+
+
+# Gestion du compte
+with st.expander("👤 Mon compte"):
+
+    st.write(
+        f"**{profil['prenom']} {profil['nom']}**"
+    )
+
+    st.caption(utilisateur.email)
+
+    if st.button(
+        "Se déconnecter",
+        width="stretch"
+    ):
+
+        try:
+
+            deconnecter_utilisateur(supabase)
+
+        except Exception:
+
+            pass
+
+        st.session_state.clear()
+
+        st.rerun()
+
+
+# Accueil conducteur
+st.subheader(
+    f"Bienvenue, {profil['prenom']}"
+)
+
+st.divider()
+
+
+# Récupération des véhicules
+cloud = StockageCloud(supabase)
+
+try:
+
+    with st.spinner("Récupération de vos véhicules..."):
+
+        vehicules = cloud.recuperer_vehicules()
+
+except Exception:
+
+    st.error(
+        "Impossible de récupérer vos véhicules. "
+        "Vérifiez votre connexion réseau."
+    )
+
+    st.stop()
+
+
+# Sélection du véhicule
+st.subheader("Mon véhicule")
+
+if not vehicules:
+
+    st.info(
+        "Aucun véhicule n'est associé "
+        "à votre compte."
+    )
+
+    st.stop()
+
+
+# Choix du véhicule
+vehicule = st.selectbox(
+
+    "Choisissez votre véhicule",
+
+    options=vehicules,
+
+    format_func=lambda v: (
+        f"{v['marque']} {v['modele']}"
+        f" - {v['immatriculation']}"
+    )
+)
+
+
+# Informations sur le véhicule
+with st.container(border=True):
+
+    st.subheader(
+        f"🚗 {vehicule['marque']} "
+        f"{vehicule['modele']}"
+    )
+
+    st.caption("Immatriculation")
+
+    st.write(
+        f"**{vehicule['immatriculation']}**"
+    )
+
+
+st.success("Véhicule sélectionné.")
