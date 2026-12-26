@@ -13,6 +13,11 @@ from dashcam.authentification import (
 )
 from dashcam.stockage_cloud import StockageCloud
 from dashcam.reprise import lister_trajets_recuperables
+from dashcam.historique import (
+    STATUTS, lire_historique, formater_date, formater_duree_trajet,
+    libelle_statut, libelle_vehicule, nombre_declare, uuid_canonique
+)
+
 
 
 # Configuration de la page
@@ -427,6 +432,99 @@ def afficher_resultat_reprise(resultat):
         st.rerun()
 
 
+def changer_filtre_historique():
+    st.session_state.historique_page = 0
+
+
+def afficher_historique(supabase, utilisateur):
+    st.subheader("Historique des trajets")
+    if st.button("Retour au trajet", width="stretch"):
+        st.session_state.vue_historique = False
+        st.rerun()
+
+    st.caption("Métadonnées enregistrées dans Supabase. Dates affichées en UTC.")
+
+    if "historique_page" not in st.session_state:
+        st.session_state.historique_page = 0
+
+    try:
+        vehicules = StockageCloud(supabase).recuperer_vehicules()
+    except Exception:
+        st.error("Impossible de charger l'historique. Vérifiez votre connexion réseau.")
+        if st.button("Réessayer", width="stretch"):
+            st.rerun()
+        return
+
+    statut = st.selectbox(
+        "Filtrer par statut",
+        options=[None, *STATUTS.keys()],
+        format_func=lambda valeur: "Tous les statuts" if valeur is None else STATUTS[valeur],
+        key="historique_statut", on_change=changer_filtre_historique
+    )
+    vehicule_id = st.selectbox(
+        "Filtrer par véhicule",
+        options=[None, *[v["id"] for v in vehicules]],
+        format_func=lambda valeur: (
+            "Tous les véhicules" if valeur is None else libelle_vehicule(valeur, vehicules)
+        ),
+        key="historique_vehicule", on_change=changer_filtre_historique
+    )
+    recherche = st.text_input(
+        "Rechercher un trajet par UUID",
+        placeholder="Identifiant du trajet",
+        key="historique_uuid", on_change=changer_filtre_historique
+    ).strip()
+    if recherche and not uuid_canonique(recherche):
+        st.warning("Saisissez un UUID de trajet valide.")
+        return
+
+    if st.button("Actualiser l'historique", width="stretch"):
+        st.session_state.historique_page = 0
+        st.rerun()
+
+    page = st.session_state.historique_page
+    try:
+        lignes, suivante = lire_historique(
+            supabase, utilisateur.id, page=page, statut=statut,
+            vehicule_id=vehicule_id, trajet_id=recherche or None
+        )
+    except Exception:
+        st.error("Impossible de charger l'historique. Vérifiez votre connexion réseau.")
+        if st.button("Réessayer", width="stretch"):
+            st.rerun()
+        return
+
+    st.caption(f"Page {page + 1}")
+    if not lignes:
+        st.info("Aucun trajet ne correspond à ces critères.")
+
+    for ligne in lignes:
+        with st.container(border=True):
+            st.write("**" + libelle_statut(ligne["statut"]) + "**")
+            st.write(libelle_vehicule(ligne["vehicule_id"], vehicules))
+            st.write("Début : " + formater_date(ligne["date_debut"]))
+            st.write("Fin : " + formater_date(ligne["date_fin"]))
+            st.write("Durée : " + formater_duree_trajet(ligne["date_debut"], ligne["date_fin"]))
+            st.metric("Empreintes déclarées", nombre_declare(ligne["nombre_images"]))
+            if ligne["statut"] == "termine":
+                st.caption("Finalisation confirmée par le cloud.")
+            elif ligne["statut"] == "expire":
+                st.caption("Trajet expiré, soumis à la purge.")
+            else:
+                st.caption("Ce trajet n'est pas une référence finalisée.")
+            if ligne["date_expiration"]:
+                st.caption("Expiration : " + formater_date(ligne["date_expiration"]))
+            st.code(ligne["id"], language=None)
+
+    precedent, suivant = st.columns(2)
+    if precedent.button("Précédent", disabled=page == 0, width="stretch"):
+        st.session_state.historique_page = page - 1
+        st.rerun()
+    if suivant.button("Suivant", disabled=not suivante, width="stretch"):
+        st.session_state.historique_page = page + 1
+        st.rerun()
+
+
 # En-tête
 st.title("🚘 Smart Dashcam")
 
@@ -598,6 +696,16 @@ st.subheader(
 
 st.divider()
 
+
+# L'historique est accessible même sans véhicule actuellement associé.
+if st.session_state.get("vue_historique", False):
+    afficher_historique(supabase, utilisateur)
+    st.stop()
+
+if st.button("Consulter mes trajets", width="stretch"):
+    st.session_state.vue_historique = True
+    st.session_state.historique_page = 0
+    st.rerun()
 
 # Récupération des véhicules
 cloud = StockageCloud(supabase)
@@ -853,4 +961,5 @@ if st.button(
     else:
 
         st.rerun()
+
 
