@@ -15,9 +15,9 @@ tests/stockage_local/
 # Journaux techniques de Browser Library
 playwright-log.txt
 
-# Rapports Robot Framework
-tests/resultats/interface/**/log.html
-tests/resultats/interface/**/report.html
-tests/resultats/interface/**/output.xml
-tests/resultats/interface/**/playwright-log.txt
-tests/resultats/interface/**/fail-screenshot-*
+# Rapports Robot Framework - conducteur et assureur
+tests/resultats/interface*/**/log.html
+tests/resultats/interface*/**/report.html
+tests/resultats/interface*/**/output.xml
+tests/resultats/interface*/**/playwright-log.txt
+tests/resultats/interface*/**/fail-screenshot-*
