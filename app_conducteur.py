@@ -1,9 +1,13 @@
 import streamlit as st
 from io import StringIO
+from pathlib import Path
 import time
 import os
 
-from dashcam.gestionnaire_trajet import GestionnaireTrajet
+from dashcam.gestionnaire_trajet import (
+    GestionnaireTrajet, DUREE_MAX_CAMERA_INTERFACE
+)
+from dashcam.configuration import DOSSIER_STOCKAGE_LOCAL
 from dashcam.lecture_empreintes import (
     lire_empreintes_flux
 )
@@ -154,6 +158,10 @@ def afficher_suivi_trajet():
 
             st.success("Acquisition en cours")
 
+    elif etat["statut"] == "verification_video":
+
+        st.info("Vérification de la vidéo locale...")
+
     elif etat["statut"] == "synchronisation":
 
         st.info("Synchronisation des empreintes...")
@@ -195,11 +203,7 @@ def afficher_suivi_trajet():
     if not gestionnaire.mode_reprise:
         # Arrêt coopératif : l'encodeur conserve la responsabilité
         # de la persistance et de la finalisation.
-        arret_autorise = (
-            etat["statut"] == "en_cours"
-            and 0 < etat["empreintes_traitees"] < etat["images_attendues"]
-            and not gestionnaire.arret_demande()
-        )
+        arret_autorise = gestionnaire.arret_autorise()
 
         if st.button(
             "Arrêter le trajet",
@@ -227,20 +231,19 @@ def afficher_suivi_trajet():
 
     numerateur = etat["empreintes_confirmees"] if gestionnaire.mode_reprise else traitees
 
-    progression = (
-        min(numerateur / attendues, 1.0)
-        if attendues > 0
-        else 0.0
-    )
-
-    st.progress(
-        progression,
-        text=f"Progression : {progression * 100:.0f} %"
-    )
-
-    st.caption(
-        f"{numerateur} / {attendues} empreintes"
-    )
+    if etat["source"] == "camera" and attendues is None:
+        st.caption("Capture en direct : nombre total d'images non prédéfini.")
+    else:
+        progression = (
+            min(numerateur / attendues, 1.0)
+            if attendues is not None and attendues > 0
+            else 0.0
+        )
+        st.progress(
+            progression,
+            text=f"Progression : {progression * 100:.0f} %"
+        )
+        st.caption(f"{numerateur} / {attendues} empreintes")
 
     # Indicateurs
     with st.container(border=True):
@@ -280,7 +283,7 @@ def afficher_suivi_trajet():
     if etat["cadence"] is not None:
 
         st.metric(
-            "Cadence cible",
+            "Cadence nominale caméra" if etat["source"] == "camera" else "Cadence cible",
             f"{etat['cadence']:.1f} empreintes/s"
         )
 
@@ -341,12 +344,18 @@ def afficher_bilan_trajet(gestionnaire):
 
         if resultat.get("arret_volontaire", False):
 
-            st.info("Acquisition arrêtée volontairement.")
+            if resultat.get("limite_duree_camera"):
+                st.info("Limite de sécurité de la capture atteinte.")
+            else:
+                st.info("Acquisition arrêtée volontairement.")
 
-            st.caption(
-                f"{resultat['images_traitees']} empreintes acquises "
-                f"sur {resultat['images_attendues']} prévues."
-            )
+            if resultat.get("source") == "camera":
+                st.caption(f"{resultat['images_traitees']} images acquises.")
+            else:
+                st.caption(
+                    f"{resultat['images_traitees']} empreintes acquises "
+                    f"sur {resultat['images_attendues']} prévues."
+                )
 
         st.caption("Identifiant du trajet")
 
@@ -392,6 +401,9 @@ def afficher_bilan_trajet(gestionnaire):
             resultat["statut_local"]
         )
 
+        if resultat.get("source") == "camera":
+            afficher_video_camera(resultat)
+
     if st.button(
         "Préparer un nouveau trajet",
         type="primary",
@@ -403,6 +415,54 @@ def afficher_bilan_trajet(gestionnaire):
         st.session_state.debut_trajet = None
 
         st.rerun()
+
+def afficher_video_camera(resultat):
+    st.subheader("Vidéo locale")
+    if not resultat.get("video_locale_verifiee"):
+        st.warning("Vidéo locale non vérifiée.")
+        return
+
+    identifiant = resultat["trajet_id"]
+    # Ne jamais accepter un chemin fourni par l'utilisateur ou une autre session.
+    racine = DOSSIER_STOCKAGE_LOCAL / "videos_camera"
+    chemin = racine / identifiant / "video.mkv"
+    try:
+        if (
+            not uuid_canonique(identifiant)
+            or racine.is_symlink() or chemin.parent.is_symlink()
+            or chemin.is_symlink() or not chemin.is_file()
+            or chemin.stat().st_size != resultat["taille_video_octets"]
+            or Path(resultat["chemin_video_locale"]).resolve() != chemin.resolve()
+        ):
+            raise OSError("Vidéo indisponible.")
+        taille = chemin.stat().st_size
+    except (OSError, ValueError):
+        st.warning("La vidéo locale vérifiée n'est plus disponible.")
+        return
+
+    st.success("Vidéo locale vérifiée.")
+    st.metric("Images vidéo vérifiées", resultat["images_video_verifiees"])
+    st.metric("Taille vidéo", f"{taille / 1024**2:.2f} Mio")
+    st.caption("Le fichier MKV reste sur le poste qui exécute Streamlit.")
+    st.code(str(chemin), language=None)
+    # Streamlit garde les données de téléchargement en mémoire. Le chemin
+    # local reste disponible pour les gros fichiers, sans lecture intégrale.
+    if taille <= 100 * 1024**2:
+        try:
+            with chemin.open("rb") as fichier:
+                st.download_button(
+                    "Télécharger la vidéo MKV",
+                    data=fichier,
+                    file_name=f"{identifiant}.mkv",
+                    mime="video/x-matroska",
+                    on_click="ignore",
+                    width="stretch"
+                )
+        except OSError:
+            st.warning("Impossible de préparer le téléchargement.")
+    else:
+        st.info("Vidéo supérieure à 100 Mio : récupérez le fichier depuis le chemin local.")
+
 
 def afficher_resultat_reprise(resultat):
     st.subheader("Bilan de la reprise")
@@ -812,12 +872,12 @@ st.subheader("Nouveau trajet")
 
 source = st.radio(
     "Source d'acquisition",
-    options=["video", "txt"],
-    format_func=lambda choix: (
-        "Simulation vidéo"
-        if choix == "video"
-        else "Fichier d'empreintes TXT"
-    )
+    options=["video", "txt", "camera"],
+    format_func=lambda choix: {
+        "video": "Simulation vidéo",
+        "txt": "Fichier d'empreintes TXT",
+        "camera": "Caméra locale"
+    }[choix]
 )
 
 
@@ -856,7 +916,7 @@ if source == "video":
 
 
 # Source TXT
-else:
+elif source == "txt":
 
     st.caption(
         "Sélectionnez un fichier contenant "
@@ -907,6 +967,20 @@ else:
     )
 
 
+# Source caméra physique (périphérique du serveur Linux, pas du navigateur)
+else:
+    st.caption(
+        "La caméra du poste qui exécute Streamlit sera utilisée. "
+        "Aucun fichier à sélectionner."
+    )
+    st.info(
+        f"Capture limitée à {DUREE_MAX_CAMERA_INTERFACE} secondes "
+        "pour la démonstration. Vous pouvez l'arrêter avant cette limite."
+    )
+    st.caption("Seules les empreintes sont transmises à Supabase.")
+    demarrage_autorise = True
+
+
 # Informations sur le fichier sélectionné
 if fichier is not None and demarrage_autorise:
 
@@ -942,8 +1016,8 @@ if st.button(
 
         gestionnaire.demarrer(
             source,
-            fichier.name,
-            fichier.getvalue(),
+            fichier.name if fichier is not None else None,
+            fichier.getvalue() if fichier is not None else None,
             cadence if source == "txt" else 30
         )
 
@@ -961,5 +1035,6 @@ if st.button(
     else:
 
         st.rerun()
+
 
 

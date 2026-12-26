@@ -9,6 +9,11 @@ from dashcam.suivi_trajet import SuiviTrajet
 from dashcam.reprise import lister_trajets_recuperables
 
 
+# Une seule session Streamlit peut utiliser la webcam locale à la fois.
+_verrou_camera = Lock()
+DUREE_MAX_CAMERA_INTERFACE = 60
+
+
 class GestionnaireTrajet:
 
     def __init__(
@@ -36,8 +41,8 @@ class GestionnaireTrajet:
     def demarrer(
         self,
         source,
-        nom_fichier,
-        contenu,
+        nom_fichier=None,
+        contenu=None,
         cadence=30
     ):
 
@@ -109,6 +114,24 @@ class GestionnaireTrajet:
     ):
 
         try:
+
+            if source == "camera":
+                if nom_fichier is not None or contenu is not None:
+                    raise ValueError("La caméra ne nécessite aucun fichier.")
+                if not _verrou_camera.acquire(blocking=False):
+                    raise RuntimeError("La caméra est déjà utilisée par un autre trajet.")
+                try:
+                    encodeur = Encodeur(
+                        self.supabase, self.conducteur_id, self.vehicule_id,
+                        suivi=self.suivi, arret_acquisition=self.arret_acquisition,
+                        coupure_simulee=self.coupure_simulee
+                    )
+                    # Limite de sécurité du prototype web, même si l'onglet est fermé.
+                    return encodeur.executer_camera(
+                        camera_id=0, duree=DUREE_MAX_CAMERA_INTERFACE
+                    )
+                finally:
+                    _verrou_camera.release()
 
             if source not in ("video", "txt"):
 
@@ -224,25 +247,28 @@ class GestionnaireTrajet:
             and self.coupure_simulee.is_set()
         )
 
-    def demander_arret(self):
+    def _arret_autorise(self):
+        if self.execution is None or self.execution.done():
+            return False
+        etat = self.suivi.lire()
+        return (
+            not self.mode_reprise
+            and etat["statut"] == "en_cours"
+            and etat["empreintes_traitees"] > 0
+            and (etat["source"] == "camera"
+                 or (etat["images_attendues"] is not None
+                     and etat["empreintes_traitees"] < etat["images_attendues"]))
+            and not self.arret_acquisition.is_set()
+        )
 
+    def arret_autorise(self):
         with self.verrou:
+            return self._arret_autorise()
 
-            if self.execution is None or self.execution.done():
+    def demander_arret(self):
+        with self.verrou:
+            if not self._arret_autorise():
                 return False
-
-            etat = self.suivi.lire()
-
-            if (
-                etat["statut"] != "en_cours"
-                or not (
-                    0 < etat["empreintes_traitees"]
-                    < etat["images_attendues"]
-                )
-                or self.arret_acquisition.is_set()
-            ):
-                return False
-
             self.arret_acquisition.set()
             return True
 
@@ -296,4 +322,5 @@ class GestionnaireTrajet:
             )
 
         return execution.result()
+
 

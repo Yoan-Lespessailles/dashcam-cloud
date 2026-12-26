@@ -343,6 +343,7 @@ class Encodeur:
         numero_image = 0
         ecriture_precedente = None
         arret_volontaire = False
+        limite_duree_camera = False
         bilan_video = {}
         temps_hash = 0.0
 
@@ -403,7 +404,12 @@ class Encodeur:
                             )
                         ):
                             arret_volontaire = True
-                            print("Arrêt volontaire de la caméra.", flush=True)
+                            limite_duree_camera = not self.arret_acquisition.is_set()
+                            print(
+                                "Durée cible caméra atteinte." if limite_duree_camera
+                                else "Arrêt volontaire de la caméra.",
+                                flush=True
+                            )
                             break
                     else:
                         # Les sources finies gardent leur cadence simulée.
@@ -509,8 +515,10 @@ class Encodeur:
                 # La vidéo doit être vérifiée AVANT de rendre possible
                 # la finalisation par le thread de transmission.
                 if enregistrement is not None:
+                    self.actualiser_suivi(statut="verification_video")
                     bilan_video = enregistrement.finaliser(numero_image)
                     bilan_video["temps_hachage_s"] = round(temps_hash, 3)
+                    bilan_video["limite_duree_camera"] = limite_duree_camera
                     self.actualiser_suivi(images_attendues=numero_image)
 
                 # Persistance des métadonnées de fin
@@ -610,5 +618,6 @@ class Encodeur:
         if self.suivi is not None:
 
             self.suivi.mettre_a_jour(**valeurs)
+
 
 
