@@ -139,7 +139,13 @@ def afficher_suivi_trajet():
 
     elif etat["statut"] == "en_cours":
 
-        st.success("Acquisition en cours")
+        if gestionnaire.arret_demande():
+
+            st.info("Arrêt demandé. Finalisation de l'acquisition...")
+
+        else:
+
+            st.success("Acquisition en cours")
 
     elif etat["statut"] == "synchronisation":
 
@@ -152,6 +158,27 @@ def afficher_suivi_trajet():
     elif etat["statut"] == "erreur":
 
         st.warning("Une erreur a été détectée.")
+
+    # Arrêt coopératif : l'encodeur conserve la responsabilité
+    # de la persistance et de la finalisation.
+    arret_autorise = (
+        etat["statut"] == "en_cours"
+        and 0 < etat["empreintes_traitees"] < etat["images_attendues"]
+        and not gestionnaire.arret_demande()
+    )
+
+    if st.button(
+        "Arrêter le trajet",
+        type="primary",
+        width="stretch",
+        disabled=not arret_autorise
+    ):
+
+        if gestionnaire.demander_arret():
+
+            st.info("Arrêt demandé. Les empreintes acquises seront synchronisées.")
+
+        st.rerun()
 
     # Chronomètre
     st.metric(
@@ -263,6 +290,15 @@ def afficher_bilan_trajet(gestionnaire):
             st.warning(
                 "Trajet non entièrement synchronisé. "
                 "Les données locales sont conservées."
+            )
+
+        if resultat.get("arret_volontaire", False):
+
+            st.info("Acquisition arrêtée volontairement.")
+
+            st.caption(
+                f"{resultat['images_traitees']} empreintes acquises "
+                f"sur {resultat['images_attendues']} prévues."
             )
 
         st.caption("Identifiant du trajet")

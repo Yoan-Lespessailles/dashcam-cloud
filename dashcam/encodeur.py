@@ -23,7 +23,8 @@ class Encodeur:
         supabase,
         conducteur_id,
         vehicule_id,
-        suivi=None
+        suivi=None,
+        arret_acquisition=None
     ):
 
         self.cloud = StockageCloud(supabase)
@@ -32,6 +33,11 @@ class Encodeur:
         self.vehicule_id = vehicule_id
 
         self.suivi = suivi
+        self.arret_acquisition = (
+            arret_acquisition
+            if arret_acquisition is not None
+            else Event()
+        )
 
 
     def executer(self, chemin_video):
@@ -250,6 +256,7 @@ class Encodeur:
 
         numero_image = 0
         ecriture_precedente = None
+        arret_volontaire = False
 
         # Deux threads supplémentaires :
         # écriture SQLite et transmission cloud
@@ -301,7 +308,20 @@ class Encodeur:
                     attente = temps_cible - time.monotonic()
 
                     if attente > 0:
-                        time.sleep(attente)
+                        if 0 < numero_image < nombre_attendu:
+                            self.arret_acquisition.wait(attente)
+                        else:
+                            time.sleep(attente)
+
+                    # Arrêt coopératif avant la prochaine acquisition.
+                    # Une image déjà acquise est traitée jusqu'au commit.
+                    if (
+                        0 < numero_image < nombre_attendu
+                        and self.arret_acquisition.is_set()
+                    ):
+                        arret_volontaire = True
+                        print("Arrêt volontaire de l'acquisition.", flush=True)
+                        break
 
                     # Lecture d'une image ou d'une empreinte
                     element = lire_element()
@@ -361,7 +381,11 @@ class Encodeur:
                 # Vérification de la complétude de l'acquisition
                 if (
                     numero_image <= 0
-                    or numero_image != nombre_attendu
+                    or numero_image > nombre_attendu
+                    or (
+                        not arret_volontaire
+                        and numero_image != nombre_attendu
+                    )
                 ):
                     raise RuntimeError(
                         "Acquisition incomplète : "
@@ -442,6 +466,7 @@ class Encodeur:
             "fps_video": cadence if source == "video" else None,
             "images_attendues": nombre_attendu,
             "images_traitees": numero_image,
+            "arret_volontaire": arret_volontaire,
             "empreintes_confirmees":
                 transmission.empreintes_confirmees,
             "empreintes_restantes": restantes,

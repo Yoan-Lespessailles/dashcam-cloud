@@ -1,0 +1,82 @@
+Trajet créé : 86738803-9cfb-47d1-85df-8bbbdc9ee112
+Lot confirmé : 8 empreintes | File restante : 3
+Arrêt volontaire de l'acquisition.
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 7 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+Source : txt
+Traitées lors de la demande : 15
+Traitées à la fin : 15
+Nombre initialement attendu : 150
+Confirmées : 15
+Restantes : 0
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 15
+Empreintes en base : 15
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/86738803-9cfb-47d1-85df-8bbbdc9ee112.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 15
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+Préfixe conforme : 15 / 150
+I5.1 - Arrêt TXT : VALIDÉ
+Trajet créé : b37fe3bd-ae26-43ca-87eb-6eba6e8cdc40
+Arrêt volontaire de l'acquisition.
+Fin d'acquisition enregistrée dans SQLite.
+Lot confirmé : 15 empreintes | File restante : 1
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 1 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+Source : video
+Traitées lors de la demande : 16
+Traitées à la fin : 16
+Nombre initialement attendu : 450
+Confirmées : 16
+Restantes : 0
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 16
+Empreintes en base : 16
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/b37fe3bd-ae26-43ca-87eb-6eba6e8cdc40.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 16
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+Préfixe conforme : 16 / 450
+I5.2 - Arrêt vidéo : VALIDÉ
+Trajet créé : 1956d6f8-4a8d-4111-9860-ec8ce4c5003c
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 10 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 10
+Empreintes en base : 10
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/1956d6f8-4a8d-4111-9860-ec8ce4c5003c.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 10
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+I5.3 - Fin naturelle : VALIDÉ
+Trajet créé : 2403ea89-d790-4a5f-82d9-ed6f9af92918
+Trajet volontairement laissé incomplet pour ce test : 2403ea89-d790-4a5f-82d9-ed6f9af92918
+I5.4 - Interruption anormale refusée : VALIDÉ
+TESTS D'ARRÊT VOLONTAIRE VALIDÉS : 4 / 4

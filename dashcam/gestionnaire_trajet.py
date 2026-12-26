@@ -1,7 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
-from threading import Lock
+from threading import Event, Lock
 
 from dashcam.encodeur import Encodeur
 from dashcam.acquisition import AcquisitionVideo
@@ -22,6 +22,7 @@ class GestionnaireTrajet:
         self.vehicule_id = vehicule_id
 
         self.suivi = SuiviTrajet()
+        self.arret_acquisition = Event()
 
         self.execution = None
         self.verrou = Lock()
@@ -136,7 +137,8 @@ class GestionnaireTrajet:
                     self.supabase,
                     self.conducteur_id,
                     self.vehicule_id,
-                    suivi=self.suivi
+                    suivi=self.suivi,
+                    arret_acquisition=self.arret_acquisition
                 )
 
                 if source == "video":
@@ -162,6 +164,34 @@ class GestionnaireTrajet:
             )
 
             raise
+
+
+    def demander_arret(self):
+
+        with self.verrou:
+
+            if self.execution is None or self.execution.done():
+                return False
+
+            etat = self.suivi.lire()
+
+            if (
+                etat["statut"] != "en_cours"
+                or not (
+                    0 < etat["empreintes_traitees"]
+                    < etat["images_attendues"]
+                )
+                or self.arret_acquisition.is_set()
+            ):
+                return False
+
+            self.arret_acquisition.set()
+            return True
+
+
+    def arret_demande(self):
+
+        return self.arret_acquisition.is_set()
 
 
     def lire_etat(self):
@@ -208,4 +238,3 @@ class GestionnaireTrajet:
             )
 
         return execution.result()
-        
