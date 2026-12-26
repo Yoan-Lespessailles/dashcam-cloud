@@ -1,0 +1,13 @@
+test_01_profil_valide (__main__.TestProfilAssureur.test_01_profil_valide) ... ok
+test_02_absence_profil (__main__.TestProfilAssureur.test_02_absence_profil) ... ok
+test_03_profil_autre_identite (__main__.TestProfilAssureur.test_03_profil_autre_identite) ... ok
+test_04_reponse_multiple (__main__.TestProfilAssureur.test_04_reponse_multiple) ... ok
+test_05_reponse_malformee (__main__.TestProfilAssureur.test_05_reponse_malformee) ... ok
+test_06_erreur_cloud (__main__.TestProfilAssureur.test_06_erreur_cloud) ... ok
+test_07_identifiant_invalide (__main__.TestProfilAssureur.test_07_identifiant_invalide) ... ok
+test_08_identifiant_uuid (__main__.TestProfilAssureur.test_08_identifiant_uuid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK
