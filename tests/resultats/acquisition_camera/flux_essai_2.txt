@@ -1,0 +1,13 @@
+Caméra ouverte : VALIDÉ
+FPS annoncés : 30.0
+Largeur : 640
+Hauteur : 480
+Canaux : 3
+
+--- Bilan de l'acquisition ---
+Durée réelle (s) : 10.004
+Images acquises : 290
+Échecs de lecture : 0
+FPS effectifs : 28.99
+
+TEST D'ACQUISITION CAMERA VALIDÉ
