@@ -1,0 +1,19 @@
+test_01_conforme (__main__.TestDiagnosticAssureur.test_01_conforme) ... ok
+test_02_remplacement (__main__.TestDiagnosticAssureur.test_02_remplacement) ... ok
+test_03_suppression_milieu (__main__.TestDiagnosticAssureur.test_03_suppression_milieu) ... ok
+test_04_insertion_milieu (__main__.TestDiagnosticAssureur.test_04_insertion_milieu) ... ok
+test_05_remplacement_tailles_differentes (__main__.TestDiagnosticAssureur.test_05_remplacement_tailles_differentes) ... ok
+test_06_suppression_fin (__main__.TestDiagnosticAssureur.test_06_suppression_fin) ... ok
+test_07_reordonnancement (__main__.TestDiagnosticAssureur.test_07_reordonnancement) ... ok
+test_08_repetitions (__main__.TestDiagnosticAssureur.test_08_repetitions) ... ok
+test_09_verification_impossible (__main__.TestDiagnosticAssureur.test_09_verification_impossible) ... ok
+test_10_alignement_absent (__main__.TestDiagnosticAssureur.test_10_alignement_absent) ... ok
+test_11_alignement_discontinu (__main__.TestDiagnosticAssureur.test_11_alignement_discontinu) ... ok
+test_12_alignement_incomplet (__main__.TestDiagnosticAssureur.test_12_alignement_incomplet) ... ok
+test_13_verdict_incoherent (__main__.TestDiagnosticAssureur.test_13_verdict_incoherent) ... ok
+test_14_operation_invalide (__main__.TestDiagnosticAssureur.test_14_operation_invalide) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK

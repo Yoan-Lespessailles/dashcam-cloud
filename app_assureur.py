@@ -12,6 +12,7 @@ from dashcam.consultation_assureur import (
 )
 from dashcam.selection_video import EXTENSIONS_VIDEO, inspecter_video
 from dashcam.verification_assureur import identite_video, verifier_video_assureur
+from dashcam.interface_verification import afficher_verdict
 from dashcam.historique import (
     STATUTS, formater_date, formater_duree_trajet, libelle_statut, nombre_declare,
 )
@@ -229,29 +230,6 @@ def afficher_selection_video(client, trajet):
         afficher_verdict(conserve["resultat"])
 
 
-def afficher_verdict(resultat):
-    """Verdict et bilan minimal ; le diagnostic détaillé sera ajouté en A5."""
-    st.divider()
-    st.subheader("Résultat de la vérification")
-    verdict = resultat["verdict"]
-    if verdict == "CONFORME":
-        st.success("Verdict : CONFORME")
-    elif verdict == "NON CONFORME":
-        st.error("Verdict : NON CONFORME")
-    else:
-        st.warning("Verdict : VÉRIFICATION IMPOSSIBLE")
-        st.write(resultat["motif"])
-        return
-
-    st.write(f"Images attendues : {resultat['images_attendues']}")
-    st.write(f"Images analysées : {resultat['images_analysees']}")
-    st.write(f"Images conformes : {resultat['images_conformes']}")
-    st.write(f"Images divergentes : {resultat['nombre_divergences']}")
-    st.write(f"Images manquantes : {resultat['nombre_manquantes']}")
-    st.write(f"Images supplémentaires : {resultat['nombre_supplementaires']}")
-    st.caption("Le verdict porte sur les images comparées à la référence cloud.")
-
-
 def afficher_consultation(client, utilisateur):
     st.divider()
     st.subheader("Recherche des trajets")
@@ -438,3 +416,4 @@ if st.session_state.session_assureur is None:
     afficher_connexion()
 else:
     afficher_accueil(*st.session_state.session_assureur)
+
