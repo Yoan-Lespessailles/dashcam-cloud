@@ -1,4 +1,9 @@
 import streamlit as st
+from io import StringIO
+
+from dashcam.lecture_empreintes import (
+    lire_empreintes_flux
+)
 
 from dashcam.authentification import (
     connecter_utilisateur,
@@ -298,3 +303,134 @@ with st.container(border=True):
 
 
 st.success("Véhicule sélectionné.")
+
+# Préparation d'un nouveau trajet
+st.divider()
+
+st.subheader("Nouveau trajet")
+
+source = st.radio(
+    "Source d'acquisition",
+    options=["video", "txt"],
+    format_func=lambda choix: (
+        "Simulation vidéo"
+        if choix == "video"
+        else "Fichier d'empreintes TXT"
+    )
+)
+
+
+# Initialisation
+fichier = None
+cadence = None
+empreintes = None
+demarrage_autorise = False
+
+
+# Source vidéo
+if source == "video":
+
+    st.caption(
+        "Sélectionnez une vidéo pour simuler "
+        "la caméra embarquée."
+    )
+
+    fichier = st.file_uploader(
+        "Choisissez une vidéo",
+        type=["mp4", "avi", "mkv", "mov"],
+        key="source_video"
+    )
+
+    if fichier is not None:
+
+        if fichier.size > 0:
+
+            demarrage_autorise = True
+
+        else:
+
+            st.error(
+                "Le fichier sélectionné est vide."
+            )
+
+
+# Source TXT
+else:
+
+    st.caption(
+        "Sélectionnez un fichier contenant "
+        "une empreinte SHA-256 par ligne."
+    )
+
+    fichier = st.file_uploader(
+        "Choisissez un fichier TXT",
+        type=["txt"],
+        key="source_txt"
+    )
+
+    if fichier is not None:
+
+        try:
+
+            contenu = fichier.getvalue().decode("utf-8")
+
+            with StringIO(
+                contenu,
+                newline=None
+            ) as flux_txt:
+
+                empreintes = lire_empreintes_flux(
+                    flux_txt
+                )
+
+            demarrage_autorise = True
+
+            st.success(
+                f"{len(empreintes)} empreintes valides."
+            )
+
+        except UnicodeDecodeError:
+
+            st.error(
+                "Le fichier doit être encodé en UTF-8."
+            )
+
+        except ValueError as erreur:
+
+            st.error(str(erreur))
+
+    cadence = st.selectbox(
+        "Cadence simulée (empreintes/s)",
+        options=[15, 25, 30, 50],
+        index=2
+    )
+
+
+# Informations sur le fichier sélectionné
+if fichier is not None and demarrage_autorise:
+
+    with st.container(border=True):
+
+        st.write(f"**{fichier.name}**")
+
+        st.caption(
+            f"Taille : "
+            f"{fichier.size / 1024 / 1024:.2f} Mo"
+        )
+
+        st.success("Fichier sélectionné.")
+
+
+# Préparation du lancement
+if st.button(
+    "Démarrer le trajet",
+    type="primary",
+    width="stretch",
+    disabled=not demarrage_autorise
+):
+
+    st.info(
+        "Source sélectionnée. "
+        "L'intégration de l'encodeur sera "
+        "réalisée à la prochaine étape."
+    )
