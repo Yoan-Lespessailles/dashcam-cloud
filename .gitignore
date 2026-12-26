@@ -21,3 +21,6 @@ tests/resultats/interface*/**/report.html
 tests/resultats/interface*/**/output.xml
 tests/resultats/interface*/**/playwright-log.txt
 tests/resultats/interface*/**/fail-screenshot-*
+
+# A7 : journaux et rapports détaillés (seuls les bilans sont versionnés)
+tests/resultats/interface_non_regression/**/details/
