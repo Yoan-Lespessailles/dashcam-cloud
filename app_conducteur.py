@@ -1,20 +1,15 @@
 import streamlit as st
 from io import StringIO
-from pathlib import Path
-from tempfile import TemporaryDirectory
+import time
 
-from dashcam.encodeur import Encodeur
-from dashcam.acquisition import AcquisitionVideo
-
+from dashcam.gestionnaire_trajet import GestionnaireTrajet
 from dashcam.lecture_empreintes import (
     lire_empreintes_flux
 )
-
 from dashcam.authentification import (
     connecter_utilisateur,
     deconnecter_utilisateur
 )
-
 from dashcam.stockage_cloud import StockageCloud
 
 
@@ -94,6 +89,230 @@ if "profil" not in st.session_state:
 
     st.session_state.profil = None
 
+if "gestionnaire" not in st.session_state:
+
+    st.session_state.gestionnaire = None
+
+if "debut_trajet" not in st.session_state:
+
+    st.session_state.debut_trajet = None
+
+# Formatage du chronomètre
+def formater_duree(duree):
+
+    secondes = int(duree)
+
+    heures, reste = divmod(secondes, 3600)
+
+    minutes, secondes = divmod(reste, 60)
+
+    return (
+        f"{heures:02d}:"
+        f"{minutes:02d}:"
+        f"{secondes:02d}"
+    )
+
+
+# Affichage dynamique du trajet
+@st.fragment(run_every=0.5)
+def afficher_suivi_trajet():
+
+    gestionnaire = st.session_state.gestionnaire
+
+    if gestionnaire.est_termine():
+
+        st.rerun()
+
+    etat = gestionnaire.lire_etat()
+
+    duree = (
+        time.monotonic()
+        - st.session_state.debut_trajet
+    )
+
+    st.subheader("Trajet en cours")
+
+    # Statut de l'acquisition
+    if etat["statut"] == "preparation":
+
+        st.info("Initialisation du trajet...")
+
+    elif etat["statut"] == "en_cours":
+
+        st.success("Acquisition en cours")
+
+    elif etat["statut"] == "synchronisation":
+
+        st.info("Synchronisation des empreintes...")
+
+    elif etat["statut"] == "fin_acquisition":
+
+        st.info("Fin d'acquisition enregistrée.")
+
+    elif etat["statut"] == "erreur":
+
+        st.warning("Une erreur a été détectée.")
+
+    # Chronomètre
+    st.metric(
+        "Temps écoulé",
+        formater_duree(duree)
+    )
+
+    # Progression
+    attendues = etat["images_attendues"]
+
+    traitees = etat["empreintes_traitees"]
+
+    progression = (
+        min(traitees / attendues, 1.0)
+        if attendues > 0
+        else 0.0
+    )
+
+    st.progress(
+        progression,
+        text=f"Progression : {progression * 100:.0f} %"
+    )
+
+    st.caption(
+        f"{traitees} / {attendues} empreintes"
+    )
+
+    # Indicateurs
+    with st.container(border=True):
+
+        st.metric(
+            "Empreintes traitées",
+            traitees
+        )
+
+        st.metric(
+            "Empreintes confirmées",
+            etat["empreintes_confirmees"]
+        )
+
+        st.metric(
+            "Empreintes non confirmées",
+            etat["empreintes_non_confirmees"]
+        )
+
+    with st.container(border=True):
+
+        st.metric(
+            "Lots transmis",
+            etat["nombre_lots"]
+        )
+
+        st.metric(
+            "Échecs de transmission",
+            etat["nombre_echecs"]
+        )
+
+        st.metric(
+            "Échecs RPC",
+            etat["nombre_echecs_rpc"]
+        )
+
+    if etat["cadence"] is not None:
+
+        st.metric(
+            "Cadence cible",
+            f"{etat['cadence']:.1f} empreintes/s"
+        )
+
+    if etat["trajet_id"] is not None:
+
+        with st.expander("Informations du trajet"):
+
+            st.code(
+                etat["trajet_id"],
+                language=None
+            )
+
+def afficher_bilan_trajet(gestionnaire):
+
+    try:
+
+        resultat = gestionnaire.recuperer_resultat()
+
+    except Exception as erreur:
+
+        st.error(
+            f"Impossible de terminer le trajet : "
+            f"{erreur}"
+        )
+
+    else:
+
+        st.subheader("Bilan du trajet")
+
+        if (
+            resultat["statut_local"] == "termine"
+            and resultat["empreintes_restantes"] == 0
+            and resultat["empreintes_confirmees"]
+                == resultat["images_traitees"]
+        ):
+
+            st.success(
+                "Trajet terminé et synchronisé."
+            )
+
+        else:
+
+            st.warning(
+                "Trajet non entièrement synchronisé. "
+                "Les données locales sont conservées."
+            )
+
+        st.caption("Identifiant du trajet")
+
+        st.code(
+            resultat["trajet_id"],
+            language=None
+        )
+
+        st.metric(
+            "Empreintes traitées",
+            resultat["images_traitees"]
+        )
+
+        st.metric(
+            "Empreintes confirmées",
+            resultat["empreintes_confirmees"]
+        )
+
+        st.metric(
+            "Empreintes en attente",
+            resultat["empreintes_restantes"]
+        )
+
+        st.metric(
+            "Lots transmis",
+            resultat["nombre_lots"]
+        )
+
+        st.metric(
+            "Durée totale",
+            f"{resultat['duree_totale_s']:.2f} s"
+        )
+
+        st.write(
+            "Statut du trajet :",
+            resultat["statut_local"]
+        )
+
+    if st.button(
+        "Préparer un nouveau trajet",
+        type="primary",
+        width="stretch"
+    ):
+
+        st.session_state.gestionnaire = None
+
+        st.session_state.debut_trajet = None
+
+        st.rerun()
 
 # En-tête
 st.title("🚘 Smart Dashcam")
@@ -210,6 +429,12 @@ utilisateur = st.session_state.utilisateur
 
 profil = st.session_state.profil
 
+gestionnaire = st.session_state.gestionnaire
+
+trajet_en_cours = (
+    gestionnaire is not None
+    and not gestionnaire.est_termine()
+)
 
 # Gestion du compte
 with st.expander("👤 Mon compte"):
@@ -222,7 +447,8 @@ with st.expander("👤 Mon compte"):
 
     if st.button(
         "Se déconnecter",
-        width="stretch"
+        width="stretch",
+        disabled=trajet_en_cours
     ):
 
         try:
@@ -237,6 +463,20 @@ with st.expander("👤 Mon compte"):
 
         st.rerun()
 
+# Affichage du trajet actif ou de son bilan
+if gestionnaire is not None:
+
+    st.divider()
+
+    if gestionnaire.est_termine():
+
+        afficher_bilan_trajet(gestionnaire)
+
+    else:
+
+        afficher_suivi_trajet()
+
+    st.stop()
 
 # Accueil conducteur
 st.subheader(
@@ -425,7 +665,6 @@ if fichier is not None and demarrage_autorise:
 
         st.success("Fichier sélectionné.")
 
-
 # Lancement du trajet
 if st.button(
     "Démarrer le trajet",
@@ -436,141 +675,32 @@ if st.button(
 
     try:
 
-        with st.spinner("Trajet en cours..."):
-
-            with TemporaryDirectory(
-                prefix="dashcam_"
-            ) as dossier:
-
-                extension = Path(
-                    fichier.name
-                ).suffix.lower()
-
-                extensions_autorisees = (
-                    [".mp4", ".avi", ".mkv", ".mov"]
-                    if source == "video"
-                    else [".txt"]
-                )
-
-                if extension not in extensions_autorisees:
-
-                    raise ValueError(
-                        "Extension non autorisée."
-                    )
-
-                chemin_fichier = (
-                    Path(dossier)
-                    / f"source{extension}"
-                )
-
-                chemin_fichier.write_bytes(
-                    fichier.getvalue()
-                )
-
-                # Vérification préalable de la vidéo
-                if source == "video":
-
-                    acquisition = AcquisitionVideo(
-                        chemin_fichier
-                    )
-
-                    try:
-
-                        if acquisition.lire_image() is None:
-
-                            raise ValueError(
-                                "La vidéo ne contient "
-                                "aucune image décodable."
-                            )
-
-                    finally:
-
-                        acquisition.fermer()
-
-                # Initialisation de l'encodeur
-                encodeur = Encodeur(
-                    supabase,
-                    utilisateur.id,
-                    vehicule["id"]
-                )
-
-                # Exécution selon la source
-                if source == "video":
-
-                    resultat = encodeur.executer(
-                        chemin_fichier
-                    )
-
-                else:
-
-                    resultat = encodeur.executer_txt(
-                        chemin_fichier,
-                        cadence
-                    )
-
-        # Bilan du trajet
-        st.divider()
-
-        st.subheader("Bilan du trajet")
-
-        if (
-            resultat["statut_local"] == "termine"
-            and resultat["empreintes_restantes"] == 0
-            and resultat["empreintes_confirmees"]
-                == resultat["images_traitees"]
-        ):
-
-            st.success(
-                "Trajet terminé et synchronisé."
-            )
-
-        else:
-
-            st.warning(
-                "Trajet non entièrement synchronisé. "
-                "Les données locales sont conservées."
-            )
-
-        st.caption("Identifiant du trajet")
-
-        st.code(
-            resultat["trajet_id"],
-            language=None
+        gestionnaire = GestionnaireTrajet(
+            supabase,
+            utilisateur.id,
+            vehicule["id"]
         )
 
-        st.metric(
-            "Empreintes traitées",
-            resultat["images_traitees"]
+        debut_trajet = time.monotonic()
+
+        gestionnaire.demarrer(
+            source,
+            fichier.name,
+            fichier.getvalue(),
+            cadence if source == "txt" else 30
         )
 
-        st.metric(
-            "Empreintes confirmées",
-            resultat["empreintes_confirmees"]
-        )
+        st.session_state.gestionnaire = gestionnaire
 
-        st.metric(
-            "Empreintes en attente",
-            resultat["empreintes_restantes"]
-        )
-
-        st.metric(
-            "Lots transmis",
-            resultat["nombre_lots"]
-        )
-
-        st.metric(
-            "Durée totale",
-            f"{resultat['duree_totale_s']:.2f} s"
-        )
-
-        st.write(
-            "Statut du trajet :",
-            resultat["statut_local"]
-        )
+        st.session_state.debut_trajet = debut_trajet
 
     except Exception as erreur:
 
         st.error(
-            f"Impossible de terminer le trajet : "
+            f"Impossible de démarrer le trajet : "
             f"{erreur}"
         )
+
+    else:
+
+        st.rerun()

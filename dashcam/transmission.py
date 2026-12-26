@@ -8,10 +8,11 @@ class ErreurTransmission(Exception):
 
 class Transmission:
 
-    def __init__(self, chemin_bdd, cloud):
+    def __init__(self, chemin_bdd, cloud, suivi=None):
 
         self.chemin_bdd = chemin_bdd
         self.cloud = cloud
+        self.suivi = suivi
 
         self.empreintes_confirmees = 0
         self.nombre_lots = 0
@@ -50,6 +51,8 @@ class Transmission:
 
             self.nombre_echecs += 1
 
+            self.actualiser_suivi()
+
             raise ErreurTransmission(
                 str(erreur)
             ) from erreur
@@ -59,6 +62,8 @@ class Transmission:
 
         self.empreintes_confirmees += len(lot)
         self.nombre_lots += 1
+
+        self.actualiser_suivi()
 
         return len(lot)
 
@@ -86,6 +91,8 @@ class Transmission:
 
                 self.nombre_echecs_rpc += 1
 
+                self.actualiser_suivi()
+
                 raise ErreurTransmission(
                     f"RPC terminer_acquisition : {erreur}"
                 ) from erreur
@@ -112,6 +119,8 @@ class Transmission:
             except Exception as erreur:
 
                 self.nombre_echecs_rpc += 1
+
+                self.actualiser_suivi()
 
                 raise ErreurTransmission(
                     f"RPC finaliser_trajet : {erreur}"
@@ -186,3 +195,14 @@ class Transmission:
         finally:
 
             stockage.fermer()
+
+    def actualiser_suivi(self):
+
+        if self.suivi is not None:
+
+            self.suivi.mettre_a_jour(
+                empreintes_confirmees=self.empreintes_confirmees,
+                nombre_lots=self.nombre_lots,
+                nombre_echecs=self.nombre_echecs,
+                nombre_echecs_rpc=self.nombre_echecs_rpc
+            )

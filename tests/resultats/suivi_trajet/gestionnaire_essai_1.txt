@@ -1,0 +1,46 @@
+Durée du lancement (ms) : 0.751
+I4.3.1 - Lancement non bloquant : VALIDÉ
+Motif : Ce gestionnaire a déjà lancé un trajet.
+I4.3.2 - Double lancement : VALIDÉ
+Statut : preparation | Traitées : 0 | Confirmées : 0
+Trajet créé : 242aaa3c-2f33-4b68-995d-1c0aacdabcb6
+Statut : en_cours | Traitées : 6 | Confirmées : 0
+Lot confirmé : 8 empreintes | File restante : 3
+Statut : en_cours | Traitées : 14 | Confirmées : 8
+Statut : en_cours | Traitées : 21 | Confirmées : 8
+Lot confirmé : 11 empreintes | File restante : 2
+Statut : en_cours | Traitées : 29 | Confirmées : 19
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 36 | Confirmées : 29
+Lot confirmé : 10 empreintes | File restante : 3
+Statut : en_cours | Traitées : 44 | Confirmées : 39
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 51 | Confirmées : 49
+Statut : en_cours | Traitées : 59 | Confirmées : 49
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 66 | Confirmées : 59
+Lot confirmé : 9 empreintes | File restante : 3
+Statut : en_cours | Traitées : 74 | Confirmées : 68
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 81 | Confirmées : 78
+Statut : en_cours | Traitées : 89 | Confirmées : 78
+Fin d'acquisition enregistrée dans SQLite.
+Lot confirmé : 10 empreintes | File restante : 2
+Fin d'acquisition confirmée par Supabase.
+Statut : synchronisation | Traitées : 90 | Confirmées : 88
+Lot confirmé : 2 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x70b698000bc0] moov atom not found
+Trajet : 242aaa3c-2f33-4b68-995d-1c0aacdabcb6
+Empreintes traitées : 90
+Empreintes confirmées : 90
+Empreintes restantes : 0
+I4.3.3 - Exécution complète : VALIDÉ
+Statut : preparation | Traitées : 0 | Confirmées : 0
+Erreur détectée : Impossible d'ouvrir la vidéo.
+I4.3.4 - Vidéo invalide : VALIDÉ
+Exception récupérée : Impossible d'ouvrir la vidéo.
+I4.3.5 - Propagation de l'exception : VALIDÉ
+
+TEST DU GESTIONNAIRE VALIDÉ
+Tests validés : 5 / 5

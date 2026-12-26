@@ -1,0 +1,14 @@
+I4.1.1 - Initialisation : VALIDÉ
+I4.1.2 - Mise à jour et lecture : VALIDÉ
+Motif : Indicateurs inconnus : {'indicateur_inexistant'}
+I4.1.3 - Indicateur inconnu : VALIDÉ
+I4.1.4 - Protection de l'état : VALIDÉ
+Threads utilisés : 3
+Mises à jour : 10000
+Lectures concurrentes : 20000
+Empreintes traitées : 20000
+Empreintes confirmées : 10000
+I4.1.5 - Accès concurrents : VALIDÉ
+
+TEST DE SUIVI VALIDÉ
+Tests validés : 5 / 5

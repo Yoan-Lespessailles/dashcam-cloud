@@ -18,12 +18,20 @@ from dashcam.transmission import Transmission
 
 class Encodeur:
 
-    def __init__(self, supabase, conducteur_id, vehicule_id):
+    def __init__(
+        self,
+        supabase,
+        conducteur_id,
+        vehicule_id,
+        suivi=None
+    ):
 
         self.cloud = StockageCloud(supabase)
 
         self.conducteur_id = conducteur_id
         self.vehicule_id = vehicule_id
+
+        self.suivi = suivi
 
 
     def executer(self, chemin_video):
@@ -211,6 +219,20 @@ class Encodeur:
 
         print("Trajet créé :", trajet_id, flush=True)
 
+        self.actualiser_suivi(
+            trajet_id=trajet_id,
+            statut="en_cours",
+            source=source,
+            cadence=cadence,
+            images_attendues=nombre_attendu,
+            empreintes_traitees=0,
+            empreintes_confirmees=0,
+            nombre_lots=0,
+            nombre_echecs=0,
+            nombre_echecs_rpc=0,
+            erreur=None
+        )
+
         # Une base SQLite par trajet
         chemin_bdd = (
             DOSSIER_STOCKAGE_LOCAL / f"{trajet_id}.db"
@@ -222,7 +244,8 @@ class Encodeur:
 
         transmission = Transmission(
             chemin_bdd,
-            self.cloud
+            self.cloud,
+            suivi=self.suivi
         )
 
         numero_image = 0
@@ -306,13 +329,17 @@ class Encodeur:
 
                         ecriture_precedente.result()
 
+                    numero_image += 1
+
+                    self.actualiser_suivi(
+                        empreintes_traitees=numero_image
+                    )
+
                     # Confier l'écriture au deuxième thread
                     ecriture_precedente = writer.submit(
                         stockage.enregistrer,
                         empreinte
                     )
-
-                    numero_image += 1
 
                     if numero_image % 100 == 0:
 
@@ -355,6 +382,10 @@ class Encodeur:
                     flush=True
                 )
 
+                self.actualiser_suivi(
+                    statut="synchronisation"
+                )
+
                 # La production ET la persistance sont terminées
                 lecture_terminee.set()
 
@@ -395,6 +426,14 @@ class Encodeur:
                 # Fermeture dans le thread propriétaire
                 writer.submit(stockage.fermer).result()
 
+        self.actualiser_suivi(
+            statut=trajet_local["statut"],
+            empreintes_traitees=numero_image,
+            empreintes_confirmees=transmission.empreintes_confirmees,
+            nombre_lots=transmission.nombre_lots,
+            nombre_echecs=transmission.nombre_echecs,
+            nombre_echecs_rpc=transmission.nombre_echecs_rpc
+        )
 
         return {
             "trajet_id": trajet_id,
@@ -418,3 +457,9 @@ class Encodeur:
             "date_fin": trajet_local["date_fin"],
             "nombre_images_declare": trajet_local["nombre_images"]
         }
+    
+    def actualiser_suivi(self, **valeurs):
+
+        if self.suivi is not None:
+
+            self.suivi.mettre_a_jour(**valeurs)

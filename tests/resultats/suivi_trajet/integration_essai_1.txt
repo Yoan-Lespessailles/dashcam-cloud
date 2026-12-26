@@ -1,0 +1,47 @@
+Statut : preparation | Traitées : 0 | Confirmées : 0 | Non confirmées : 0
+Trajet créé : 45e867ab-7c2b-405c-a296-74cdeccb8b4c
+Statut : en_cours | Traitées : 5 | Confirmées : 0 | Non confirmées : 5
+Lot confirmé : 8 empreintes | File restante : 4
+Statut : en_cours | Traitées : 13 | Confirmées : 8 | Non confirmées : 5
+Statut : en_cours | Traitées : 20 | Confirmées : 8 | Non confirmées : 12
+Lot confirmé : 11 empreintes | File restante : 3
+Statut : en_cours | Traitées : 28 | Confirmées : 19 | Non confirmées : 9
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 35 | Confirmées : 29 | Non confirmées : 6
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 43 | Confirmées : 39 | Non confirmées : 4
+Lot confirmé : 9 empreintes | File restante : 2
+Statut : en_cours | Traitées : 50 | Confirmées : 48 | Non confirmées : 2
+Statut : en_cours | Traitées : 58 | Confirmées : 48 | Non confirmées : 10
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 65 | Confirmées : 58 | Non confirmées : 7
+Lot confirmé : 9 empreintes | File restante : 3
+Statut : en_cours | Traitées : 73 | Confirmées : 67 | Non confirmées : 6
+Lot confirmé : 10 empreintes | File restante : 2
+Statut : en_cours | Traitées : 80 | Confirmées : 77 | Non confirmées : 3
+Statut : en_cours | Traitées : 88 | Confirmées : 77 | Non confirmées : 11
+Lot confirmé : 9 empreintes | File restante : 3
+Fin d'acquisition enregistrée dans SQLite.
+Statut : synchronisation | Traitées : 90 | Confirmées : 86 | Non confirmées : 4
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 4 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+
+Progression intermédiaire : VALIDÉE
+Cohérence des compteurs : VALIDÉE
+
+--- État final ---
+trajet_id : 45e867ab-7c2b-405c-a296-74cdeccb8b4c
+statut : termine
+source : txt
+cadence : 15
+images_attendues : 90
+empreintes_traitees : 90
+empreintes_confirmees : 90
+nombre_lots : 10
+nombre_echecs : 0
+nombre_echecs_rpc : 0
+erreur : None
+empreintes_non_confirmees : 0
+
+TEST D'INTÉGRATION DU SUIVI VALIDÉ
