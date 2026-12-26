@@ -10,6 +10,7 @@ from dashcam.profil_assureur import verifier_profil_assureur
 from dashcam.consultation_assureur import (
     lire_trajets_assureur, etat_reference, nom_conducteur, nom_vehicule,
 )
+from dashcam.selection_video import EXTENSIONS_VIDEO, inspecter_video
 from dashcam.historique import (
     STATUTS, formater_date, formater_duree_trajet, libelle_statut, nombre_declare,
 )
@@ -152,6 +153,62 @@ def changer_page(delta):
     )
 
 
+def afficher_selection_video(trajet):
+    """Préparation de la vérification, sans lancer le décodeur."""
+    st.divider()
+    st.subheader("Vidéo à authentifier")
+    st.caption(
+        "Sélectionnez la vidéo à examiner. "
+        "Le fichier est traité sur le serveur de l'application, "
+        "sans transmission à Supabase."
+    )
+    fichier = st.file_uploader(
+        "Choisissez une vidéo",
+        type=list(EXTENSIONS_VIDEO),
+        accept_multiple_files=False,
+        key=f"video_assureur_{trajet['id']}",
+    )
+    valides = None
+    if fichier is not None:
+        try:
+            with st.spinner("Contrôle du fichier vidéo..."):
+                with fichier.getbuffer() as contenu:
+                    valides = inspecter_video(fichier.name, contenu)
+        except ValueError as erreur:
+            st.error(str(erreur))
+        except Exception:
+            st.error("Impossible de contrôler le fichier vidéo.")
+
+        if valides is not None:
+            st.success("Vidéo lisible. Contrôle préalable validé.")
+            with st.container(border=True):
+                st.write(f"Fichier : {valides['nom']}")
+                st.write(f"Taille : {valides['taille'] / 1024:.2f} Kio")
+                st.write(f"Résolution : {valides['largeur']} × {valides['hauteur']}")
+                st.write(f"Cadence : {valides['fps']:.2f} FPS")
+                nombre = valides["images_annoncees"]
+                st.write(f"Images annoncées : {nombre if nombre is not None else 'Inconnu'}")
+                duree = valides["duree_estimee_s"]
+                if duree is not None:
+                    st.caption(f"Durée estimée : {duree:.2f} s")
+                if nombre is not None and nombre != trajet["nombre_images"]:
+                    st.warning(
+                        "Le nombre d'images annoncé diffère de la référence. "
+                        "La vérification reste possible."
+                    )
+            st.caption(
+                "Le contrôle préalable ne prouve pas l'intégrité de la vidéo."
+            )
+
+    if st.button(
+        "Préparer la vérification",
+        type="primary",
+        disabled=valides is None,
+        key=f"preparer_video_{trajet['id']}",
+    ):
+        st.info("Vidéo prête pour ce trajet. Analyse d'intégrité non lancée.")
+
+
 def afficher_consultation(client, utilisateur):
     st.divider()
     st.subheader("Recherche des trajets")
@@ -204,6 +261,7 @@ def afficher_consultation(client, utilisateur):
         (st.success if eligible else st.warning)(motif)
         if eligible:
             st.caption("Le décodeur devra encore contrôler la complétude et l'intégrité de la référence.")
+            afficher_selection_video(trajet)
         return
 
     # Les clés des widgets restent stables entre deux recherches.
