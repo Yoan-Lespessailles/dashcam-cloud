@@ -1,0 +1,18 @@
+Trajet : 2e59576c-6631-4efc-a4d2-ada3581a1a23
+Statut local : termine | Statut cloud : termine
+Empreintes cloud : 87 | Attente SQLite : 0
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 87
+Empreintes en base : 87
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/2e59576c-6631-4efc-a4d2-ada3581a1a23.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 87
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+REPRISE DU TRAJET I6 VALIDÉE

@@ -14,6 +14,7 @@ from dashcam.hachage import calculer_empreinte
 from dashcam.stockage_local import StockageLocal
 from dashcam.stockage_cloud import StockageCloud
 from dashcam.transmission import Transmission
+from dashcam.reprise import reserver_trajet
 
 
 class Encodeur:
@@ -77,11 +78,20 @@ class Encodeur:
 
     def reprendre_trajet(self, trajet_id, delai=30):
 
+        if not isfinite(delai) or delai <= 0:
+            raise ValueError("Délai de reprise invalide.")
+
+        with reserver_trajet(trajet_id):
+            return self._reprendre_trajet(trajet_id, delai)
+
+
+    def _reprendre_trajet(self, trajet_id, delai):
+
         chemin_bdd = (
             DOSSIER_STOCKAGE_LOCAL / f"{trajet_id}.db"
         )
 
-        if not chemin_bdd.is_file():
+        if not chemin_bdd.is_file() or chemin_bdd.is_symlink():
 
             raise FileNotFoundError(
                 "Base SQLite du trajet introuvable."
@@ -112,6 +122,7 @@ class Encodeur:
             statut_initial = trajet["statut"]
 
             restantes_initiales = stockage.compter()
+            nombre_images = trajet["nombre_images"]
 
             print("Trajet repris :", trajet_id)
             print("Statut initial :", statut_initial)
@@ -127,6 +138,13 @@ class Encodeur:
                     "finalisation automatique interdite."
                 )
 
+            if statut_initial in ("fin_acquisition", "synchronisation"):
+                from dashcam.reprise import lire_trajet_recuperable
+                if lire_trajet_recuperable(
+                    chemin_bdd, self.conducteur_id, self.vehicule_id
+                ) is None:
+                    raise RuntimeError("Métadonnées ou file de reprise incohérentes.")
+
             if (
                 statut_initial == "termine"
                 and restantes_initiales != 0
@@ -139,6 +157,23 @@ class Encodeur:
 
             stockage.fermer()
 
+        if (
+            not isinstance(nombre_images, int)
+            or not 0 <= restantes_initiales <= nombre_images
+            or nombre_images <= 0
+        ):
+            raise RuntimeError("Métadonnées de reprise incohérentes.")
+
+        confirmees_avant = nombre_images - restantes_initiales
+        self.actualiser_suivi(
+            trajet_id=trajet_id,
+            statut="synchronisation",
+            source="reprise",
+            images_attendues=nombre_images,
+            empreintes_traitees=nombre_images,
+            empreintes_confirmees=confirmees_avant
+        )
+
         # L'acquisition est déjà terminée
         lecture_terminee = Event()
         lecture_terminee.set()
@@ -147,7 +182,10 @@ class Encodeur:
 
         transmission = Transmission(
             chemin_bdd,
-            self.cloud
+            self.cloud,
+            suivi=self.suivi,
+            coupure_simulee=self.coupure_simulee,
+            empreintes_confirmees_initiales=confirmees_avant
         )
 
         minuteur = Timer(
@@ -183,6 +221,11 @@ class Encodeur:
 
             stockage.fermer()
 
+        self.actualiser_suivi(
+            statut=trajet["statut"],
+            empreintes_confirmees=nombre_images - restantes
+        )
+
         return {
             "trajet_id": trajet_id,
             "statut_initial": statut_initial,
@@ -195,6 +238,11 @@ class Encodeur:
             "nombre_echecs": transmission.nombre_echecs,
             "nombre_echecs_rpc":
                 transmission.nombre_echecs_rpc,
+            "nombre_images": nombre_images,
+            "empreintes_confirmees_avant": confirmees_avant,
+            "empreintes_confirmees_totales": nombre_images - restantes,
+            "etat_cloud": transmission.etat_cloud,
+            "nombre_reprises_cloud": transmission.nombre_reprises_cloud,
             "duree_reprise_s": round(
                 time.monotonic() - debut, 3
             )
@@ -224,6 +272,18 @@ class Encodeur:
             self.conducteur_id,
             self.vehicule_id
         )
+
+        with reserver_trajet(trajet_id):
+            return self._traiter_trajet(
+                trajet_id, lire_element, calculer_hash, cadence,
+                nombre_attendu, source
+            )
+
+
+    def _traiter_trajet(
+        self, trajet_id, lire_element, calculer_hash,
+        cadence, nombre_attendu, source
+    ):
 
         print("Trajet créé :", trajet_id, flush=True)
 
@@ -493,3 +553,4 @@ class Encodeur:
         if self.suivi is not None:
 
             self.suivi.mettre_a_jour(**valeurs)
+

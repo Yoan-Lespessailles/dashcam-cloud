@@ -8,7 +8,8 @@ class ErreurTransmission(Exception):
 
 class Transmission:
 
-    def __init__(self, chemin_bdd, cloud, suivi=None, coupure_simulee=None):
+    def __init__(self, chemin_bdd, cloud, suivi=None, coupure_simulee=None,
+                 empreintes_confirmees_initiales=0):
 
         self.chemin_bdd = chemin_bdd
         self.cloud = cloud
@@ -17,6 +18,7 @@ class Transmission:
         self.etat_cloud = "non_verifie"
         self.nombre_reprises_cloud = 0
 
+        self.empreintes_confirmees_initiales = empreintes_confirmees_initiales
         self.empreintes_confirmees = 0
         self.nombre_lots = 0
         self.nombre_echecs = 0
@@ -229,10 +231,12 @@ class Transmission:
         if self.suivi is not None:
 
             self.suivi.mettre_a_jour(
-                empreintes_confirmees=self.empreintes_confirmees,
+                empreintes_confirmees=(self.empreintes_confirmees_initiales
+                                       + self.empreintes_confirmees),
                 nombre_lots=self.nombre_lots,
                 nombre_echecs=self.nombre_echecs,
                 nombre_echecs_rpc=self.nombre_echecs_rpc,
                 etat_cloud=self.etat_cloud,
                 nombre_reprises_cloud=self.nombre_reprises_cloud
             )
+

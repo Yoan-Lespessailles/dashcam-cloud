@@ -6,6 +6,7 @@ from threading import Event, Lock
 from dashcam.encodeur import Encodeur
 from dashcam.acquisition import AcquisitionVideo
 from dashcam.suivi_trajet import SuiviTrajet
+from dashcam.reprise import lister_trajets_recuperables
 
 
 class GestionnaireTrajet:
@@ -28,6 +29,7 @@ class GestionnaireTrajet:
         self.coupure_simulee = Event() if mode_test_reseau else None
 
         self.execution = None
+        self.mode_reprise = False
         self.verrou = Lock()
 
 
@@ -66,6 +68,36 @@ class GestionnaireTrajet:
                 # Le traitement déjà soumis continue,
                 # mais aucune nouvelle tâche ne sera acceptée.
                 executor.shutdown(wait=False)
+
+
+    def reprendre(self, trajet_id, delai=30):
+        """Reprendre en arrière-plan un trajet éligible du conducteur."""
+        with self.verrou:
+            if self.execution is not None:
+                raise RuntimeError("Ce gestionnaire est déjà utilisé.")
+            eligibles = lister_trajets_recuperables(
+                self.conducteur_id, self.vehicule_id
+            )
+            if trajet_id not in {t["trajet_id"] for t in eligibles}:
+                raise ValueError("Trajet non récupérable pour ce conducteur et ce véhicule.")
+            self.mode_reprise = True
+            executor = ThreadPoolExecutor(max_workers=1)
+            try:
+                self.execution = executor.submit(self._executer_reprise, trajet_id, delai)
+            finally:
+                executor.shutdown(wait=False)
+
+
+    def _executer_reprise(self, trajet_id, delai):
+        try:
+            encodeur = Encodeur(
+                self.supabase, self.conducteur_id, self.vehicule_id,
+                suivi=self.suivi, coupure_simulee=self.coupure_simulee
+            )
+            return encodeur.reprendre_trajet(trajet_id, delai)
+        except Exception as erreur:
+            self.suivi.mettre_a_jour(statut="erreur", erreur=str(erreur))
+            raise
 
 
     def _executer(
@@ -264,3 +296,4 @@ class GestionnaireTrajet:
             )
 
         return execution.result()
+

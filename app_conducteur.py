@@ -12,6 +12,7 @@ from dashcam.authentification import (
     deconnecter_utilisateur
 )
 from dashcam.stockage_cloud import StockageCloud
+from dashcam.reprise import lister_trajets_recuperables
 
 
 # Configuration de la page
@@ -131,7 +132,7 @@ def afficher_suivi_trajet():
         - st.session_state.debut_trajet
     )
 
-    st.subheader("Trajet en cours")
+    st.subheader("Reprise de synchronisation" if gestionnaire.mode_reprise else "Trajet en cours")
 
     # Statut de l'acquisition
     if etat["statut"] == "preparation":
@@ -186,26 +187,27 @@ def afficher_suivi_trajet():
                 gestionnaire.simuler_coupure(not coupure)
                 st.rerun()
 
-    # Arrêt coopératif : l'encodeur conserve la responsabilité
-    # de la persistance et de la finalisation.
-    arret_autorise = (
-        etat["statut"] == "en_cours"
-        and 0 < etat["empreintes_traitees"] < etat["images_attendues"]
-        and not gestionnaire.arret_demande()
-    )
+    if not gestionnaire.mode_reprise:
+        # Arrêt coopératif : l'encodeur conserve la responsabilité
+        # de la persistance et de la finalisation.
+        arret_autorise = (
+            etat["statut"] == "en_cours"
+            and 0 < etat["empreintes_traitees"] < etat["images_attendues"]
+            and not gestionnaire.arret_demande()
+        )
 
-    if st.button(
-        "Arrêter le trajet",
-        type="primary",
-        width="stretch",
-        disabled=not arret_autorise
-    ):
+        if st.button(
+            "Arrêter le trajet",
+            type="primary",
+            width="stretch",
+            disabled=not arret_autorise
+        ):
 
-        if gestionnaire.demander_arret():
+            if gestionnaire.demander_arret():
 
-            st.info("Arrêt demandé. Les empreintes acquises seront synchronisées.")
+                st.info("Arrêt demandé. Les empreintes acquises seront synchronisées.")
 
-        st.rerun()
+            st.rerun()
 
     # Chronomètre
     st.metric(
@@ -218,8 +220,10 @@ def afficher_suivi_trajet():
 
     traitees = etat["empreintes_traitees"]
 
+    numerateur = etat["empreintes_confirmees"] if gestionnaire.mode_reprise else traitees
+
     progression = (
-        min(traitees / attendues, 1.0)
+        min(numerateur / attendues, 1.0)
         if attendues > 0
         else 0.0
     )
@@ -230,7 +234,7 @@ def afficher_suivi_trajet():
     )
 
     st.caption(
-        f"{traitees} / {attendues} empreintes"
+        f"{numerateur} / {attendues} empreintes"
     )
 
     # Indicateurs
@@ -292,12 +296,23 @@ def afficher_bilan_trajet(gestionnaire):
 
     except Exception as erreur:
 
+        if gestionnaire.mode_reprise:
+            st.error("Impossible de reprendre ce trajet. Les données locales restent conservées.")
+            if st.button("Retour à l'accueil", type="primary", width="stretch"):
+                st.session_state.gestionnaire = None
+                st.session_state.debut_trajet = None
+                st.rerun()
+            return
         st.error(
             f"Impossible de terminer le trajet : "
             f"{erreur}"
         )
 
     else:
+
+        if gestionnaire.mode_reprise:
+            afficher_resultat_reprise(resultat)
+            return
 
         st.subheader("Bilan du trajet")
 
@@ -383,6 +398,34 @@ def afficher_bilan_trajet(gestionnaire):
         st.session_state.debut_trajet = None
 
         st.rerun()
+
+def afficher_resultat_reprise(resultat):
+    st.subheader("Bilan de la reprise")
+    if (
+        resultat["statut_final"] == "termine"
+        and resultat["empreintes_restantes"] == 0
+        and resultat["empreintes_confirmees_totales"] == resultat["nombre_images"]
+    ):
+        st.success("Synchronisation reprise et trajet terminé.")
+    else:
+        st.warning("Reprise incomplète. Les données locales sont conservées.")
+
+    st.caption("Identifiant du trajet")
+    st.code(resultat["trajet_id"], language=None)
+    st.metric("Empreintes du trajet", resultat["nombre_images"])
+    st.metric("Confirmées avant la reprise", resultat["empreintes_confirmees_avant"])
+    st.metric("Confirmées pendant la reprise", resultat["empreintes_confirmees"])
+    st.metric("Empreintes confirmées", resultat["empreintes_confirmees_totales"])
+    st.metric("Empreintes en attente", resultat["empreintes_restantes"])
+    st.metric("Échecs de transmission", resultat["nombre_echecs"])
+    st.metric("Échecs RPC", resultat["nombre_echecs_rpc"])
+    st.metric("Durée de la reprise", f"{resultat['duree_reprise_s']:.2f} s")
+    st.write("Statut du trajet :", resultat["statut_final"])
+    if st.button("Retour à l'accueil", type="primary", width="stretch"):
+        st.session_state.gestionnaire = None
+        st.session_state.debut_trajet = None
+        st.rerun()
+
 
 # En-tête
 st.title("🚘 Smart Dashcam")
@@ -619,6 +662,41 @@ with st.container(border=True):
 
 st.success("Véhicule sélectionné.")
 
+# Trajets récupérables du conducteur et du véhicule sélectionné.
+# La lecture seule de SQLite ne dépend pas du contenu du fichier vidéo/TXT.
+recuperables = lister_trajets_recuperables(utilisateur.id, vehicule["id"])
+if recuperables:
+    st.divider()
+    with st.expander("Trajets à synchroniser", expanded=False):
+        st.warning(f"{len(recuperables)} trajet(s) à synchroniser.")
+        trajet_reprise = st.selectbox(
+            "Choisissez le trajet à reprendre",
+            options=[t["trajet_id"] for t in recuperables],
+            format_func=lambda identifiant: next(
+                f"{t['date_fin']} | "
+                f"{t['empreintes_restantes']} en attente | {identifiant}"
+                for t in recuperables if t["trajet_id"] == identifiant
+            ),
+            key="trajet_reprise"
+        )
+        local = next(t for t in recuperables if t["trajet_id"] == trajet_reprise)
+        st.code(trajet_reprise, language=None)
+        st.metric("Empreintes à synchroniser", local["empreintes_restantes"])
+        st.caption("Statut local : " + local["statut"])
+        if st.button("Reprendre la synchronisation", type="primary", width="stretch"):
+            try:
+                gestionnaire = GestionnaireTrajet(
+                    supabase, utilisateur.id, vehicule["id"],
+                    mode_test_reseau=os.getenv("DASHCAM_MODE_TEST_RESEAU") == "1"
+                )
+                gestionnaire.reprendre(trajet_reprise)
+                st.session_state.gestionnaire = gestionnaire
+                st.session_state.debut_trajet = time.monotonic()
+            except Exception:
+                st.error("Impossible de reprendre ce trajet. Actualisez la page et réessayez.")
+            else:
+                st.rerun()
+
 # Préparation d'un nouveau trajet
 st.divider()
 
@@ -775,3 +853,4 @@ if st.button(
     else:
 
         st.rerun()
+

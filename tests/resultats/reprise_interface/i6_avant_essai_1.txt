@@ -1,0 +1,4 @@
+Trajet : 2e59576c-6631-4efc-a4d2-ada3581a1a23
+Statut local : fin_acquisition | Statut cloud : en_cours
+Empreintes cloud : 15 | Attente SQLite : 72
+ÉTAT AVANT REPRISE VALIDÉ
