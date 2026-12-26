@@ -7,6 +7,12 @@ from dashcam.authentification import (
     deconnecter_utilisateur,
 )
 from dashcam.profil_assureur import verifier_profil_assureur
+from dashcam.consultation_assureur import (
+    lire_trajets_assureur, etat_reference, nom_conducteur, nom_vehicule,
+)
+from dashcam.historique import (
+    STATUTS, formater_date, formater_duree_trajet, libelle_statut, nombre_declare,
+)
 
 
 st.set_page_config(
@@ -128,6 +134,184 @@ def afficher_accueil(client, utilisateur):
                 st.rerun()
 
     st.success("Accès assureur autorisé.")
+    if st.session_state.get("consultation_ouverte", False):
+        if st.button("Retour au tableau de bord"):
+            st.session_state.consultation_ouverte = False
+            st.session_state.pop("trajet_selectionne", None)
+            st.rerun()
+        afficher_consultation(client, utilisateur)
+    elif st.button("Consulter les trajets", type="primary"):
+        st.session_state.consultation_ouverte = True
+        st.rerun()
+
+
+
+def changer_page(delta):
+    st.session_state.page_assureur = max(
+        0, st.session_state.get("page_assureur", 0) + delta
+    )
+
+
+def afficher_consultation(client, utilisateur):
+    st.divider()
+    st.subheader("Recherche des trajets")
+    # Vérifier à nouveau le profil avant chaque consultation. La RLS
+    # continue d'appliquer les autorisations indépendamment de ce contrôle.
+    try:
+        autorise = verifier_profil_assureur(client, utilisateur.id)
+    except Exception:
+        st.error("Impossible de vérifier le profil assureur.")
+        return
+    if not autorise:
+        fermer_session(client)
+        st.session_state.clear()
+        st.rerun()
+
+    if "page_assureur" not in st.session_state:
+        st.session_state.page_assureur = 0
+    if "filtres_assureur" not in st.session_state:
+        st.session_state.filtres_assureur = {}
+
+    trajet_selectionne = st.session_state.get("trajet_selectionne")
+    if trajet_selectionne:
+        if st.button("Retour aux résultats"):
+            st.session_state.pop("trajet_selectionne", None)
+            st.rerun()
+        try:
+            lignes, _ = lire_trajets_assureur(client, trajet_id=trajet_selectionne)
+        except Exception:
+            st.error("Impossible de récupérer ce trajet.")
+            return
+        if not lignes:
+            st.warning("Ce trajet n'est plus disponible.")
+            return
+        trajet = lignes[0]
+        st.subheader("Détail du trajet")
+        st.code(trajet["id"], language=None)
+        a, b = st.columns(2)
+        with a:
+            st.write(f"Conducteur : {nom_conducteur(trajet)}")
+            st.caption(f"UUID conducteur : {trajet['conducteur_id']}")
+            st.write(f"Véhicule : {nom_vehicule(trajet)}")
+            st.write(f"Statut : {libelle_statut(trajet.get('statut'))}")
+            st.write(f"Empreintes déclarées : {nombre_declare(trajet.get('nombre_images'))}")
+        with b:
+            st.write(f"Début : {formater_date(trajet.get('date_debut'))}")
+            st.write(f"Fin : {formater_date(trajet.get('date_fin'))}")
+            st.write(f"Durée : {formater_duree_trajet(trajet.get('date_debut'), trajet.get('date_fin'))}")
+            st.write(f"Expiration : {formater_date(trajet.get('date_expiration'))}")
+        eligible, motif = etat_reference(trajet)
+        (st.success if eligible else st.warning)(motif)
+        if eligible:
+            st.caption("Le décodeur devra encore contrôler la complétude et l'intégrité de la référence.")
+        return
+
+    # Les clés des widgets restent stables entre deux recherches.
+    # Les critères soumis sont conservés séparément des saisies en cours.
+    filtres = st.session_state.filtres_assureur
+    for cle, valeur in (
+        ("filtre_assureur_trajet", filtres.get("trajet_id") or ""),
+        ("filtre_assureur_conducteur", filtres.get("conducteur_id") or ""),
+        ("filtre_assureur_plaque", filtres.get("immatriculation") or ""),
+        ("filtre_assureur_statut", filtres.get("statut") or "tous"),
+    ):
+        if cle not in st.session_state:
+            st.session_state[cle] = valeur
+
+    with st.form("filtres_assureur_form"):
+        a, b = st.columns(2)
+        with a:
+            trajet_id = st.text_input(
+                "UUID du trajet",
+                placeholder="UUID du trajet",
+                key="filtre_assureur_trajet",
+            )
+            conducteur_id = st.text_input(
+                "UUID du conducteur",
+                placeholder="UUID du conducteur",
+                key="filtre_assureur_conducteur",
+            )
+        with b:
+            immatriculation = st.text_input(
+                "Immatriculation",
+                placeholder="CT 564 YY",
+                key="filtre_assureur_plaque",
+            )
+            statut = st.selectbox(
+                "Statut du trajet", ["tous", *STATUTS],
+                format_func=lambda x: "Tous les statuts" if x == "tous" else STATUTS[x],
+                key="filtre_assureur_statut",
+            )
+        rechercher = st.form_submit_button("Rechercher", type="primary")
+    if rechercher:
+        st.session_state.filtres_assureur = {
+            "trajet_id": trajet_id.strip() or None,
+            "conducteur_id": conducteur_id.strip() or None,
+            "immatriculation": immatriculation.strip() or None,
+            "statut": None if statut == "tous" else statut,
+        }
+        st.session_state.page_assureur = 0
+
+    if st.button("Actualiser les résultats"):
+        st.session_state.page_assureur = 0
+
+    # Rendre visibles les critères réellement soumis, pas les modifications
+    # non validées du formulaire. Utile aussi pour synchroniser les tests UI.
+    filtres = st.session_state.filtres_assureur
+    criteres = []
+    for cle, libelle in (
+        ("trajet_id", "trajet"),
+        ("conducteur_id", "conducteur"),
+        ("immatriculation", "immatriculation"),
+        ("statut", "statut"),
+    ):
+        valeur = filtres.get(cle)
+        if valeur:
+            if cle == "statut":
+                valeur = STATUTS[valeur]
+            criteres.append(f"{libelle}={valeur}")
+    resume = "Critères soumis : " + (" | ".join(criteres) or "aucun filtre")
+
+    try:
+        lignes, suivants = lire_trajets_assureur(
+            client, page=st.session_state.page_assureur,
+            **st.session_state.filtres_assureur
+        )
+    except ValueError as erreur:
+        st.warning(str(erreur))
+        st.caption(resume)
+        return
+    except Exception:
+        st.error("Impossible de consulter les trajets. Vérifiez votre connexion réseau.")
+        st.caption(resume)
+        return
+
+    st.caption(f"Page {st.session_state.page_assureur + 1}")
+    if not lignes:
+        st.info("Aucun trajet ne correspond à la recherche.")
+    for trajet in lignes:
+        with st.container(border=True):
+            a, b, c = st.columns([2, 2, 1])
+            with a:
+                st.write(nom_conducteur(trajet))
+                st.write(nom_vehicule(trajet))
+                st.code(trajet["id"], language=None)
+            with b:
+                st.write(f"Début : {formater_date(trajet.get('date_debut'))}")
+                st.write(f"Statut : {libelle_statut(trajet.get('statut'))}")
+                st.caption(f"Empreintes déclarées : {nombre_declare(trajet.get('nombre_images'))}")
+            with c:
+                if st.button("Voir le trajet", key=f"voir_{trajet['id']}", width="stretch"):
+                    st.session_state.trajet_selectionne = trajet["id"]
+                    st.rerun()
+
+    a, _, b = st.columns([1, 3, 1])
+    with a:
+        st.button("Précédent", disabled=st.session_state.page_assureur == 0,
+                  on_click=changer_page, args=(-1,))
+    with b:
+        st.button("Suivant", disabled=not suivants, on_click=changer_page, args=(1,))
+    st.caption(resume)
 
 
 if "session_assureur" not in st.session_state:

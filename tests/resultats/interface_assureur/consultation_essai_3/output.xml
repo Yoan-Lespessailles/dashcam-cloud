@@ -1,0 +1,2146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.3 on linux)" generated="2026-12-26T18:13:11.687674" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Consultation" source="/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/interface_assureur/test_consultation.robot">
+<test id="s1-t1" name="A2.1 - Recherche exacte et consultation trajet termine" line="55">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:12.375738" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/1e031ad2-417e-426b-b0d4-8708e82b8c36"}</msg>
+<msg time="2026-12-26T18:13:12.378045" level="INFO">Starting Browser process /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/.venv/lib/python3.12/site-packages/BrowserBatteries/bin/wrapper/index.js using at 127.0.0.1:58659</msg>
+<msg time="2026-12-26T18:13:13.233728" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/1e031ad2-417e-426b-b0d4-8708e82b8c36"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:12.372232" elapsed="0.861897"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:13:13.239402" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:13:13.285844" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:13:13.285954" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:13.234821" elapsed="0.051263"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:13:14.117509" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:13:13.286564" elapsed="0.831459"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:16.144474" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:14.118534" elapsed="2.026287"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:12.370161" elapsed="3.774897"/>
+</kw>
+<kw name="Preparer Reference Assureur" owner="verification_consultation">
+<msg time="2026-12-26T18:13:16.839638" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:17.455246" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=%2A "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:17.554779" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet "HTTP/2 201 Created"</msg>
+<msg time="2026-12-26T18:13:17.636839" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/empreinte?on_conflict=trajet_id%2Cnumero_image&amp;columns=%22trajet_id%22%2C%22hash%22%2C%22numero_image%22%2C%22date_capture%22%2C%22id%22 "HTTP/2 201 Created"</msg>
+<msg time="2026-12-26T18:13:17.710016" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/empreinte?select=id%2Ctrajet_id%2Cnumero_image%2Chash%2Cdate_capture&amp;trajet_id=eq.f45089f4-4fe8-48c7-9824-504c1b23b006&amp;numero_image=in.%280%2C1%2C2%29&amp;order=numero_image.asc "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:17.776754" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/rpc/terminer_acquisition "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:17.850200" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/rpc/finaliser_trajet "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:17.928537" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.f45089f4-4fe8-48c7-9824-504c1b23b006 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:18.247671" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:18.472185" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.f45089f4-4fe8-48c7-9824-504c1b23b006 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:18.533600" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/conducteur?select=nom%2Cprenom&amp;id=eq.8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:18.593098" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=marque%2Cmodele%2Cimmatriculation&amp;id=eq.e2d74c7f-5948-470f-b3c3-1a09cf12933c "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:18.655195" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/logout?scope=global "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:18.655867" level="INFO">Trajet I8 préparé : f45089f4-4fe8-48c7-9824-504c1b23b006 | statut : termine
+Référence A2 : f45089f4-4fe8-48c7-9824-504c1b23b006 | statut : termine</msg>
+<msg time="2026-12-26T18:13:18.656085" level="INFO">${meta} = {'id': 'f45089f4-4fe8-48c7-9824-504c1b23b006', 'conducteur_id': '8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2', 'nom': 'Conducteur1 Test1', 'plaque': 'CT 564 YY', 'vehicule': 'Volkswagen Golf - CT 564 YY', 'd...</msg>
+<var>${meta}</var>
+<arg>termine</arg>
+<status status="PASS" start="2026-12-26T18:13:16.145485" elapsed="2.510655"/>
+</kw>
+<kw name="Ouvrir Consultation">
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:18.665585" level="INFO">Fills the text 'assureur@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:18.660288" elapsed="0.083824"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:18.745044" elapsed="0.051698"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:18.799161" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:18.796991" elapsed="0.119966"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_A}</arg>
+<arg>%SUPABASE_PASSWORD_A</arg>
+<status status="PASS" start="2026-12-26T18:13:18.658724" elapsed="0.259607"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:19.800557" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:18.922373" elapsed="0.878576"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:19.826076" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:19.802411" elapsed="0.024163"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:19.801465" elapsed="0.025443"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:19.827390" elapsed="0.023453"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:18.919939" elapsed="0.931396"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:19.856094" level="INFO">Clicks the element 'role=button[name="Consulter les trajets"]'.</msg>
+<arg>role=button[name="Consulter les trajets"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:19.851922" elapsed="0.054811"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:20.011094" level="INFO">Waited for Element with selector text=Recherche des trajets at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:19.907661" elapsed="0.103845"/>
+</kw>
+<arg>Recherche des trajets</arg>
+<status status="PASS" start="2026-12-26T18:13:19.907062" elapsed="0.104771"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:20.086926" level="INFO">Waited for Element with selector role=button[name="Rechercher"] at state visible</msg>
+<arg>${RECHERCHE}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:20.012166" elapsed="0.075553"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:20.465413" level="INFO">Waited for Element with selector text=Critères soumis : aucun filtre at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:20.090331" elapsed="0.375376"/>
+</kw>
+<arg>Critères soumis : aucun filtre</arg>
+<status status="PASS" start="2026-12-26T18:13:20.088761" elapsed="0.377133"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:18.657194" elapsed="1.808826"/>
+</kw>
+<kw name="Rechercher UUID">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:20.469531" level="INFO">Fills the text 'f45089f4-4fe8-48c7-9824-504c1b23b006' in the given field.</msg>
+<arg>${UUID_TRAJET}</arg>
+<arg>${id}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:20.467098" elapsed="0.410409"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:20.878955" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:20.877748" elapsed="0.132715"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:21.414790" level="INFO">Waited for Element with selector text=Critères soumis : trajet=f45089f4-4fe8-48c7-9824-504c1b23b006 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.015104" elapsed="0.400021"/>
+</kw>
+<arg>Critères soumis : trajet=${id}</arg>
+<status status="PASS" start="2026-12-26T18:13:21.010883" elapsed="0.404508"/>
+</kw>
+<arg>${meta}[id]</arg>
+<status status="PASS" start="2026-12-26T18:13:20.466408" elapsed="0.949140"/>
+</kw>
+<kw name="Ouvrir Detail Unique">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:21.431645" level="INFO">Waited for Element with selector css=code:has-text("f45089f4-4fe8-48c7-9824-504c1b23b006") at state visible</msg>
+<arg>css=code:has-text("${id}")</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.416924" elapsed="0.015035"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Get Element Count" owner="Browser">
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.433516" elapsed="0.032016"/>
+</kw>
+<arg>10s</arg>
+<arg>250ms</arg>
+<arg>Get Element Count</arg>
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.432369" elapsed="0.033804"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:21.469391" level="INFO">Clicks the element 'role=button[name="Voir le trajet"]'.</msg>
+<arg>role=button[name="Voir le trajet"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.467138" elapsed="0.044873"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.341805" level="INFO">Waited for Element with selector role=heading[name="Détail du trajet"] at state visible</msg>
+<arg>${DETAIL}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:21.512324" elapsed="0.830076"/>
+</kw>
+<arg>${meta}[id]</arg>
+<status status="PASS" start="2026-12-26T18:13:21.416048" elapsed="0.926779"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.374418" level="INFO">Waited for Element with selector text=Conducteur : Conducteur1 Test1 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.345588" elapsed="0.029375"/>
+</kw>
+<arg>Conducteur : ${meta}[nom]</arg>
+<status status="PASS" start="2026-12-26T18:13:22.343743" elapsed="0.031654"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.417798" level="INFO">Waited for Element with selector text=Véhicule : Volkswagen Golf - CT 564 YY at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.377956" elapsed="0.040445"/>
+</kw>
+<arg>Véhicule : ${meta}[vehicule]</arg>
+<status status="PASS" start="2026-12-26T18:13:22.376325" elapsed="0.042560"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.446574" level="INFO">Waited for Element with selector text=Statut : Terminé at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.420893" elapsed="0.026417"/>
+</kw>
+<arg>Statut : Terminé</arg>
+<status status="PASS" start="2026-12-26T18:13:22.419939" elapsed="0.028007"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.470672" level="INFO">Waited for Element with selector text=Empreintes déclarées : 3 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.452418" elapsed="0.018727"/>
+</kw>
+<arg>Empreintes déclarées : 3</arg>
+<status status="PASS" start="2026-12-26T18:13:22.450103" elapsed="0.021439"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.491798" level="INFO">Waited for Element with selector text=Début : 26/12/2026 à 17:13:17 UTC at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.473430" elapsed="0.018589"/>
+</kw>
+<arg>Début : ${meta}[debut]</arg>
+<status status="PASS" start="2026-12-26T18:13:22.472201" elapsed="0.019965"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.509406" level="INFO">Waited for Element with selector text=Fin : 26/12/2026 à 17:13:17 UTC at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.493170" elapsed="0.016873"/>
+</kw>
+<arg>Fin : ${meta}[fin]</arg>
+<status status="PASS" start="2026-12-26T18:13:22.492516" elapsed="0.017886"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.526423" level="INFO">Waited for Element with selector text=Expiration : 25/01/2027 à 17:13:17 UTC at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.512197" elapsed="0.014461"/>
+</kw>
+<arg>Expiration : ${meta}[expiration]</arg>
+<status status="PASS" start="2026-12-26T18:13:22.511014" elapsed="0.015797"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.542920" level="INFO">Waited for Element with selector text=Référence potentiellement exploitable. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.527636" elapsed="0.015883"/>
+</kw>
+<arg>Référence potentiellement exploitable.</arg>
+<status status="PASS" start="2026-12-26T18:13:22.527138" elapsed="0.016736"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:22.546827" level="INFO">Clicks the element 'role=button[name="Retour aux résultats"]'.</msg>
+<arg>role=button[name="Retour aux résultats"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.544525" elapsed="0.067907"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.689182" level="INFO">Waited for Element with selector css=code:has-text("f45089f4-4fe8-48c7-9824-504c1b23b006") at state visible</msg>
+<arg>css=code:has-text("${meta}[id]")</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.615373" elapsed="0.074391"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:22.696390" level="INFO">Clicks the element 'role=button[name="Retour au tableau de bord"]'.</msg>
+<arg>role=button[name="Retour au tableau de bord"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.690424" elapsed="0.071654"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.793461" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.763537" elapsed="0.030291"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:22.822686" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.795152" elapsed="0.027829"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:22.794284" elapsed="0.028863"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.823379" elapsed="0.011230"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:22.762683" elapsed="0.072168"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${RECHERCHE}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.837417" elapsed="0.016457"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:13:23.230268" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:13:22.855027" elapsed="0.375491"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:22.854499" elapsed="0.376254"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:12.368135" elapsed="10.862820"/>
+</test>
+<test id="s1-t2" name="A2.2 - Trajet non finalise" line="74">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:23.261834" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/a1727fc1-db3a-42a2-a3e5-7060e75f5cd7"}</msg>
+<msg time="2026-12-26T18:13:23.596451" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/a1727fc1-db3a-42a2-a3e5-7060e75f5cd7"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:23.259646" elapsed="0.337220"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:13:23.604627" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:13:23.637906" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:13:23.638041" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:23.597570" elapsed="0.040609"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:13:24.685672" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:13:23.640332" elapsed="1.045870"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:25.543672" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:24.686771" elapsed="0.857095"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:23.258883" elapsed="2.285109"/>
+</kw>
+<kw name="Preparer Reference Assureur" owner="verification_consultation">
+<msg time="2026-12-26T18:13:25.842403" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:25.987166" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=%2A "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.043068" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet "HTTP/2 201 Created"</msg>
+<msg time="2026-12-26T18:13:26.095722" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.494b3b00-0051-46a8-bdd9-10bbd1224f46 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.375663" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.626364" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.494b3b00-0051-46a8-bdd9-10bbd1224f46 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.676145" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/conducteur?select=nom%2Cprenom&amp;id=eq.8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.758502" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=marque%2Cmodele%2Cimmatriculation&amp;id=eq.e2d74c7f-5948-470f-b3c3-1a09cf12933c "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:26.838438" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/logout?scope=global "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:26.839056" level="INFO">Trajet I8 préparé : 494b3b00-0051-46a8-bdd9-10bbd1224f46 | statut : en_cours
+Référence A2 : 494b3b00-0051-46a8-bdd9-10bbd1224f46 | statut : en_cours</msg>
+<msg time="2026-12-26T18:13:26.839269" level="INFO">${meta} = {'id': '494b3b00-0051-46a8-bdd9-10bbd1224f46', 'conducteur_id': '8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2', 'nom': 'Conducteur1 Test1', 'plaque': 'CT 564 YY', 'vehicule': 'Volkswagen Golf - CT 564 YY', 'd...</msg>
+<var>${meta}</var>
+<arg>en_cours</arg>
+<status status="PASS" start="2026-12-26T18:13:25.544241" elapsed="1.295081"/>
+</kw>
+<kw name="Ouvrir Consultation">
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:26.848970" level="INFO">Fills the text 'assureur@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:26.843065" elapsed="0.085435"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:26.929123" elapsed="0.067188"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:26.999819" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:26.996646" elapsed="0.133540"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_A}</arg>
+<arg>%SUPABASE_PASSWORD_A</arg>
+<status status="PASS" start="2026-12-26T18:13:26.841700" elapsed="0.288733"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:27.945384" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:27.131424" elapsed="0.814512"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:27.972532" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:27.948176" elapsed="0.024894"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:27.946708" elapsed="0.026807"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:27.974066" elapsed="0.022570"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:27.130785" elapsed="0.866299"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:28.002304" level="INFO">Clicks the element 'role=button[name="Consulter les trajets"]'.</msg>
+<arg>role=button[name="Consulter les trajets"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:27.997685" elapsed="0.062478"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:28.162627" level="INFO">Waited for Element with selector text=Recherche des trajets at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:28.061760" elapsed="0.101240"/>
+</kw>
+<arg>Recherche des trajets</arg>
+<status status="PASS" start="2026-12-26T18:13:28.060683" elapsed="0.102567"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:28.265276" level="INFO">Waited for Element with selector role=button[name="Rechercher"] at state visible</msg>
+<arg>${RECHERCHE}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:28.163618" elapsed="0.101995"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:28.897609" level="INFO">Waited for Element with selector text=Critères soumis : aucun filtre at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:28.266317" elapsed="0.631545"/>
+</kw>
+<arg>Critères soumis : aucun filtre</arg>
+<status status="PASS" start="2026-12-26T18:13:28.265868" elapsed="0.632178"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:26.840389" elapsed="2.057819"/>
+</kw>
+<kw name="Rechercher UUID">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:28.900708" level="INFO">Fills the text '494b3b00-0051-46a8-bdd9-10bbd1224f46' in the given field.</msg>
+<arg>${UUID_TRAJET}</arg>
+<arg>${id}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:28.899356" elapsed="0.069242"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:28.978880" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:28.969481" elapsed="0.223422"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:30.032385" level="INFO">Waited for Element with selector text=Critères soumis : trajet=494b3b00-0051-46a8-bdd9-10bbd1224f46 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:29.194421" elapsed="0.838565"/>
+</kw>
+<arg>Critères soumis : trajet=${id}</arg>
+<status status="PASS" start="2026-12-26T18:13:29.193438" elapsed="0.840000"/>
+</kw>
+<arg>${meta}[id]</arg>
+<status status="PASS" start="2026-12-26T18:13:28.898622" elapsed="1.135101"/>
+</kw>
+<kw name="Ouvrir Detail Unique">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:30.062139" level="INFO">Waited for Element with selector css=code:has-text("494b3b00-0051-46a8-bdd9-10bbd1224f46") at state visible</msg>
+<arg>css=code:has-text("${id}")</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:30.036170" elapsed="0.026560"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Get Element Count" owner="Browser">
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:30.065954" elapsed="0.039447"/>
+</kw>
+<arg>10s</arg>
+<arg>250ms</arg>
+<arg>Get Element Count</arg>
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-26T18:13:30.063544" elapsed="0.042656"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:30.112062" level="INFO">Clicks the element 'role=button[name="Voir le trajet"]'.</msg>
+<arg>role=button[name="Voir le trajet"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:30.107145" elapsed="0.089386"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:31.514561" level="INFO">Waited for Element with selector role=heading[name="Détail du trajet"] at state visible</msg>
+<arg>${DETAIL}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:30.196996" elapsed="1.317810"/>
+</kw>
+<arg>${meta}[id]</arg>
+<status status="PASS" start="2026-12-26T18:13:30.034631" elapsed="1.480330"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:31.528605" level="INFO">Waited for Element with selector text=Trajet non finalisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.515902" elapsed="0.013037"/>
+</kw>
+<arg>Trajet non finalisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:31.515369" elapsed="0.013773"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:31.546040" level="INFO">Waited for Element with selector text=Empreintes déclarées : Non déclaré at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.530334" elapsed="0.016070"/>
+</kw>
+<arg>Empreintes déclarées : Non déclaré</arg>
+<status status="PASS" start="2026-12-26T18:13:31.529565" elapsed="0.017032"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:31.572896" level="INFO">Waited for Element with selector text=Durée : Non disponible at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.548092" elapsed="0.025173"/>
+</kw>
+<arg>Durée : Non disponible</arg>
+<status status="PASS" start="2026-12-26T18:13:31.546980" elapsed="0.026570"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>text=Référence potentiellement exploitable.</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.573979" elapsed="0.021907"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:13:31.892111" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.597629" elapsed="0.294857"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:31.596677" elapsed="0.296016"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:23.251645" elapsed="8.641243"/>
+</test>
+<test id="s1-t3" name="A2.3 - Filtres combines conducteur vehicule statut" line="84">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:31.920651" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/25505e8b-8061-462f-8e31-8480ae1016fa"}</msg>
+<msg time="2026-12-26T18:13:32.288446" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/25505e8b-8061-462f-8e31-8480ae1016fa"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:31.916899" elapsed="0.371921"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:13:32.292542" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:13:32.311718" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:13:32.311850" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:32.289439" elapsed="0.022550"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:13:33.511208" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:13:32.312353" elapsed="1.199590"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:34.405952" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:33.512438" elapsed="0.893981"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:31.913864" elapsed="2.492804"/>
+</kw>
+<kw name="Preparer Reference Assureur" owner="verification_consultation">
+<msg time="2026-12-26T18:13:34.656137" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:34.788754" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=%2A "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:34.855134" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet "HTTP/2 201 Created"</msg>
+<msg time="2026-12-26T18:13:34.943746" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/empreinte?on_conflict=trajet_id%2Cnumero_image&amp;columns=%22trajet_id%22%2C%22hash%22%2C%22numero_image%22%2C%22date_capture%22%2C%22id%22 "HTTP/2 201 Created"</msg>
+<msg time="2026-12-26T18:13:35.031909" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/empreinte?select=id%2Ctrajet_id%2Cnumero_image%2Chash%2Cdate_capture&amp;trajet_id=eq.10d0ef3c-35be-4e31-84bc-eb26ccb777d8&amp;numero_image=in.%280%2C1%2C2%29&amp;order=numero_image.asc "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.088961" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/rpc/terminer_acquisition "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:35.148763" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/rest/v1/rpc/finaliser_trajet "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:35.227835" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.10d0ef3c-35be-4e31-84bc-eb26ccb777d8 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.491026" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.675038" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=%2A&amp;id=eq.10d0ef3c-35be-4e31-84bc-eb26ccb777d8 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.792383" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/conducteur?select=nom%2Cprenom&amp;id=eq.8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.875092" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/vehicule?select=marque%2Cmodele%2Cimmatriculation&amp;id=eq.e2d74c7f-5948-470f-b3c3-1a09cf12933c "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:35.961799" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/logout?scope=global "HTTP/2 204 No Content"</msg>
+<msg time="2026-12-26T18:13:35.962468" level="INFO">Trajet I8 préparé : 10d0ef3c-35be-4e31-84bc-eb26ccb777d8 | statut : termine
+Référence A2 : 10d0ef3c-35be-4e31-84bc-eb26ccb777d8 | statut : termine</msg>
+<msg time="2026-12-26T18:13:35.962883" level="INFO">${meta} = {'id': '10d0ef3c-35be-4e31-84bc-eb26ccb777d8', 'conducteur_id': '8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2', 'nom': 'Conducteur1 Test1', 'plaque': 'CT 564 YY', 'vehicule': 'Volkswagen Golf - CT 564 YY', 'd...</msg>
+<var>${meta}</var>
+<arg>termine</arg>
+<status status="PASS" start="2026-12-26T18:13:34.407125" elapsed="1.555883"/>
+</kw>
+<kw name="Ouvrir Consultation">
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:35.967561" level="INFO">Fills the text 'assureur@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:35.965326" elapsed="0.070745"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:36.036934" elapsed="0.063804"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:36.103920" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:36.101165" elapsed="0.141187"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_A}</arg>
+<arg>%SUPABASE_PASSWORD_A</arg>
+<status status="PASS" start="2026-12-26T18:13:35.964589" elapsed="0.278052"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:37.578709" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:36.244644" elapsed="1.334356"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:37.590136" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.580061" elapsed="0.010401"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:37.579389" elapsed="0.011258"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.590891" elapsed="0.011918"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:36.243283" elapsed="1.360000"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:37.607644" level="INFO">Clicks the element 'role=button[name="Consulter les trajets"]'.</msg>
+<arg>role=button[name="Consulter les trajets"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.603832" elapsed="0.040825"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:37.878629" level="INFO">Waited for Element with selector text=Recherche des trajets at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.645738" elapsed="0.233108"/>
+</kw>
+<arg>Recherche des trajets</arg>
+<status status="PASS" start="2026-12-26T18:13:37.645038" elapsed="0.233934"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:37.887812" level="INFO">Waited for Element with selector role=button[name="Rechercher"] at state visible</msg>
+<arg>${RECHERCHE}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.879172" elapsed="0.008860"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:38.703118" level="INFO">Waited for Element with selector text=Critères soumis : aucun filtre at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:37.888719" elapsed="0.814734"/>
+</kw>
+<arg>Critères soumis : aucun filtre</arg>
+<status status="PASS" start="2026-12-26T18:13:37.888292" elapsed="0.815348"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:35.963839" elapsed="2.739930"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:38.706021" level="INFO">Fills the text '10d0ef3c-35be-4e31-84bc-eb26ccb777d8' in the given field.</msg>
+<arg>${UUID_TRAJET}</arg>
+<arg>${meta}[id]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:38.704089" elapsed="0.083202"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:38.789679" level="INFO">Fills the text '8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2' in the given field.</msg>
+<arg>${UUID_CONDUCTEUR}</arg>
+<arg>${meta}[conducteur_id]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:38.787704" elapsed="0.079805"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:38.870365" level="INFO">Fills the text 'CT 564 YY' in the given field.</msg>
+<arg>${PLAQUE}</arg>
+<arg>${meta}[plaque]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:38.868000" elapsed="0.076141"/>
+</kw>
+<kw name="Choisir Statut">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ouvrir Liste Statuts">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:39.416291" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-1.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-26T18:13:39.416807" level="INFO">See also file:///home/yoan/Bureau/M1%20MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-26T18:13:39.417480" level="FAIL">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-26T18:13:38.955389" elapsed="0.465524">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</status>
+</kw>
+<msg time="2026-12-26T18:13:39.421144" level="INFO">${visible} = False</msg>
+<var>${visible}</var>
+<arg>Wait For Elements State</arg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-26T18:13:38.953803" elapsed="0.467383"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${visible}">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:39.423085" level="INFO">Clicks the element 'css=[data-testid="stSelectbox"]:has-text("Statut du trajet") &gt;&gt; role=combobox'.</msg>
+<arg>${SELECT_STATUT} &gt;&gt; role=combobox</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:39.421741" elapsed="0.110492"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:39.421375" elapsed="0.110972"/>
+</branch>
+<status status="PASS" start="2026-12-26T18:13:39.421328" elapsed="0.111093"/>
+</if>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:41.608096" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-2.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-2.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-26T18:13:41.608405" level="INFO">See also file:///home/yoan/Bureau/M1%20MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-26T18:13:41.608638" level="FAIL">TimeoutError: locator.waitFor: Timeout 2000ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=2s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-26T18:13:39.532665" elapsed="2.077865">TimeoutError: locator.waitFor: Timeout 2000ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</status>
+</kw>
+<arg>${statut}</arg>
+<status status="FAIL" start="2026-12-26T18:13:38.951985" elapsed="2.658965">TimeoutError: locator.waitFor: Timeout 2000ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</status>
+</kw>
+<kw name="Ouvrir Liste Statuts">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:42.296083" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-3.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-3.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-26T18:13:42.296451" level="INFO">See also file:///home/yoan/Bureau/M1%20MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-26T18:13:42.296717" level="FAIL">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-26T18:13:41.865448" elapsed="0.432402">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</status>
+</kw>
+<msg time="2026-12-26T18:13:42.298054" level="INFO">${visible} = False</msg>
+<var>${visible}</var>
+<arg>Wait For Elements State</arg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-26T18:13:41.863826" elapsed="0.434270"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${visible}">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:42.300440" level="INFO">Clicks the element 'css=[data-testid="stSelectbox"]:has-text("Statut du trajet") &gt;&gt; role=combobox'.</msg>
+<arg>${SELECT_STATUT} &gt;&gt; role=combobox</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:42.298617" elapsed="0.073378"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:42.298267" elapsed="0.073850"/>
+</branch>
+<status status="PASS" start="2026-12-26T18:13:42.298211" elapsed="0.073983"/>
+</if>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:42.382012" level="INFO">Waited for Element with selector role=option[name="Terminé"] at state visible</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=2s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:42.372425" elapsed="0.010302"/>
+</kw>
+<arg>${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:41.862343" elapsed="0.520658"/>
+</kw>
+<arg>8s</arg>
+<arg>250ms</arg>
+<arg>Ouvrir Liste Statuts</arg>
+<arg>${statut}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-26T18:13:38.946770" elapsed="3.436322"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:42.385013" level="INFO">Clicks the element 'role=option[name="Terminé"]'.</msg>
+<arg>role=option[name="${statut}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:42.383319" elapsed="0.085161"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:42.470851" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:42.468939" elapsed="0.115959"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:43.428858" level="INFO">Waited for Element with selector text=Critères soumis : trajet=10d0ef3c-35be-4e31-84bc-eb26ccb777d8 | conducteur=8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 | immatriculation=CT 564 YY | statut=Terminé at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:42.585776" elapsed="0.843702"/>
+</kw>
+<arg>Critères soumis : trajet=${meta}[id] | conducteur=${meta}[conducteur_id] | immatriculation=${meta}[plaque] | statut=${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:42.585160" elapsed="0.844717"/>
+</kw>
+<arg>Terminé</arg>
+<arg>${meta}</arg>
+<status status="PASS" start="2026-12-26T18:13:38.945059" elapsed="4.485105"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:43.459360" level="INFO">Waited for Element with selector css=code:has-text("10d0ef3c-35be-4e31-84bc-eb26ccb777d8") at state visible</msg>
+<arg>css=code:has-text("${meta}[id]")</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:43.431097" elapsed="0.029195"/>
+</kw>
+<kw name="Choisir Statut">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ouvrir Liste Statuts">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:43.941501" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-4.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-4.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-26T18:13:43.941799" level="INFO">See also file:///home/yoan/Bureau/M1%20MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-26T18:13:43.942054" level="FAIL">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="En cours"]') to be visible
+</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-26T18:13:43.472684" elapsed="0.471231">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="En cours"]') to be visible
+</status>
+</kw>
+<msg time="2026-12-26T18:13:43.944360" level="INFO">${visible} = False</msg>
+<var>${visible}</var>
+<arg>Wait For Elements State</arg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-26T18:13:43.469937" elapsed="0.474491"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${visible}">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:43.947129" level="INFO">Clicks the element 'css=[data-testid="stSelectbox"]:has-text("Statut du trajet") &gt;&gt; role=combobox'.</msg>
+<arg>${SELECT_STATUT} &gt;&gt; role=combobox</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:43.945138" elapsed="0.081564"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:43.944647" elapsed="0.082213"/>
+</branch>
+<status status="PASS" start="2026-12-26T18:13:43.944596" elapsed="0.082366"/>
+</if>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:44.040402" level="INFO">Waited for Element with selector role=option[name="En cours"] at state visible</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=2s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.027262" elapsed="0.013619"/>
+</kw>
+<arg>${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:43.467735" elapsed="0.573671"/>
+</kw>
+<arg>8s</arg>
+<arg>250ms</arg>
+<arg>Ouvrir Liste Statuts</arg>
+<arg>${statut}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-26T18:13:43.464366" elapsed="0.577183"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:44.043040" level="INFO">Clicks the element 'role=option[name="En cours"]'.</msg>
+<arg>role=option[name="${statut}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.041759" elapsed="0.073241"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:44.117437" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.115330" elapsed="0.054719"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:44.485684" level="INFO">Waited for Element with selector text=Critères soumis : trajet=10d0ef3c-35be-4e31-84bc-eb26ccb777d8 | conducteur=8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 | immatriculation=CT 564 YY | statut=En cours at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.171968" elapsed="0.314013"/>
+</kw>
+<arg>Critères soumis : trajet=${meta}[id] | conducteur=${meta}[conducteur_id] | immatriculation=${meta}[plaque] | statut=${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:44.170415" elapsed="0.315760"/>
+</kw>
+<arg>En cours</arg>
+<arg>${meta}</arg>
+<status status="PASS" start="2026-12-26T18:13:43.461680" elapsed="1.024668"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:44.507450" level="INFO">Waited for Element with selector text=Aucun trajet ne correspond à la recherche. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.487678" elapsed="0.020133"/>
+</kw>
+<arg>${VIDE}</arg>
+<status status="PASS" start="2026-12-26T18:13:44.486885" elapsed="0.021161"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:44.522162" level="INFO">Waited for Element with selector css=code:has-text("10d0ef3c-35be-4e31-84bc-eb26ccb777d8") at state detached</msg>
+<arg>css=code:has-text("${meta}[id]")</arg>
+<arg>detached</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.508561" elapsed="0.014517"/>
+</kw>
+<kw name="Choisir Statut">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Ouvrir Liste Statuts">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:44.955571" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-5.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-5.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-26T18:13:44.955992" level="INFO">See also file:///home/yoan/Bureau/M1%20MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-26T18:13:44.956307" level="FAIL">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-26T18:13:44.530725" elapsed="0.427794">TimeoutError: locator.waitFor: Timeout 300ms exceeded.
+Call log:
+  - waiting for locator('role=option[name="Terminé"]') to be visible
+</status>
+</kw>
+<msg time="2026-12-26T18:13:44.958803" level="INFO">${visible} = False</msg>
+<var>${visible}</var>
+<arg>Wait For Elements State</arg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=300ms</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.529616" elapsed="0.429257"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${visible}">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:44.961666" level="INFO">Clicks the element 'css=[data-testid="stSelectbox"]:has-text("Statut du trajet") &gt;&gt; role=combobox'.</msg>
+<arg>${SELECT_STATUT} &gt;&gt; role=combobox</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.960044" elapsed="0.079589"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:44.959364" elapsed="0.080388"/>
+</branch>
+<status status="PASS" start="2026-12-26T18:13:44.959162" elapsed="0.080658"/>
+</if>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:45.050593" level="INFO">Waited for Element with selector role=option[name="Terminé"] at state visible</msg>
+<arg>role=option[name="${statut}"]</arg>
+<arg>visible</arg>
+<arg>timeout=2s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:45.040033" elapsed="0.010810"/>
+</kw>
+<arg>${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:44.528131" elapsed="0.522887"/>
+</kw>
+<arg>8s</arg>
+<arg>250ms</arg>
+<arg>Ouvrir Liste Statuts</arg>
+<arg>${statut}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-26T18:13:44.526375" elapsed="0.524756"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:45.053151" level="INFO">Clicks the element 'role=option[name="Terminé"]'.</msg>
+<arg>role=option[name="${statut}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:45.051416" elapsed="0.072928"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:45.126430" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:45.124925" elapsed="0.075391"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:46.020411" level="INFO">Waited for Element with selector text=Critères soumis : trajet=10d0ef3c-35be-4e31-84bc-eb26ccb777d8 | conducteur=8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2 | immatriculation=CT 564 YY | statut=Terminé at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:45.201569" elapsed="0.819389"/>
+</kw>
+<arg>Critères soumis : trajet=${meta}[id] | conducteur=${meta}[conducteur_id] | immatriculation=${meta}[plaque] | statut=${statut}</arg>
+<status status="PASS" start="2026-12-26T18:13:45.200685" elapsed="0.820703"/>
+</kw>
+<arg>Terminé</arg>
+<arg>${meta}</arg>
+<status status="PASS" start="2026-12-26T18:13:44.524868" elapsed="1.496808"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:46.052408" level="INFO">Waited for Element with selector css=code:has-text("10d0ef3c-35be-4e31-84bc-eb26ccb777d8") at state visible</msg>
+<arg>css=code:has-text("${meta}[id]")</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:46.022693" elapsed="0.030656"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:13:46.405069" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:13:46.057405" elapsed="0.348249"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:46.055111" elapsed="0.350792"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:31.904552" elapsed="14.501765"/>
+</test>
+<test id="s1-t4" name="A2.4 - Pagination et actualisation" line="98">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:46.427557" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/e27c5d59-2373-4eba-a69d-6eed71b9c807"}</msg>
+<msg time="2026-12-26T18:13:46.789757" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/e27c5d59-2373-4eba-a69d-6eed71b9c807"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:46.426031" elapsed="0.364100"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:13:46.796409" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:13:46.834160" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:13:46.834447" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:46.790814" elapsed="0.043801"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:13:47.891697" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:13:46.834993" elapsed="1.057880"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:48.751933" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:47.894316" elapsed="0.857957"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:46.425507" elapsed="2.326976"/>
+</kw>
+<kw name="Preparer Pagination Assureur" owner="verification_consultation">
+<msg time="2026-12-26T18:13:49.007973" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:49.125181" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=id&amp;conducteur_id=eq.8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2&amp;order=id.asc&amp;offset=0&amp;limit=500 "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:49.349612" level="INFO">HTTP Request: POST https://gljprpbxflahioirelng.supabase.co/auth/v1/token?grant_type=password "HTTP/2 200 OK"</msg>
+<msg time="2026-12-26T18:13:49.542807" level="INFO">HTTP Request: GET https://gljprpbxflahioirelng.supabase.co/rest/v1/trajet?select=id&amp;conducteur_id=eq.8ec074ff-d0c5-46f8-a0bc-490e52d7e6e2&amp;order=id.asc&amp;offset=0&amp;limit=500 "HTTP/2 200 OK"</msg>
+<status status="PASS" start="2026-12-26T18:13:48.752803" elapsed="0.792328"/>
+</kw>
+<kw name="Ouvrir Consultation">
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:49.553435" level="INFO">Fills the text 'assureur@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:49.548712" elapsed="0.063647"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:49.612943" elapsed="0.060925"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:49.688550" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:49.674297" elapsed="0.144326"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_A}</arg>
+<arg>%SUPABASE_PASSWORD_A</arg>
+<status status="PASS" start="2026-12-26T18:13:49.547510" elapsed="0.271393"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:50.641354" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:49.822595" elapsed="0.819290"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:50.668047" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.644093" elapsed="0.024593"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:50.642639" elapsed="0.026463"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.669739" elapsed="0.022104"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:49.821699" elapsed="0.870621"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:50.697045" level="INFO">Clicks the element 'role=button[name="Consulter les trajets"]'.</msg>
+<arg>role=button[name="Consulter les trajets"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.692884" elapsed="0.082637"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:50.877312" level="INFO">Waited for Element with selector text=Recherche des trajets at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.776795" elapsed="0.100824"/>
+</kw>
+<arg>Recherche des trajets</arg>
+<status status="PASS" start="2026-12-26T18:13:50.776125" elapsed="0.101653"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:50.983720" level="INFO">Waited for Element with selector role=button[name="Rechercher"] at state visible</msg>
+<arg>${RECHERCHE}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.878037" elapsed="0.106001"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:51.350864" level="INFO">Waited for Element with selector text=Critères soumis : aucun filtre at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:50.984737" elapsed="0.366347"/>
+</kw>
+<arg>Critères soumis : aucun filtre</arg>
+<status status="PASS" start="2026-12-26T18:13:50.984299" elapsed="0.366913"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:49.546210" elapsed="1.805133"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:51.739622" level="INFO">Waited for Element with selector text=Page 1 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.352163" elapsed="0.387787"/>
+</kw>
+<arg>Page 1</arg>
+<status status="PASS" start="2026-12-26T18:13:51.351694" elapsed="0.388435"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:51.856695" level="INFO">Waited for Element with selector role=button[name="Précédent"] at state disabled</msg>
+<arg>role=button[name="Précédent"]</arg>
+<arg>disabled</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.740474" elapsed="0.116447"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:51.876805" level="INFO">Waited for Element with selector role=button[name="Suivant"] at state enabled</msg>
+<arg>role=button[name="Suivant"]</arg>
+<arg>enabled</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.857597" elapsed="0.019635"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>10</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.877730" elapsed="0.025084"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:51.904763" level="INFO">Clicks the element 'role=button[name="Suivant"]'.</msg>
+<arg>role=button[name="Suivant"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.903257" elapsed="0.045824"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:52.827102" level="INFO">Waited for Element with selector text=Page 2 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:51.951080" elapsed="0.876631"/>
+</kw>
+<arg>Page 2</arg>
+<status status="PASS" start="2026-12-26T18:13:51.950368" elapsed="0.877743"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:52.902293" level="INFO">Waited for Element with selector role=button[name="Précédent"] at state enabled</msg>
+<arg>role=button[name="Précédent"]</arg>
+<arg>enabled</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:52.829129" elapsed="0.073881"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:52.907179" level="INFO">Clicks the element 'role=button[name="Actualiser les résultats"]'.</msg>
+<arg>role=button[name="Actualiser les résultats"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:52.904097" elapsed="0.074187"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:53.858633" level="INFO">Waited for Element with selector text=Page 1 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:52.979657" elapsed="0.879599"/>
+</kw>
+<arg>Page 1</arg>
+<status status="PASS" start="2026-12-26T18:13:52.978797" elapsed="0.880869"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:13:54.185665" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:13:53.862178" elapsed="0.323752"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:53.860830" elapsed="0.325275"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:46.417956" elapsed="7.768396"/>
+</test>
+<test id="s1-t5" name="A2.5 - UUID invalide et UUID inconnu" line="111">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:54.216538" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/815ca379-a2fa-4061-8377-90be34178841"}</msg>
+<msg time="2026-12-26T18:13:54.552796" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/815ca379-a2fa-4061-8377-90be34178841"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:54.212812" elapsed="0.340381"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:13:54.558728" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:13:54.622724" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:13:54.622897" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:54.553877" elapsed="0.069865"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:13:55.655662" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:13:54.624645" elapsed="1.031508"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:56.545465" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:55.656663" elapsed="0.889099"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:54.211416" elapsed="2.334547"/>
+</kw>
+<kw name="Ouvrir Consultation">
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:56.550817" level="INFO">Fills the text 'assureur@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:56.549066" elapsed="0.041113"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:56.591133" elapsed="0.057979"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:56.653668" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:56.649478" elapsed="0.129935"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_A}</arg>
+<arg>%SUPABASE_PASSWORD_A</arg>
+<status status="PASS" start="2026-12-26T18:13:56.548412" elapsed="0.231240"/>
+</kw>
+<kw name="Verifier Acces Autorise" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:57.590168" level="INFO">Waited for Element with selector role=heading[name="Tableau de bord"] at state visible</msg>
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:56.780794" elapsed="0.809963"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:57.613489" level="INFO">Waited for Element with selector text=Accès assureur autorisé. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.593194" elapsed="0.020645"/>
+</kw>
+<arg>Accès assureur autorisé.</arg>
+<status status="PASS" start="2026-12-26T18:13:57.591565" elapsed="0.022529"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.614396" elapsed="0.011858"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:56.780031" elapsed="0.846392"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:57.628203" level="INFO">Clicks the element 'role=button[name="Consulter les trajets"]'.</msg>
+<arg>role=button[name="Consulter les trajets"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.626623" elapsed="0.030962"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:57.758326" level="INFO">Waited for Element with selector text=Recherche des trajets at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.658386" elapsed="0.100176"/>
+</kw>
+<arg>Recherche des trajets</arg>
+<status status="PASS" start="2026-12-26T18:13:57.657876" elapsed="0.100833"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:57.879958" level="INFO">Waited for Element with selector role=button[name="Rechercher"] at state visible</msg>
+<arg>${RECHERCHE}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.758943" elapsed="0.121246"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:58.759099" level="INFO">Waited for Element with selector text=Critères soumis : aucun filtre at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:57.881027" elapsed="0.878336"/>
+</kw>
+<arg>Critères soumis : aucun filtre</arg>
+<status status="PASS" start="2026-12-26T18:13:57.880457" elapsed="0.879030"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:56.547661" elapsed="2.211903"/>
+</kw>
+<kw name="Rechercher UUID">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:58.761303" level="INFO">Fills the text 'invalide' in the given field.</msg>
+<arg>${UUID_TRAJET}</arg>
+<arg>${id}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:58.760203" elapsed="0.018636"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:58.780951" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:58.779086" elapsed="0.088691"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:59.083463" level="INFO">Waited for Element with selector text=Critères soumis : trajet=invalide at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:58.869959" elapsed="0.213987"/>
+</kw>
+<arg>Critères soumis : trajet=${id}</arg>
+<status status="PASS" start="2026-12-26T18:13:58.868979" elapsed="0.215350"/>
+</kw>
+<arg>invalide</arg>
+<status status="PASS" start="2026-12-26T18:13:58.759810" elapsed="0.324684"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:59.093469" level="INFO">Waited for Element with selector text=Saisissez un UUID de trajet valide. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.085537" elapsed="0.008454"/>
+</kw>
+<arg>Saisissez un UUID de trajet valide.</arg>
+<status status="PASS" start="2026-12-26T18:13:59.085016" elapsed="0.009151"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-26T18:13:59.095353" level="INFO">${inconnu} = fbc0a433-6678-4469-ba16-79c2711a6c57</msg>
+<var>${inconnu}</var>
+<arg>str(uuid.uuid4())</arg>
+<arg>modules=uuid</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.094546" elapsed="0.000855"/>
+</kw>
+<kw name="Rechercher UUID">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:13:59.097287" level="INFO">Fills the text 'fbc0a433-6678-4469-ba16-79c2711a6c57' in the given field.</msg>
+<arg>${UUID_TRAJET}</arg>
+<arg>${id}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.096122" elapsed="0.041672"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:13:59.144421" level="INFO">Clicks the element 'role=button[name="Rechercher"]'.</msg>
+<arg>${RECHERCHE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.138739" elapsed="0.104933"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:59.555129" level="INFO">Waited for Element with selector text=Critères soumis : trajet=fbc0a433-6678-4469-ba16-79c2711a6c57 at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.244651" elapsed="0.310854"/>
+</kw>
+<arg>Critères soumis : trajet=${id}</arg>
+<status status="PASS" start="2026-12-26T18:13:59.244070" elapsed="0.311661"/>
+</kw>
+<arg>${inconnu}</arg>
+<status status="PASS" start="2026-12-26T18:13:59.095697" elapsed="0.460186"/>
+</kw>
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:13:59.577458" level="INFO">Waited for Element with selector text=Aucun trajet ne correspond à la recherche. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.557141" elapsed="0.020817"/>
+</kw>
+<arg>${VIDE}</arg>
+<status status="PASS" start="2026-12-26T18:13:59.556324" elapsed="0.021988"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>role=button[name="Voir le trajet"]</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.578817" elapsed="0.019563"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:13:59.949157" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.601451" elapsed="0.348084"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:59.599176" elapsed="0.350488"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:54.201738" elapsed="5.748517"/>
+</test>
+<test id="s1-t6" name="A2.6 - Conducteur refuse et consultation inaccessible" line="120">
+<kw name="Ouvrir Application Assureur" owner="commun" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-26T18:13:59.979614" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/81c4f4e0-dff2-45ae-977e-9efaaeff0b6d"}</msg>
+<msg time="2026-12-26T18:14:00.307483" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/tests/resultats/interface_assureur/consultation_essai_3/browser/traces/temp/81c4f4e0-dff2-45ae-977e-9efaaeff0b6d"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:13:59.978338" elapsed="0.329968"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-26T18:14:00.317914" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-26T18:14:00.344523" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-26T18:14:00.344639" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport={'width': 1280, 'height': 800}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-26T18:14:00.313849" elapsed="0.030904"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-26T18:14:01.451931" level="INFO">Successfully initialized new page object and opened url: http://localhost:8502</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-26T18:14:00.345079" elapsed="1.107373"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:14:02.341539" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:14:01.452928" elapsed="0.889037"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:59.977848" elapsed="2.364629"/>
+</kw>
+<kw name="Se Connecter" owner="commun">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-26T18:14:02.348072" level="INFO">Fills the text 'conducteur1@exemple.com' in the given field.</msg>
+<arg>${CHAMP_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:02.346326" elapsed="0.071611"/>
+</kw>
+<kw name="Fill Secret" owner="Browser">
+<arg>${CHAMP_MDP}</arg>
+<arg>${variable_mdp}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Fills the given ``secret`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:02.418455" elapsed="0.054609"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-12-26T18:14:02.477368" level="INFO">Clicks the element 'role=button[name="Se connecter"]'.</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:02.474474" elapsed="0.106028"/>
+</kw>
+<arg>%{SUPABASE_EMAIL_C1}</arg>
+<arg>%SUPABASE_PASSWORD_C1</arg>
+<status status="PASS" start="2026-12-26T18:14:02.343825" elapsed="0.236949"/>
+</kw>
+<kw name="Verifier Acces Refuse" owner="commun">
+<kw name="Verifier Message" owner="commun">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:14:03.445318" level="INFO">Waited for Element with selector text=Ce compte ne possède pas de profil assureur. at state visible</msg>
+<arg>text=${message}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:14:02.583070" elapsed="0.862830"/>
+</kw>
+<arg>${message}</arg>
+<status status="PASS" start="2026-12-26T18:14:02.582448" elapsed="0.863871"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-26T18:14:03.470914" level="INFO">Waited for Element with selector role=button[name="Se connecter"] at state visible</msg>
+<arg>${BOUTON_CONNEXION}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-26T18:14:03.446974" elapsed="0.024552"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${TABLEAU_DE_BORD}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:03.472416" elapsed="0.020969"/>
+</kw>
+<arg>Ce compte ne possède pas de profil assureur.</arg>
+<status status="PASS" start="2026-12-26T18:14:02.581650" elapsed="0.912194"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>role=button[name="Consulter les trajets"]</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:03.494665" elapsed="0.026329"/>
+</kw>
+<kw name="Get Element Count" owner="Browser">
+<arg>${RECHERCHE}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-26T18:14:03.522123" elapsed="0.026939"/>
+</kw>
+<kw name="Fermer Application Assureur" owner="commun" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-26T18:14:03.803095" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-26T18:14:03.553121" elapsed="0.250227"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:14:03.551303" elapsed="0.252171"/>
+</kw>
+<status status="PASS" start="2026-12-26T18:13:59.969543" elapsed="3.834053"/>
+</test>
+<doc>A2 - Recherche et consultation des trajets par l'assureur.</doc>
+<status status="PASS" start="2026-12-26T18:13:11.688724" elapsed="52.132617"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Consultation" id="s1" pass="6" fail="0" skip="0">Test Consultation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
