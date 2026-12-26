@@ -1,5 +1,10 @@
 import streamlit as st
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from dashcam.encodeur import Encodeur
+from dashcam.acquisition import AcquisitionVideo
 
 from dashcam.lecture_empreintes import (
     lire_empreintes_flux
@@ -421,7 +426,7 @@ if fichier is not None and demarrage_autorise:
         st.success("Fichier sélectionné.")
 
 
-# Préparation du lancement
+# Lancement du trajet
 if st.button(
     "Démarrer le trajet",
     type="primary",
@@ -429,8 +434,143 @@ if st.button(
     disabled=not demarrage_autorise
 ):
 
-    st.info(
-        "Source sélectionnée. "
-        "L'intégration de l'encodeur sera "
-        "réalisée à la prochaine étape."
-    )
+    try:
+
+        with st.spinner("Trajet en cours..."):
+
+            with TemporaryDirectory(
+                prefix="dashcam_"
+            ) as dossier:
+
+                extension = Path(
+                    fichier.name
+                ).suffix.lower()
+
+                extensions_autorisees = (
+                    [".mp4", ".avi", ".mkv", ".mov"]
+                    if source == "video"
+                    else [".txt"]
+                )
+
+                if extension not in extensions_autorisees:
+
+                    raise ValueError(
+                        "Extension non autorisée."
+                    )
+
+                chemin_fichier = (
+                    Path(dossier)
+                    / f"source{extension}"
+                )
+
+                chemin_fichier.write_bytes(
+                    fichier.getvalue()
+                )
+
+                # Vérification préalable de la vidéo
+                if source == "video":
+
+                    acquisition = AcquisitionVideo(
+                        chemin_fichier
+                    )
+
+                    try:
+
+                        if acquisition.lire_image() is None:
+
+                            raise ValueError(
+                                "La vidéo ne contient "
+                                "aucune image décodable."
+                            )
+
+                    finally:
+
+                        acquisition.fermer()
+
+                # Initialisation de l'encodeur
+                encodeur = Encodeur(
+                    supabase,
+                    utilisateur.id,
+                    vehicule["id"]
+                )
+
+                # Exécution selon la source
+                if source == "video":
+
+                    resultat = encodeur.executer(
+                        chemin_fichier
+                    )
+
+                else:
+
+                    resultat = encodeur.executer_txt(
+                        chemin_fichier,
+                        cadence
+                    )
+
+        # Bilan du trajet
+        st.divider()
+
+        st.subheader("Bilan du trajet")
+
+        if (
+            resultat["statut_local"] == "termine"
+            and resultat["empreintes_restantes"] == 0
+            and resultat["empreintes_confirmees"]
+                == resultat["images_traitees"]
+        ):
+
+            st.success(
+                "Trajet terminé et synchronisé."
+            )
+
+        else:
+
+            st.warning(
+                "Trajet non entièrement synchronisé. "
+                "Les données locales sont conservées."
+            )
+
+        st.caption("Identifiant du trajet")
+
+        st.code(
+            resultat["trajet_id"],
+            language=None
+        )
+
+        st.metric(
+            "Empreintes traitées",
+            resultat["images_traitees"]
+        )
+
+        st.metric(
+            "Empreintes confirmées",
+            resultat["empreintes_confirmees"]
+        )
+
+        st.metric(
+            "Empreintes en attente",
+            resultat["empreintes_restantes"]
+        )
+
+        st.metric(
+            "Lots transmis",
+            resultat["nombre_lots"]
+        )
+
+        st.metric(
+            "Durée totale",
+            f"{resultat['duree_totale_s']:.2f} s"
+        )
+
+        st.write(
+            "Statut du trajet :",
+            resultat["statut_local"]
+        )
+
+    except Exception as erreur:
+
+        st.error(
+            f"Impossible de terminer le trajet : "
+            f"{erreur}"
+        )
