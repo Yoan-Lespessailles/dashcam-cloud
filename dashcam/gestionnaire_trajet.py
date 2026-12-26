@@ -14,7 +14,8 @@ class GestionnaireTrajet:
         self,
         supabase,
         conducteur_id,
-        vehicule_id
+        vehicule_id,
+        mode_test_reseau=False
     ):
 
         self.supabase = supabase
@@ -23,6 +24,8 @@ class GestionnaireTrajet:
 
         self.suivi = SuiviTrajet()
         self.arret_acquisition = Event()
+        self.mode_test_reseau = mode_test_reseau
+        self.coupure_simulee = Event() if mode_test_reseau else None
 
         self.execution = None
         self.verrou = Lock()
@@ -138,7 +141,8 @@ class GestionnaireTrajet:
                     self.conducteur_id,
                     self.vehicule_id,
                     suivi=self.suivi,
-                    arret_acquisition=self.arret_acquisition
+                    arret_acquisition=self.arret_acquisition,
+                    coupure_simulee=self.coupure_simulee
                 )
 
                 if source == "video":
@@ -165,6 +169,28 @@ class GestionnaireTrajet:
 
             raise
 
+
+    def simuler_coupure(self, active):
+
+        with self.verrou:
+            if self.coupure_simulee is None:
+                return False
+            if self.execution is None or self.execution.done():
+                return False
+            if self.suivi.lire()["trajet_id"] is None:
+                return False
+            if active:
+                self.coupure_simulee.set()
+            else:
+                self.coupure_simulee.clear()
+            return True
+
+    def coupure_simulee_active(self):
+
+        return (
+            self.coupure_simulee is not None
+            and self.coupure_simulee.is_set()
+        )
 
     def demander_arret(self):
 

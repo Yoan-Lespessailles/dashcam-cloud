@@ -1,6 +1,7 @@
 import streamlit as st
 from io import StringIO
 import time
+import os
 
 from dashcam.gestionnaire_trajet import GestionnaireTrajet
 from dashcam.lecture_empreintes import (
@@ -158,6 +159,32 @@ def afficher_suivi_trajet():
     elif etat["statut"] == "erreur":
 
         st.warning("Une erreur a été détectée.")
+
+    # Ce statut reflète les opérations Supabase, pas le Wi-Fi lui-même.
+    if etat["etat_cloud"] == "indisponible":
+        st.warning(
+            "Synchronisation cloud indisponible. "
+            "Les empreintes restent conservées localement."
+        )
+    elif etat["etat_cloud"] == "disponible":
+        if etat["nombre_reprises_cloud"] > 0:
+            st.success("Synchronisation cloud rétablie.")
+        else:
+            st.success("Synchronisation cloud disponible.")
+    else:
+        st.caption("Synchronisation cloud : en attente de confirmation.")
+
+    if gestionnaire.mode_test_reseau:
+        with st.expander("Simulation réseau (mode test)", expanded=True):
+            coupure = gestionnaire.coupure_simulee_active()
+            st.caption("Simulation locale des échecs d'appels Supabase.")
+            if st.button(
+                "Rétablir le cloud" if coupure else "Simuler une coupure cloud",
+                disabled=etat["trajet_id"] is None,
+                width="stretch"
+            ):
+                gestionnaire.simuler_coupure(not coupure)
+                st.rerun()
 
     # Arrêt coopératif : l'encodeur conserve la responsabilité
     # de la persistance et de la finalisation.
@@ -332,6 +359,13 @@ def afficher_bilan_trajet(gestionnaire):
             "Durée totale",
             f"{resultat['duree_totale_s']:.2f} s"
         )
+
+        st.metric("Échecs de transmission", resultat["nombre_echecs"])
+        st.metric("Échecs RPC", resultat["nombre_echecs_rpc"])
+        st.metric("Reprises cloud", resultat["nombre_reprises_cloud"])
+
+        if resultat["statut_local"] != "termine":
+            st.info("Une reprise de synchronisation sera nécessaire.")
 
         st.write(
             "Statut du trajet :",
@@ -714,7 +748,8 @@ if st.button(
         gestionnaire = GestionnaireTrajet(
             supabase,
             utilisateur.id,
-            vehicule["id"]
+            vehicule["id"],
+            mode_test_reseau=os.getenv("DASHCAM_MODE_TEST_RESEAU") == "1"
         )
 
         debut_trajet = time.monotonic()

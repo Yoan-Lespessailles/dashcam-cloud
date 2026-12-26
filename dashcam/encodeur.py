@@ -24,7 +24,8 @@ class Encodeur:
         conducteur_id,
         vehicule_id,
         suivi=None,
-        arret_acquisition=None
+        arret_acquisition=None,
+        coupure_simulee=None
     ):
 
         self.cloud = StockageCloud(supabase)
@@ -33,6 +34,7 @@ class Encodeur:
         self.vehicule_id = vehicule_id
 
         self.suivi = suivi
+        self.coupure_simulee = coupure_simulee
         self.arret_acquisition = (
             arret_acquisition
             if arret_acquisition is not None
@@ -251,7 +253,8 @@ class Encodeur:
         transmission = Transmission(
             chemin_bdd,
             self.cloud,
-            suivi=self.suivi
+            suivi=self.suivi,
+            coupure_simulee=self.coupure_simulee
         )
 
         numero_image = 0
@@ -478,6 +481,8 @@ class Encodeur:
                 numero_image / duree_lecture, 2
             ) if duree_lecture > 0 else 0,
             "nombre_echecs_rpc": transmission.nombre_echecs_rpc,
+            "etat_cloud": transmission.etat_cloud,
+            "nombre_reprises_cloud": transmission.nombre_reprises_cloud,
             "statut_local": trajet_local["statut"],
             "date_fin": trajet_local["date_fin"],
             "nombre_images_declare": trajet_local["nombre_images"]

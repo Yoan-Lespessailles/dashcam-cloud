@@ -1,0 +1,239 @@
+Trajet créé : e32851cc-d8a3-45fc-bd0e-5ec3679517f9
+Lot confirmé : 15 empreintes | File restante : 11
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+SQLite : 51 -> 60 ; cloud stable : 15
+Empreintes traitées : 100
+Lot confirmé : 86 empreintes | File restante : 10
+Reprise observée : 101
+Lot confirmé : 25 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 6
+Empreintes traitées : 200
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Empreintes traitées : 300
+Lot confirmé : 20 empreintes | File restante : 6
+Lot confirmé : 21 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 400
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Empreintes traitées : 500
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 19 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 600
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 11 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+Scénario : pendant
+Traitées : 600 Confirmées : 600 Restantes : 0
+Échecs lots : 4 Échecs RPC : 0 Reprises : 1
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 600
+Empreintes en base : 600
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/e32851cc-d8a3-45fc-bd0e-5ec3679517f9.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 600
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+I6 - pendant : VALIDÉ
+Trajet créé : e3a294fc-ba03-40fa-ac87-2e0f40573e65
+Lot confirmé : 15 empreintes | File restante : 5
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+SQLite : 41 -> 53 ; cloud stable : 15
+Arrêt volontaire de l'acquisition.
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 70 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+Scénario : arret
+Traitées : 85 Confirmées : 85 Restantes : 0
+Échecs lots : 4 Échecs RPC : 0 Reprises : 1
+Métadonnées du trajet : VALIDÉES
+Empreintes attendues : 85
+Empreintes en base : 85
+Numérotation : VALIDÉE
+Conformité SHA-256 : VALIDÉE
+Horodatages présents : VALIDÉS
+VÉRIFICATION CLOUD VALIDÉE
+Base SQLite : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/e3a294fc-ba03-40fa-ac87-2e0f40573e65.db
+Intégrité SQLite : VALIDÉE
+Empreintes restantes : 0
+Statut local : termine
+Nombre d'images déclaré : 85
+Cohérence SQLite / Supabase : VALIDÉE
+VÉRIFICATION LOCALE VALIDÉE
+I6 - arret : VALIDÉ
+Trajet créé : 2e59576c-6631-4efc-a4d2-ada3581a1a23
+Lot confirmé : 15 empreintes | File restante : 5
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : Indisponibilité cloud simulée.
+Données conservées localement.
+SQLite : 38 -> 53 ; cloud stable : 15
+Arrêt volontaire de l'acquisition.
+Fin d'acquisition enregistrée dans SQLite.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Indisponibilité cloud simulée.
+Données conservées localement.
+Synchronisation incomplète : les empreintes et les métadonnées sont conservées dans SQLite.
+Scénario : prolongee
+Traitées : 87 Confirmées : 15 Restantes : 72
+Échecs lots : 4 Échecs RPC : 60 Reprises : 0
+Trajet à reprendre (I7) : 2e59576c-6631-4efc-a4d2-ada3581a1a23
+I6 - prolongee : VALIDÉ
+TESTS DE COUPURE I6 VALIDÉS : 3 / 3

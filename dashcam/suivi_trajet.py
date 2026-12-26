@@ -18,6 +18,8 @@ class SuiviTrajet:
             "nombre_lots": 0,
             "nombre_echecs": 0,
             "nombre_echecs_rpc": 0,
+            "etat_cloud": "non_verifie",
+            "nombre_reprises_cloud": 0,
             "erreur": None
         }
 

@@ -1,0 +1,7 @@
+T1 - Pas de succès fictif en l'absence de lot : VALIDÉ
+T2 - Panne, conservation et comptage : VALIDÉ
+T3 - Reprise et confirmation : VALIDÉ
+Fin d'acquisition confirmée par Supabase.
+Finalisation du trajet confirmée par Supabase.
+T4 - Panne RPC, reprise et finalisation : VALIDÉ
+TESTS ÉTAT CLOUD VALIDÉS : 4 / 4
