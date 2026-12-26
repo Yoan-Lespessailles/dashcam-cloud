@@ -11,6 +11,7 @@ from dashcam.consultation_assureur import (
     lire_trajets_assureur, etat_reference, nom_conducteur, nom_vehicule,
 )
 from dashcam.selection_video import EXTENSIONS_VIDEO, inspecter_video
+from dashcam.verification_assureur import identite_video, verifier_video_assureur
 from dashcam.historique import (
     STATUTS, formater_date, formater_duree_trajet, libelle_statut, nombre_declare,
 )
@@ -139,6 +140,7 @@ def afficher_accueil(client, utilisateur):
         if st.button("Retour au tableau de bord"):
             st.session_state.consultation_ouverte = False
             st.session_state.pop("trajet_selectionne", None)
+            st.session_state.pop("verification_assureur", None)
             st.rerun()
         afficher_consultation(client, utilisateur)
     elif st.button("Consulter les trajets", type="primary"):
@@ -153,8 +155,8 @@ def changer_page(delta):
     )
 
 
-def afficher_selection_video(trajet):
-    """Préparation de la vérification, sans lancer le décodeur."""
+def afficher_selection_video(client, trajet):
+    """Contrôler le fichier puis lancer la vérification à la demande."""
     st.divider()
     st.subheader("Vidéo à authentifier")
     st.caption(
@@ -169,11 +171,13 @@ def afficher_selection_video(trajet):
         key=f"video_assureur_{trajet['id']}",
     )
     valides = None
+    identite = None
     if fichier is not None:
         try:
             with st.spinner("Contrôle du fichier vidéo..."):
                 with fichier.getbuffer() as contenu:
                     valides = inspecter_video(fichier.name, contenu)
+                    identite = identite_video(trajet["id"], fichier.name, contenu)
         except ValueError as erreur:
             st.error(str(erreur))
         except Exception:
@@ -200,13 +204,52 @@ def afficher_selection_video(trajet):
                 "Le contrôle préalable ne prouve pas l'intégrité de la vidéo."
             )
 
+    # Ne jamais afficher un verdict d'un autre fichier ou d'un autre trajet.
+    conserve = st.session_state.get("verification_assureur")
+    if valides is None or conserve is None or conserve["identite"] != identite:
+        st.session_state.pop("verification_assureur", None)
+
     if st.button(
-        "Préparer la vérification",
+        "Vérifier l'intégrité",
         type="primary",
         disabled=valides is None,
-        key=f"preparer_video_{trajet['id']}",
+        key=f"verifier_video_{trajet['id']}",
     ):
-        st.info("Vidéo prête pour ce trajet. Analyse d'intégrité non lancée.")
+        st.session_state.pop("verification_assureur", None)
+        with st.spinner("Vérification d'intégrité en cours..."):
+            with fichier.getbuffer() as contenu:
+                resultat = verifier_video_assureur(client, trajet, fichier.name, contenu)
+        st.session_state.verification_assureur = {
+            "identite": identite,
+            "resultat": resultat,
+        }
+
+    conserve = st.session_state.get("verification_assureur")
+    if conserve is not None:
+        afficher_verdict(conserve["resultat"])
+
+
+def afficher_verdict(resultat):
+    """Verdict et bilan minimal ; le diagnostic détaillé sera ajouté en A5."""
+    st.divider()
+    st.subheader("Résultat de la vérification")
+    verdict = resultat["verdict"]
+    if verdict == "CONFORME":
+        st.success("Verdict : CONFORME")
+    elif verdict == "NON CONFORME":
+        st.error("Verdict : NON CONFORME")
+    else:
+        st.warning("Verdict : VÉRIFICATION IMPOSSIBLE")
+        st.write(resultat["motif"])
+        return
+
+    st.write(f"Images attendues : {resultat['images_attendues']}")
+    st.write(f"Images analysées : {resultat['images_analysees']}")
+    st.write(f"Images conformes : {resultat['images_conformes']}")
+    st.write(f"Images divergentes : {resultat['nombre_divergences']}")
+    st.write(f"Images manquantes : {resultat['nombre_manquantes']}")
+    st.write(f"Images supplémentaires : {resultat['nombre_supplementaires']}")
+    st.caption("Le verdict porte sur les images comparées à la référence cloud.")
 
 
 def afficher_consultation(client, utilisateur):
@@ -217,6 +260,7 @@ def afficher_consultation(client, utilisateur):
     try:
         autorise = verifier_profil_assureur(client, utilisateur.id)
     except Exception:
+        st.session_state.pop("verification_assureur", None)
         st.error("Impossible de vérifier le profil assureur.")
         return
     if not autorise:
@@ -233,13 +277,16 @@ def afficher_consultation(client, utilisateur):
     if trajet_selectionne:
         if st.button("Retour aux résultats"):
             st.session_state.pop("trajet_selectionne", None)
+            st.session_state.pop("verification_assureur", None)
             st.rerun()
         try:
             lignes, _ = lire_trajets_assureur(client, trajet_id=trajet_selectionne)
         except Exception:
+            st.session_state.pop("verification_assureur", None)
             st.error("Impossible de récupérer ce trajet.")
             return
         if not lignes:
+            st.session_state.pop("verification_assureur", None)
             st.warning("Ce trajet n'est plus disponible.")
             return
         trajet = lignes[0]
@@ -261,7 +308,9 @@ def afficher_consultation(client, utilisateur):
         (st.success if eligible else st.warning)(motif)
         if eligible:
             st.caption("Le décodeur devra encore contrôler la complétude et l'intégrité de la référence.")
-            afficher_selection_video(trajet)
+            afficher_selection_video(client, trajet)
+        else:
+            st.session_state.pop("verification_assureur", None)
         return
 
     # Les clés des widgets restent stables entre deux recherches.

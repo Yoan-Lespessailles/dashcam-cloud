@@ -1,0 +1,15 @@
+test_01_conforme_et_parametres (__main__.TestVerificationAssureur.test_01_conforme_et_parametres) ... ok
+test_02_non_conforme_preserve (__main__.TestVerificationAssureur.test_02_non_conforme_preserve) ... ok
+test_03_reference_incomplete (__main__.TestVerificationAssureur.test_03_reference_incomplete) ... ok
+test_04_erreur_cloud_masquee (__main__.TestVerificationAssureur.test_04_erreur_cloud_masquee) ... ok
+test_05_exception_et_nettoyage (__main__.TestVerificationAssureur.test_05_exception_et_nettoyage) ... ok
+test_06_trajet_non_finalise (__main__.TestVerificationAssureur.test_06_trajet_non_finalise) ... ok
+test_07_trajet_expire (__main__.TestVerificationAssureur.test_07_trajet_expire) ... ok
+test_08_fichier_invalide (__main__.TestVerificationAssureur.test_08_fichier_invalide) ... ok
+test_09_resultat_invalide (__main__.TestVerificationAssureur.test_09_resultat_invalide) ... ok
+test_10_identite_fichier (__main__.TestVerificationAssureur.test_10_identite_fichier) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK

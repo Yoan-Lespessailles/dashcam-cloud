@@ -7,7 +7,7 @@ Test Teardown    Fermer Application Assureur
 
 *** Variables ***
 ${UPLOAD}        input[type="file"][accept*=".mp4"]
-${PREPARER}      role=button[name="Préparer la vérification"]
+${PREPARER}      role=button[name="Vérifier l'intégrité"]
 ${VALIDE}        Vidéo lisible. Contrôle préalable validé.
 ${DOSSIER}       ${CURDIR}/donnees
 ${VIDEO_3}       ${DOSSIER}/video_a3_3images.mp4
@@ -64,8 +64,7 @@ A3.2 - Video lisible et metadonnees
     Verifier Message    Résolution : 64 × 48
     Verifier Message    Cadence : 10.00 FPS
     Verifier Message    Images annoncées : 3
-    Click    ${PREPARER}
-    Verifier Message    Vidéo prête pour ce trajet. Analyse d'intégrité non lancée.
+    Get Element Count    role=heading[name="Résultat de la vérification"]    ==    0
 
 A3.3 - Fichier video vide
     Ouvrir Reference Eligible
