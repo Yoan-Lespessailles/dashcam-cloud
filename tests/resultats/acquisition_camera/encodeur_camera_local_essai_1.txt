@@ -1,0 +1,8 @@
+C3.1 - Arrêt coopératif et ordre des empreintes : VALIDÉ
+C3.2 - Échec de lecture : clôture interdite : VALIDÉ
+C3.3 - Échec de vérification : clôture interdite : VALIDÉ
+C3.4 - Non-régression TXT : VALIDÉ
+C3.5 - Non-régression vidéo préenregistrée : VALIDÉ
+C3.6 - Publication locale après contrôle exact : VALIDÉ
+C3.7 - Vidéo divergente : publication interdite : VALIDÉ
+TESTS LOCAUX C3 VALIDÉS : 7 / 7

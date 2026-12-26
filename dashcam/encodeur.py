@@ -10,6 +10,7 @@ from math import isfinite
 from dashcam.lecture_empreintes import lire_empreintes
 from dashcam.configuration import DOSSIER_STOCKAGE_LOCAL
 from dashcam.acquisition import AcquisitionVideo
+from dashcam.acquisition_camera import AcquisitionCamera
 from dashcam.hachage import calculer_empreinte
 from dashcam.stockage_local import StockageLocal
 from dashcam.stockage_cloud import StockageCloud
@@ -54,6 +55,26 @@ class Encodeur:
         finally:
 
             acquisition.fermer()
+
+    def executer_camera(self, camera_id=0, duree=None):
+        """Acquisition physique jusqu'à l'arrêt demandé ou à la durée de test."""
+        if duree is not None and (not isfinite(duree) or duree <= 0):
+            raise ValueError("Durée caméra invalide.")
+
+        acquisition = AcquisitionCamera(camera_id)
+        try:
+            return self._traiter_source(
+                lire_element=acquisition.lire_image,
+                calculer_hash=calculer_empreinte,
+                cadence=acquisition.fps,
+                nombre_attendu=None,
+                source="camera",
+                enregistrement=acquisition,
+                duree_camera=duree
+            )
+        finally:
+            acquisition.fermer()
+
 
     def executer_txt(self, chemin_fichier, cadence=30):
 
@@ -264,7 +285,9 @@ class Encodeur:
         calculer_hash,
         cadence,
         nombre_attendu,
-        source
+        source,
+        enregistrement=None,
+        duree_camera=None
     ):
 
         # Création du trajet dans Supabase
@@ -276,13 +299,13 @@ class Encodeur:
         with reserver_trajet(trajet_id):
             return self._traiter_trajet(
                 trajet_id, lire_element, calculer_hash, cadence,
-                nombre_attendu, source
+                nombre_attendu, source, enregistrement, duree_camera
             )
 
 
     def _traiter_trajet(
         self, trajet_id, lire_element, calculer_hash,
-        cadence, nombre_attendu, source
+        cadence, nombre_attendu, source, enregistrement=None, duree_camera=None
     ):
 
         print("Trajet créé :", trajet_id, flush=True)
@@ -320,6 +343,8 @@ class Encodeur:
         numero_image = 0
         ecriture_precedente = None
         arret_volontaire = False
+        bilan_video = {}
+        temps_hash = 0.0
 
         # Deux threads supplémentaires :
         # écriture SQLite et transmission cloud
@@ -340,6 +365,11 @@ class Encodeur:
                     self.conducteur_id,
                     self.vehicule_id
                 ).result()
+
+                if enregistrement is not None:
+                    enregistrement.ouvrir_enregistrement(
+                        DOSSIER_STOCKAGE_LOCAL, trajet_id
+                    )
 
                 debut_simulation = time.monotonic()
 
@@ -362,34 +392,42 @@ class Encodeur:
                             "Arrêt inattendu de la transmission."
                         )
 
-                    # Respect de la cadence de la vidéo
-                    temps_cible = (
-                        debut_simulation
-                        + numero_image / cadence
-                    )
-
-                    attente = temps_cible - time.monotonic()
-
-                    if attente > 0:
-                        if 0 < numero_image < nombre_attendu:
-                            self.arret_acquisition.wait(attente)
-                        else:
-                            time.sleep(attente)
-
-                    # Arrêt coopératif avant la prochaine acquisition.
-                    # Une image déjà acquise est traitée jusqu'au commit.
-                    if (
-                        0 < numero_image < nombre_attendu
-                        and self.arret_acquisition.is_set()
-                    ):
-                        arret_volontaire = True
-                        print("Arrêt volontaire de l'acquisition.", flush=True)
-                        break
+                    if source == "camera":
+                        # Aucun sleep : la caméra fournit sa propre cadence.
+                        # La durée éventuelle démarre après la préparation.
+                        if numero_image > 0 and (
+                            self.arret_acquisition.is_set()
+                            or (
+                                duree_camera is not None
+                                and time.monotonic() - debut_simulation >= duree_camera
+                            )
+                        ):
+                            arret_volontaire = True
+                            print("Arrêt volontaire de la caméra.", flush=True)
+                            break
+                    else:
+                        # Les sources finies gardent leur cadence simulée.
+                        temps_cible = debut_simulation + numero_image / cadence
+                        attente = temps_cible - time.monotonic()
+                        if attente > 0:
+                            if 0 < numero_image < nombre_attendu:
+                                self.arret_acquisition.wait(attente)
+                            else:
+                                time.sleep(attente)
+                        if (
+                            0 < numero_image < nombre_attendu
+                            and self.arret_acquisition.is_set()
+                        ):
+                            arret_volontaire = True
+                            print("Arrêt volontaire de l'acquisition.", flush=True)
+                            break
 
                     # Lecture d'une image ou d'une empreinte
                     element = lire_element()
 
                     if element is None:
+                        if source == "camera":
+                            raise RuntimeError("Fin de flux caméra inattendue.")
                         break
 
                     date_capture = datetime.now(
@@ -397,7 +435,13 @@ class Encodeur:
                     ).isoformat()
 
                     # Calcul SHA-256 ou récupération directe
-                    hash_image = calculer_hash(element)
+                    if enregistrement is not None:
+                        debut_hash = time.perf_counter()
+                        hash_image = calculer_hash(element)
+                        temps_hash += time.perf_counter() - debut_hash
+                        enregistrement.enregistrer_image(element, hash_image)
+                    else:
+                        hash_image = calculer_hash(element)
 
                     empreinte = (
                         str(uuid4()),
@@ -444,10 +488,15 @@ class Encodeur:
                 # Vérification de la complétude de l'acquisition
                 if (
                     numero_image <= 0
-                    or numero_image > nombre_attendu
                     or (
-                        not arret_volontaire
-                        and numero_image != nombre_attendu
+                        source == "camera" and not arret_volontaire
+                    )
+                    or (
+                        nombre_attendu is not None
+                        and (
+                            numero_image > nombre_attendu
+                            or (not arret_volontaire and numero_image != nombre_attendu)
+                        )
                     )
                 ):
                     raise RuntimeError(
@@ -456,6 +505,13 @@ class Encodeur:
                     )
 
                 date_fin = datetime.now(timezone.utc).isoformat()
+
+                # La vidéo doit être vérifiée AVANT de rendre possible
+                # la finalisation par le thread de transmission.
+                if enregistrement is not None:
+                    bilan_video = enregistrement.finaliser(numero_image)
+                    bilan_video["temps_hachage_s"] = round(temps_hash, 3)
+                    self.actualiser_suivi(images_attendues=numero_image)
 
                 # Persistance des métadonnées de fin
                 writer.submit(
@@ -526,8 +582,8 @@ class Encodeur:
             "trajet_id": trajet_id,
             "source": source,
             "cadence_empreintes_s": cadence,
-            "fps_video": cadence if source == "video" else None,
-            "images_attendues": nombre_attendu,
+            "fps_video": cadence if source in ("video", "camera") else None,
+            "images_attendues": numero_image if source == "camera" else nombre_attendu,
             "images_traitees": numero_image,
             "arret_volontaire": arret_volontaire,
             "empreintes_confirmees":
@@ -545,7 +601,8 @@ class Encodeur:
             "nombre_reprises_cloud": transmission.nombre_reprises_cloud,
             "statut_local": trajet_local["statut"],
             "date_fin": trajet_local["date_fin"],
-            "nombre_images_declare": trajet_local["nombre_images"]
+            "nombre_images_declare": trajet_local["nombre_images"],
+            **bilan_video
         }
     
     def actualiser_suivi(self, **valeurs):
@@ -553,4 +610,5 @@ class Encodeur:
         if self.suivi is not None:
 
             self.suivi.mettre_a_jour(**valeurs)
+
 
