@@ -54,3 +54,5 @@ BEGIN
     WHERE id = p_trajet_id;
 END;
 $$;
+
+COMMIT;
