@@ -27,11 +27,12 @@ Consulter Reference
     [Arguments]    ${id}
     Fill Text    input[placeholder="UUID du trajet"]    ${id}
     Click    role=button[name="Rechercher"]
-    Verifier Message    Critères soumis : trajet=${id}
+    Wait For Elements State    text=Critères soumis : trajet=${id}    visible    timeout=20s
     Wait For Elements State    css=code:has-text("${id}")    visible
     Wait Until Keyword Succeeds    10s    250ms    Get Element Count    role=button[name="Voir le trajet"]    ==    1
     Click    role=button[name="Voir le trajet"]
     Wait For Elements State    role=heading[name="Détail du trajet"]    visible
+    Wait For Elements State    css=code:has-text("${id}")    visible
 
 Ouvrir Reference Eligible
     ${meta}=    Preparer Reference Assureur    termine
@@ -108,10 +109,14 @@ A3.8 - Reference non finalisee
 
 A3.9 - Changement de trajet sans reutilisation du fichier
     ${autre}=    Preparer Reference Assureur    termine
-    Ouvrir Reference Eligible
+    ${meta}=    Ouvrir Reference Eligible
     Charger Video Valide    ${VIDEO_3}
     Click    role=button[name="Retour aux résultats"]
-    Wait For Elements State    role=button[name="Rechercher"]    visible
+    # Attendre le rendu complet de la liste et des critères précédents.
+    Wait For Elements State    role=heading[name="Détail du trajet"]    detached    timeout=20s
+    Wait For Elements State    text=Critères soumis : trajet=${meta}[id]    visible    timeout=20s
+    Wait For Elements State    css=code:has-text("${meta}[id]")    visible
+    Wait For Elements State    role=button[name="Rechercher"]    enabled
     Consulter Reference    ${autre}[id]
     Wait For Elements State    ${UPLOAD}    attached
     Wait For Elements State    ${PREPARER}    disabled

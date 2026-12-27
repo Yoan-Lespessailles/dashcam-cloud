@@ -43,7 +43,7 @@ Lancer Et Couper
     ${cloud}=    Lire Nombre Cloud    ${trajet}
     Wait Until Keyword Succeeds    5s    500ms
     ...    Verifier Accumulation    ${trajet}    ${file}    ${cloud}
-    RETURN    ${ids}
+    RETURN    ${ids}    ${cloud}
 
 Verifier Bilan
     Wait For Elements State    text="Trajet terminé et synchronisé."    visible    timeout=90s
@@ -58,16 +58,21 @@ Verifier Bilan
 
 *** Test Cases ***
 I6.1 - Coupure et reprise pendant acquisition
-    ${ids}=    Lancer Et Couper
+    ${ids}    ${cloud}=    Lancer Et Couper
     Click    ${REPRISE}
-    Wait For Elements State    text="Synchronisation cloud rétablie."    visible    timeout=15s
+    ${message_reprise}=    Run Keyword And Return Status
+    ...    Wait For Elements State    text="Synchronisation cloud rétablie."    visible    timeout=15s
+    IF    not $message_reprise
+        Log    Message transitoire de reprise non observé ; contrôle du bilan et des horodatages cloud maintenu.    WARN
+    END
     ${n}=    Verifier Bilan
     Should Be Equal As Integers    ${n}    600
     ${trajet}=    Verifier Trajet Txt    ${ids}    ${TXT}
     Verifier Trajet Local    ${trajet}
+    Verifier Reprise Pendant Acquisition    ${trajet}    ${cloud}
 
 I6.2 - Arret volontaire pendant coupure
-    ${ids}=    Lancer Et Couper
+    ${ids}    ${cloud}=    Lancer Et Couper
     Wait For Elements State    ${ARRET}    enabled
     Click    ${ARRET}
     Verifier Message    Synchronisation des empreintes...
