@@ -1,0 +1,20 @@
+Compte connecté : assureur@exemple.com
+
+--- Trajet de référence ---
+Identifiant : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+Statut : termine
+Nombre d'images déclaré : 2339
+Date de début : 2026-12-23T23:48:48.922794+00:00
+Date de fin : 2026-12-23T23:50:06.990653+00:00
+Date d'expiration : 2027-01-22T23:50:06.990653+00:00
+
+--- Empreintes de référence ---
+Empreintes attendues : 2339
+Empreintes récupérées : 2339
+Complétude : VALIDÉE
+Continuité de la séquence : VALIDÉE
+
+Première empreinte : {'numero_image': 0, 'hash': 'f878a7840a3dc4662744171613f877238d0806cb392330a895ae974ec7b0ac42'}
+Dernière empreinte : {'numero_image': 2338, 'hash': 'ef9fe05f2835a6e2304f34763af3c1251e4939ce56ae3f469656e565d372b8e7'}
+
+TEST DE RÉCUPÉRATION DE LA RÉFÉRENCE VALIDÉ

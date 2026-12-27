@@ -1,0 +1,86 @@
+--- T0 : Référence valide ---
+Empreintes récupérées : 3
+TEST TÉMOIN VALIDÉ
+
+--- T1 : Trajet inexistant ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Trajet introuvable.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T2 : Trajet en cours ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Le trajet n'est pas finalisé.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T3 : Trajet en synchronisation ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Le trajet n'est pas finalisé.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T4 : Trajet expiré ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Le trajet est expiré.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T5 : Date d'expiration absente ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Date d'expiration absente.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T6 : Nombre d'images invalide ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Nombre d'images invalide.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T7 : Référence incomplète ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Référence incomplète.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T8 : Numérotation discontinue ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Séquence de référence invalide.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T9 : Empreinte SHA-256 invalide ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Empreinte de référence invalide.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T10 : Cloud inaccessible - trajet ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Cloud inaccessible.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- T11 : Cloud inaccessible - empreintes ---
+Verdict : VERIFICATION IMPOSSIBLE
+Motif : Cloud inaccessible.
+Lecture vidéo : NON
+Diagnostic exécuté : NON
+TEST VALIDÉ
+
+--- Bilan général ---
+Scénarios validés : 12 / 12
+Références invalides refusées : 11 / 11
+Modification de Supabase : NON
+TEST DES REFERENCES CLOUD VALIDE

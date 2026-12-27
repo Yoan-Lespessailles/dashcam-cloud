@@ -1,0 +1,79 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Suppressions : 1
+Position : fin
+Indices supprimés : [2338]
+Divergences attendues après décalage : 0
+Images originales : 2339
+Images écrites : 2338
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2338
+images_conformes : 2338
+nombre_divergences : 0
+nombre_manquantes : 1
+nombre_supplementaires : 0
+positions_divergentes : []
+positions_manquantes : [2338]
+positions_supplementaires : []
+taux_conformite : 99.96
+duree_recuperation_s : 1.354
+duree_analyse_s : 84.342
+duree_totale_s : 85.695
+fps_effectifs : 27.72
+
+Détection de la suppression : VALIDÉE
+Comportement après décalage : VALIDÉ
+TEST DE SUPPRESSION VIDEO VALIDE
+
+--- Analyse après alignement ---
+Type de hashs_video : <class 'list'>
+Nombre d'empreintes récupérées : 2338
+Nombre d'empreintes attendues : 2338
+Différences avec la séquence attendue : 0
+Séquence d'empreintes : VALIDÉE
+
+--- Opérations d'alignement ---
+equal    | Référence [0:2338] | Vidéo [0:2338]
+delete   | Référence [2338:2339] | Vidéo [2338:2338]
+
+--- Bilan de l'alignement ---
+Images correspondantes : 2338
+Images manquantes : 1
+Indices manquants attendus : [2338]
+Indices manquants détectés : [2338]
+Durée de l'alignement (ms) : 2.568
+Verdict après alignement : NON CONFORME
+Images conformes avant alignement : 2338
+Images correspondantes après alignement : 2338
+Correspondances récupérées : 0
+
+TEST D'ALIGNEMENT SUPPRESSION VALIDÉ
+Vidéo temporaire supprimée.

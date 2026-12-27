@@ -1,0 +1,5 @@
+C4.1 - Capture sans total, arrêt, exclusivité caméra : VALIDÉ
+C4.2 - Erreur et libération de la caméra : VALIDÉ
+C4.3 - Non-régression arrêt TXT et vidéo : VALIDÉ
+C4.4 - Arrêt désactivé pendant la vérification : VALIDÉ
+TESTS GESTIONNAIRE CAMERA VALIDÉS : 4 / 4

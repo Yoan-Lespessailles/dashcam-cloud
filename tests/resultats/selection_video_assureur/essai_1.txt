@@ -1,0 +1,18 @@
+test_01_metadonnees (__main__.TestSelectionVideo.test_01_metadonnees) ... ok
+test_02_extension_refusee (__main__.TestSelectionVideo.test_02_extension_refusee) ... ok
+test_03_fichier_vide (__main__.TestSelectionVideo.test_03_fichier_vide) ... ok
+test_04_taille_maximale (__main__.TestSelectionVideo.test_04_taille_maximale) ... ok
+test_05_video_illisible (__main__.TestSelectionVideo.test_05_video_illisible) ... ok
+test_06_aucune_image (__main__.TestSelectionVideo.test_06_aucune_image) ... ok
+test_07_cadences_invalides (__main__.TestSelectionVideo.test_07_cadences_invalides) ... ok
+test_08_nombre_inconnu (__main__.TestSelectionVideo.test_08_nombre_inconnu) ... ok
+test_09_nombre_different_autorise (__main__.TestSelectionVideo.test_09_nombre_different_autorise) ... ok
+test_10_nettoyage_et_nom_non_utilise (__main__.TestSelectionVideo.test_10_nettoyage_et_nom_non_utilise) ... ok
+test_11_video_reelle (__main__.TestSelectionVideoReelle.test_11_video_reelle) ... ok
+test_12_faux_mp4_reel (__main__.TestSelectionVideoReelle.test_12_faux_mp4_reel) ... [mov,mp4,m4a,3gp,3g2,mj2 @ 0x20fd0300] moov atom not found
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.181s
+
+OK

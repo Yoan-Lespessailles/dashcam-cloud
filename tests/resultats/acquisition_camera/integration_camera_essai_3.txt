@@ -1,0 +1,78 @@
+Compte conducteur connecté : conducteur1@exemple.com
+Durée cible (s) : 10.0
+Trajet créé : 6974bea3-044d-49dc-bcf1-e85ee78ba820
+Lot confirmé : 12 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 7
+Lot confirmé : 22 empreintes | File restante : 5
+Lot confirmé : 20 empreintes | File restante : 4
+Empreintes traitées : 100
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 5
+Empreintes traitées : 200
+Lot confirmé : 20 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 3
+Lot confirmé : 18 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Lot confirmé : 19 empreintes | File restante : 4
+Arrêt volontaire de la caméra.
+Lot confirmé : 16 empreintes | File restante : 0
+Fin d'acquisition enregistrée dans SQLite.
+Fin d'acquisition confirmée par Supabase.
+Finalisation du trajet confirmée par Supabase.
+
+--- Bilan encodeur caméra ---
+trajet_id : 6974bea3-044d-49dc-bcf1-e85ee78ba820
+source : camera
+cadence_empreintes_s : 30.0
+fps_video : 30.0
+images_attendues : 299
+images_traitees : 299
+arret_volontaire : True
+empreintes_confirmees : 299
+empreintes_restantes : 0
+nombre_lots : 16
+nombre_echecs : 0
+duree_lecture_s : 10.004
+duree_totale_s : 14.411
+fps_effectifs : 29.89
+nombre_echecs_rpc : 0
+etat_cloud : disponible
+nombre_reprises_cloud : 0
+statut_local : termine
+date_fin : 2026-12-26T22:07:19.477419+00:00
+nombre_images_declare : 299
+chemin_video_locale : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/videos_camera/6974bea3-044d-49dc-bcf1-e85ee78ba820/video.mkv
+video_locale_verifiee : True
+images_video_verifiees : 299
+taille_video_octets : 97222023
+duree_verification_video_s : 3.678
+temps_lecture_camera_s : 2.114
+temps_ecriture_video_s : 6.937
+temps_hachage_s : 0.895
+Empreintes présentes dans Supabase : 299
+Images vérifiées : 100
+Images vérifiées : 200
+
+--- Vérification indépendante : vidéo locale / cloud ---
+trajet_id : 6974bea3-044d-49dc-bcf1-e85ee78ba820
+verdict : CONFORME
+images_attendues : 299
+images_analysees : 299
+images_conformes : 299
+nombre_divergences : 0
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : []
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 100.0
+duree_recuperation_s : 0.117
+duree_analyse_s : 3.262
+duree_totale_s : 3.379
+fps_effectifs : 91.66
+Vidéo conservée localement : /home/yoan/Bureau/M1 MIAGE/Cloud/dashcam-cloud/stockage_local/videos_camera/6974bea3-044d-49dc-bcf1-e85ee78ba820/video.mkv
+TEST C3 INTEGRATION CAMERA VALIDE

@@ -1,0 +1,11 @@
+test_01_verification_impossible_sans_diagnostic (__main__.TestInterfaceDiagnostic.test_01_verification_impossible_sans_diagnostic) ... 2026-12-26 20:56:52.931 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_02_diagnostic_invalide_preserve_verdict (__main__.TestInterfaceDiagnostic.test_02_diagnostic_invalide_preserve_verdict) ... 2026-12-26 20:56:53.402 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_03_suppression_localisee (__main__.TestInterfaceDiagnostic.test_03_suppression_localisee) ... 2026-12-26 20:56:53.576 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.824s
+
+OK

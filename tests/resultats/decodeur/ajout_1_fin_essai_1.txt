@@ -1,0 +1,55 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Images ajoutées : 1
+Position : fin
+Indice d'insertion : 2339
+Images originales : 2339
+Images écrites : 2340
+Divergences attendues après décalage : 0
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2340
+images_conformes : 2339
+nombre_divergences : 0
+nombre_manquantes : 0
+nombre_supplementaires : 1
+positions_divergentes : []
+positions_manquantes : []
+positions_supplementaires : [2339]
+taux_conformite : 100.0
+duree_recuperation_s : 1.057
+duree_analyse_s : 85.321
+duree_totale_s : 86.378
+fps_effectifs : 27.43
+
+Détection de l'ajout : VALIDÉE
+Comportement après décalage : VALIDÉ
+TEST D'AJOUT VIDEO VALIDE
+Vidéo temporaire supprimée.

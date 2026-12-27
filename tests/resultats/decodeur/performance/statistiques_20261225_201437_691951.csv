@@ -1,0 +1,6 @@
+indicateur;minimum;maximum;moyenne;ecart_type;coefficient_variation_pct
+duree_recuperation_s;0.759;1.646;1.116;0.468;41.98
+duree_analyse_s;54.266;57.218;55.992;1.538;2.75
+duree_alignement_ms;7.598;8.592;8.052;0.503;6.24
+duree_totale_s;55.032;58.169;57.116;1.805;3.16
+fps_effectifs;40.88;43.1;41.793;1.161;2.78

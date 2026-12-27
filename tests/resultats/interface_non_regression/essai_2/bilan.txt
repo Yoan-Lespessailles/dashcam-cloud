@@ -1,0 +1,43 @@
+A7 — NON-RÉGRESSION — ESSAI 2
+Début UTC : 2026-12-27T08:57:06.446256+00:00
+Branche : feature/acquisition-camera
+Commit de base : 82372048c4192e39024a9749cc2444442a8097d0
+Arbre de travail non propre au départ : non
+
+Python : 13/13 suites validées ; 110/110 scénarios validés comptabilisés.
+Robot : 13/15 suites validées ; 77/80 scénarios validés comptabilisés.
+
+Python lecture_empreintes             VALIDÉ  (7/7) 0.115 s | retour=0
+Python suivi_trajet                   VALIDÉ  (5/5) 0.215 s | retour=0
+Python etat_cloud                     VALIDÉ  (4/4) 0.216 s | retour=0
+Python reprise_interface              VALIDÉ  (6/6) 1.069 s | retour=0
+Python historique                     VALIDÉ  (8/8) 0.117 s | retour=0
+Python alignement                     VALIDÉ  (10/10) 0.065 s | retour=0
+Python references_invalides           VALIDÉ  (12/12) 0.315 s | retour=0
+Python profil_assureur                VALIDÉ  (8/8) 0.166 s | retour=0
+Python consultation_assureur          VALIDÉ  (11/11) 0.217 s | retour=0
+Python selection_video                VALIDÉ  (12/12) 0.369 s | retour=0
+Python verification_assureur          VALIDÉ  (10/10) 0.215 s | retour=0
+Python diagnostic_assureur            VALIDÉ  (14/14) 0.116 s | retour=0
+Python interface_diagnostic           VALIDÉ  (3/3) 1.320 s | retour=0
+Robot  ENV                            VALIDÉ  (1/1) 5.897 s | retour=0
+Robot  I1                             VALIDÉ  (9/9) 32.292 s | retour=0
+Robot  I2                             VALIDÉ  (13/13) 56.395 s | retour=0
+Robot  I3                             VALIDÉ  (3/3) 25.126 s | retour=0
+Robot  I4                             VALIDÉ  (4/4) 71.863 s | retour=0
+Robot  I5                             VALIDÉ  (2/2) 23.339 s | retour=0
+Robot  I6                             ÉCHEC   (0/2) 35.891 s | retour=2
+Robot  I7                             VALIDÉ  (3/3) 28.921 s | retour=0
+Robot  I8                             VALIDÉ  (5/5) 35.821 s | retour=0
+Robot  A1                             VALIDÉ  (9/9) 33.918 s | retour=0
+Robot  A2                             VALIDÉ  (6/6) 46.440 s | retour=0
+Robot  A3                             ÉCHEC   (8/9) 78.578 s | retour=1
+Robot  A4                             VALIDÉ  (7/7) 68.028 s | retour=0
+Robot  A5                             VALIDÉ  (6/6) 57.863 s | retour=0
+Robot  A6                             VALIDÉ  (1/1) 43.741 s | retour=0
+
+Suites exécutées : 28/28
+Suites validées : 26/28
+Durée totale : 648.637 s
+Les scripts Python à assertions sont comptabilisés par bloc en cas de succès ; un échec ne permet pas de connaître le nombre de cas réussis.
+NON-RÉGRESSION NON VALIDÉE

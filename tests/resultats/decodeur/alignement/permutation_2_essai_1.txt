@@ -1,0 +1,74 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Images déplacées : 2
+Nombre d'échanges : 1
+Premier indice : 1000
+Dernier indice : 1001
+Divergences attendues : 2
+Images originales : 2339
+Images écrites : 2339
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2337
+nombre_divergences : 2
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : [1000, 1001]
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 99.91
+duree_recuperation_s : 1.073
+duree_analyse_s : 84.29
+duree_totale_s : 85.363
+fps_effectifs : 27.75
+
+Détection de la permutation : VALIDÉE
+Localisation des divergences : VALIDÉE
+TEST DE PERMUTATION VIDEO VALIDE
+
+--- Analyse après alignement ---
+Transformation de la vidéo : VALIDÉE
+equal    | Référence [0:1000] | Vidéo [0:1000]
+insert   | Référence [1000:1000] | Vidéo [1000:1001]
+equal    | Référence [1000:1001] | Vidéo [1001:1002]
+delete   | Référence [1001:1002] | Vidéo [1002:1002]
+equal    | Référence [1002:2339] | Vidéo [1002:2339]
+
+Correspondances ordonnées : 2338
+Empreintes réellement absentes : 0
+Empreintes réellement ajoutées : 0
+Contenu identique : True
+Réordonnancement possible : True
+Conformité après alignement : False
+Durée de l'alignement (ms) : 3.36
+TEST D'ALIGNEMENT PERMUTATION VALIDÉ
+
+Vidéo temporaire supprimée.

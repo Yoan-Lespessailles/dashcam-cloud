@@ -1,0 +1,73 @@
+Compte connecté : assureur@exemple.com
+
+--- Configuration du test ---
+Nombre de modifications : 10
+Indices modifiés : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+Vidéo de test créée.
+Images écrites : 2339
+Taille de la vidéo (Mio) : 1670.28
+Images vérifiées : 100
+Images vérifiées : 200
+Images vérifiées : 300
+Images vérifiées : 400
+Images vérifiées : 500
+Images vérifiées : 600
+Images vérifiées : 700
+Images vérifiées : 800
+Images vérifiées : 900
+Images vérifiées : 1000
+Images vérifiées : 1100
+Images vérifiées : 1200
+Images vérifiées : 1300
+Images vérifiées : 1400
+Images vérifiées : 1500
+Images vérifiées : 1600
+Images vérifiées : 1700
+Images vérifiées : 1800
+Images vérifiées : 1900
+Images vérifiées : 2000
+Images vérifiées : 2100
+Images vérifiées : 2200
+Images vérifiées : 2300
+
+--- Bilan du décodeur ---
+trajet_id : d807228e-eb38-4bd4-9bc4-d6ecb14053ce
+verdict : NON CONFORME
+images_attendues : 2339
+images_analysees : 2339
+images_conformes : 2329
+nombre_divergences : 10
+nombre_manquantes : 0
+nombre_supplementaires : 0
+positions_divergentes : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+positions_manquantes : []
+positions_supplementaires : []
+taux_conformite : 99.57
+duree_recuperation_s : 0.903
+duree_analyse_s : 84.465
+duree_totale_s : 85.371
+fps_effectifs : 27.69
+alignement : {'conforme': False, 'contenu_identique': False, 'reordonnancement_possible': False, 'operations': [{'operation': 'equal', 'debut_reference': 0, 'fin_reference': 1000, 'debut_video': 0, 'fin_video': 1000}, {'operation': 'replace', 'debut_reference': 1000, 'fin_reference': 1010, 'debut_video': 1000, 'fin_video': 1010}, {'operation': 'equal', 'debut_reference': 1010, 'fin_reference': 2339, 'debut_video': 1010, 'fin_video': 2339}], 'correspondances_ordonnees': 2329, 'correspondances_recuperees': 0, 'empreintes_absentes': 10, 'empreintes_ajoutees': 10, 'duree_alignement_ms': 4.004}
+
+Localisation des divergences : VALIDÉE
+TEST DE MODIFICATION VIDEO VALIDE
+
+--- Diagnostic intégré du décodeur ---
+equal    | Référence [0:1000] | Vidéo [0:1000]
+replace  | Référence [1000:1010] | Vidéo [1000:1010]
+equal    | Référence [1010:2339] | Vidéo [1010:2339]
+
+--- Bilan du diagnostic intégré ---
+Correspondances positionnelles : 2329
+Correspondances ordonnées : 2329
+Correspondances récupérées : 0
+Empreintes originales absentes : 10
+Nouvelles empreintes : 10
+Indices modifiés attendus : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+Indices remplacés dans la référence : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+Indices remplacés dans la vidéo : [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+Durée du diagnostic (ms) : 4.004
+
+TEST D'INTEGRATION ALIGNEMENT MODIFICATION VALIDE
+Vidéo temporaire supprimée.
+Vidéo temporaire supprimée.

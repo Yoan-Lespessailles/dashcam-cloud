@@ -1,0 +1,35 @@
+Caméra ouverte : VALIDÉ
+FPS annoncés : 30.0
+Résolution : 640 x 480
+Enregistrement FFV1 : ouvert
+
+--- Bilan acquisition et enregistrement ---
+Codec demandé : FFV1 / conteneur MKV
+Durée réelle acquisition (s) : 10.029
+Images acquises et soumises à l'écriture : 300
+Échecs de lecture caméra : 0
+FPS effectifs : 29.91
+Temps cumulé lecture (s) : 2.3
+Temps cumulé SHA-256 (s) : 0.913
+Temps cumulé écriture (s) : 6.795
+SHA-256 moyen (ms/image) : 3.043
+Écriture moyenne (ms/image) : 22.651
+Finalisation VideoWriter (s) : 0.004
+Taille vidéo (octets) : 96385998
+Taille vidéo (Mio) : 91.921
+Débit stockage (Mio/s d'acquisition) : 9.165
+FPS vidéo relue : 30.0
+Durée nominale de lecture (s) : 10.0
+
+--- Bilan de conformité SHA-256 ---
+Empreintes de référence : 300
+Images relues : 300
+Correspondances au même indice : 300
+Empreintes divergentes : 0
+Indices divergents (30 premiers) : []
+Formats invalides : 0
+Images manquantes : 0
+Images supplémentaires : 0
+Durée relecture et hachage (s) : 3.237
+TEST C2 ENREGISTREMENT ET INTEGRITE VALIDÉ
+Vidéo temporaire supprimée.

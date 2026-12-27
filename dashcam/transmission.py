@@ -8,15 +8,40 @@ class ErreurTransmission(Exception):
 
 class Transmission:
 
-    def __init__(self, chemin_bdd, cloud):
+    def __init__(self, chemin_bdd, cloud, suivi=None, coupure_simulee=None,
+                 empreintes_confirmees_initiales=0):
 
         self.chemin_bdd = chemin_bdd
         self.cloud = cloud
+        self.suivi = suivi
+        self.coupure_simulee = coupure_simulee
+        self.etat_cloud = "non_verifie"
+        self.nombre_reprises_cloud = 0
 
+        self.empreintes_confirmees_initiales = empreintes_confirmees_initiales
         self.empreintes_confirmees = 0
         self.nombre_lots = 0
         self.nombre_echecs = 0
         self.nombre_echecs_rpc = 0
+
+    def verifier_coupure_simulee(self):
+
+        # Injection de panne réservée aux tests, avant un appel distant.
+        if self.coupure_simulee is not None and self.coupure_simulee.is_set():
+            raise ConnectionError("Indisponibilité cloud simulée.")
+
+    def signaler_echec(self):
+
+        self.etat_cloud = "indisponible"
+        self.actualiser_suivi()
+
+    def signaler_succes(self):
+
+        if self.etat_cloud == "indisponible":
+            self.nombre_reprises_cloud += 1
+
+        self.etat_cloud = "disponible"
+        self.actualiser_suivi()
 
     def transmettre_lot(self, stockage):
 
@@ -35,9 +60,11 @@ class Transmission:
         try:
 
             # Envoi vers Supabase
+            self.verifier_coupure_simulee()
             self.cloud.envoyer_lot(lot)
 
             # Relecture du lot transmis
+            self.verifier_coupure_simulee()
             distantes = self.cloud.relire_lot(
                 trajet_id,
                 numeros
@@ -50,6 +77,8 @@ class Transmission:
 
             self.nombre_echecs += 1
 
+            self.signaler_echec()
+
             raise ErreurTransmission(
                 str(erreur)
             ) from erreur
@@ -59,6 +88,8 @@ class Transmission:
 
         self.empreintes_confirmees += len(lot)
         self.nombre_lots += 1
+
+        self.signaler_succes()
 
         return len(lot)
 
@@ -76,6 +107,7 @@ class Transmission:
 
             try:
 
+                self.verifier_coupure_simulee()
                 self.cloud.terminer_acquisition(
                     trajet_id,
                     trajet["date_fin"],
@@ -86,11 +118,14 @@ class Transmission:
 
                 self.nombre_echecs_rpc += 1
 
+                self.signaler_echec()
+
                 raise ErreurTransmission(
                     f"RPC terminer_acquisition : {erreur}"
                 ) from erreur
 
             stockage.marquer_synchronisation()
+            self.signaler_succes()
 
             print(
                 "Fin d'acquisition confirmée par Supabase.",
@@ -107,17 +142,21 @@ class Transmission:
 
             try:
 
+                self.verifier_coupure_simulee()
                 self.cloud.finaliser_trajet(trajet_id)
 
             except Exception as erreur:
 
                 self.nombre_echecs_rpc += 1
 
+                self.signaler_echec()
+
                 raise ErreurTransmission(
                     f"RPC finaliser_trajet : {erreur}"
                 ) from erreur
 
             stockage.marquer_trajet_termine()
+            self.signaler_succes()
 
             print(
                 "Finalisation du trajet confirmée par Supabase.",
@@ -186,3 +225,18 @@ class Transmission:
         finally:
 
             stockage.fermer()
+
+    def actualiser_suivi(self):
+
+        if self.suivi is not None:
+
+            self.suivi.mettre_a_jour(
+                empreintes_confirmees=(self.empreintes_confirmees_initiales
+                                       + self.empreintes_confirmees),
+                nombre_lots=self.nombre_lots,
+                nombre_echecs=self.nombre_echecs,
+                nombre_echecs_rpc=self.nombre_echecs_rpc,
+                etat_cloud=self.etat_cloud,
+                nombre_reprises_cloud=self.nombre_reprises_cloud
+            )
+

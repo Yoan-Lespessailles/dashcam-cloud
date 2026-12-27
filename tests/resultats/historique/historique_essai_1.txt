@@ -1,0 +1,13 @@
+test_01_tri_et_pagination (__main__.TestHistorique.test_01_tri_et_pagination) ... ok
+test_02_filtres (__main__.TestHistorique.test_02_filtres) ... ok
+test_03_ancien_et_vide (__main__.TestHistorique.test_03_ancien_et_vide) ... ok
+test_04_recherche_exacte_et_isolation (__main__.TestHistorique.test_04_recherche_exacte_et_isolation) ... ok
+test_05_parametres_invalides (__main__.TestHistorique.test_05_parametres_invalides) ... ok
+test_06_erreur_cloud (__main__.TestHistorique.test_06_erreur_cloud) ... ok
+test_07_dates_et_duree (__main__.TestHistorique.test_07_dates_et_duree) ... ok
+test_08_statuts_vehicules_et_compteurs (__main__.TestHistorique.test_08_statuts_vehicules_et_compteurs) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK

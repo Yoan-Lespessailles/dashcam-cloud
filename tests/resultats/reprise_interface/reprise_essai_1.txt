@@ -1,0 +1,38 @@
+test_01_inventaire (__main__.TestReprise.test_01_inventaire) ... ok
+test_02_refus (__main__.TestReprise.test_02_refus) ... ok
+test_03_reprise (__main__.TestReprise.test_03_reprise) ... Trajet repris : 3b523a10-1514-4549-b180-f914680f419e
+Statut initial : fin_acquisition
+Empreintes en attente : 3
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 3 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+ok
+test_04_echec_puis_reprise (__main__.TestReprise.test_04_echec_puis_reprise) ... Trajet repris : c6cfc0c9-c2e3-4688-abe5-d4de6b8f6494
+Statut initial : fin_acquisition
+Empreintes en attente : 3
+ÉCHEC DE TRANSMISSION : RPC terminer_acquisition : Panne de test
+Données conservées localement.
+Trajet repris : c6cfc0c9-c2e3-4688-abe5-d4de6b8f6494
+Statut initial : fin_acquisition
+Empreintes en attente : 3
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 3 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+ok
+test_05_rpc_seul (__main__.TestReprise.test_05_rpc_seul) ... Trajet repris : f54c7c8a-bdef-41d3-88e5-1ad44df5da47
+Statut initial : synchronisation
+Empreintes en attente : 0
+Finalisation du trajet confirmée par Supabase.
+ok
+test_06_concurrence (__main__.TestReprise.test_06_concurrence) ... Trajet repris : 4267a67d-02d6-4046-8572-962456894577
+Statut initial : fin_acquisition
+Empreintes en attente : 3
+Fin d'acquisition confirmée par Supabase.
+Lot confirmé : 3 empreintes | File restante : 0
+Finalisation du trajet confirmée par Supabase.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.626s
+
+OK
