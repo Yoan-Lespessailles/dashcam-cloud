@@ -150,7 +150,7 @@ Utiliser la clé publique (anon/publishable) pour `SUPABASE_KEY`, jamais une cl�
 
 Ne jamais versionner `.env`, les mots de passe, les chaînes de connexion privées ou les fichiers SQLite et vidéos enregistrées localement.
 
-Le schéma fourni a été contrôlé statiquement contre l'export. Une installation et une campagne sur un nouveau projet Supabase restent nécessaires pour valider la reproductibilité de bout en bout.
+La reproductibilité a été validée le 27 décembre 2026 sur une nouvelle instance Supabase (R1 : 5/5). Les cinq scripts SQL et la campagne A7 ont été exécutés avec succès sur cette instance.
 
 ## 6. Lancement des applications
 
@@ -240,10 +240,10 @@ Conserver le serveur assureur sur le port 8502. Dans un troisième terminal :
 ```bash
 source .venv/bin/activate
 python -m tests.lancer_non_regression --liste
-python -m dotenv run -- python -m tests.lancer_non_regression --essai 4
+python -m dotenv run -- python -m tests.lancer_non_regression --essai 5
 ```
 
-Choisir un numéro d'essai non utilisé. Ne pas manipuler les applications pendant la campagne. Les résultats sont écrits dans `tests/resultats/interface_non_regression/essai_4/` pour cet exemple : `bilan.txt`, `bilan.csv` et `details/` (rapports et journaux locaux).
+Choisir un numéro d'essai non utilisé. Ne pas manipuler les applications pendant la campagne. Les résultats sont écrits dans `tests/resultats/interface_non_regression/essai_5/` pour cet exemple : `bilan.txt`, `bilan.csv` et `details/` (rapports et journaux locaux).
 
 Une fois les tests terminés, arrêter le serveur conducteur et le redémarrer sans `DASHCAM_MODE_TEST_RESEAU=1` pour désactiver la simulation.
 
@@ -279,7 +279,7 @@ Le test C5 vérifie la chaîne de bout en bout avec une vidéo de caméra origin
 
 ## 9. Résultats de validation
 
-Dernière campagne A7 : 27 décembre 2026, essai 3.
+Dernière campagne A7 : 27 décembre 2026, essai 4, sur une nouvelle instance Supabase.
 
 | Indicateur | Résultat |
 |---|---:|
@@ -289,11 +289,11 @@ Dernière campagne A7 : 27 décembre 2026, essai 3.
 | Cas Robot Framework | 80/80 |
 | Total suites | 28/28 |
 | Total scénarios comptabilisés | 190/190 |
-| Durée | 666,680 s (11 min 06,680 s) |
+| Durée | 672,318 s (11 min 12,318 s) |
 
 Les scripts Python à assertions comptabilisent les scénarios par bloc lorsque celui-ci réussit. La campagne couvre les fonctionnalités génériques, mais exclut les tests matériels C1 à C5 et les benchmarks.
 
-Les bilans des trois campagnes sont conservés dans `tests/resultats/interface_non_regression/`. Les journaux détaillés Robot Framework (HTML, XML, captures d'échec, journaux Playwright) restent locaux. L'essai 3 a été exécuté sur la branche `feature/acquisition-camera` avec les corrections I6 et A3 présentes dans l'arbre de travail, avant leur commit.
+Les bilans des quatre campagnes sont conservés dans `tests/resultats/interface_non_regression/`. Les journaux détaillés Robot Framework (HTML, XML, captures d'échec, journaux Playwright) restent locaux. L'essai 3 a été exécuté sur la branche `feature/acquisition-camera` avec les corrections I6 et A3 présentes dans l'arbre de travail, avant leur commit. L'essai 4 confirme la reproductibilité de ces résultats sur une nouvelle instance Supabase, avec 190 scénarios validés sur 190.
 
 ## 10. Sécurité, limites et périmètre du POC
 

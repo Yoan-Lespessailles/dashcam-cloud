@@ -117,4 +117,4 @@ Si la politique de rétention est souhaitée, exécuter **uniquement** `migratio
 
 ## 6. Portée
 
-Les fichiers d'installation ne contiennent ni données historiques, ni identifiants secrets, ni comptes Auth exportés. Le script de schéma a été contrôlé statiquement contre l'export ; la validation d'une installation neuve doit être réalisée sur une instance de développement séparée avant de considérer la reproductibilité comme démontrée.
+Les fichiers d'installation ne contiennent ni données historiques, ni identifiants secrets, ni comptes Auth exportés. Le script de schéma a été contrôlé statiquement contre l'export. La reproductibilité a ensuite été validée le 27 décembre 2026 sur une nouvelle instance Supabase de développement (R1 : 5/5). Les cinq scripts SQL ont été exécutés sans erreur et la campagne A7 a validé 28 suites sur 28 et 190 scénarios sur 190 en 672,318 secondes. L'activation de la purge planifiée reste une opération séparée.
